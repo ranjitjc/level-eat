@@ -1,0 +1,1242 @@
+<testsuites id="" name="" tests="34" failures="0" skipped="0" errors="34" time="8.986109">
+<testsuite name="cancel.spec.ts" timestamp="2026-12-18T13:07:18.632Z" hostname="" tests="2" failures="0" skipped="0" time="0.018" errors="2">
+<testcase name="US-11.1 US-11.2 US-07.2: cancel needs a reason and a confirm, and the phone shows it" classname="cancel.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/error-context.md]]
+
+[[ATTACHMENT|artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  cancel.spec.ts:8:1 › US-11.1 US-11.2 US-07.2: cancel needs a reason and a confirm, and the phone shows it 
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-11.1: a ready order can be cancelled" classname="cancel.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/error-context.md]]
+
+[[ATTACHMENT|artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  cancel.spec.ts:63:1 › US-11.1: a ready order can be cancelled ────────────────────────────────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="menu-and-item.spec.ts" timestamp="2026-12-18T13:07:18.632Z" hostname="" tests="7" failures="0" skipped="0" time="0.062" errors="7">
+<testcase name="US-01.1: the menu lists categories with named, priced items" classname="menu-and-item.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/menu-and-item-US-01-1-the--26b18-ies-with-named-priced-items/error-context.md]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-01-1-the--26b18-ies-with-named-priced-items/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  menu-and-item.spec.ts:17:1 › US-01.1: the menu lists categories with named, priced items ─────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-01-1-the--26b18-ies-with-named-priced-items/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-01-1-the--26b18-ies-with-named-priced-items/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-01-1-the--26b18-ies-with-named-priced-items/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-01.2: the seeded menu is big enough" classname="menu-and-item.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/error-context.md]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  menu-and-item.spec.ts:27:1 › US-01.2: the seeded menu is big enough ──────────────────────────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-02.1: an item with no bread is not added" classname="menu-and-item.spec.ts" time="0.008">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/menu-and-item-US-02-1-an-item-with-no-bread-is-not-added/error-context.md]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-02-1-an-item-with-no-bread-is-not-added/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  menu-and-item.spec.ts:53:1 › US-02.1: an item with no bread is not added ─────────────────────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-02-1-an-item-with-no-bread-is-not-added/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-02-1-an-item-with-no-bread-is-not-added/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-02-1-an-item-with-no-bread-is-not-added/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-02.2: only one bread stays selected" classname="menu-and-item.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/menu-and-item-US-02-2-only-one-bread-stays-selected/error-context.md]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-02-2-only-one-bread-stays-selected/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  menu-and-item.spec.ts:62:1 › US-02.2: only one bread stays selected ──────────────────────────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-02-2-only-one-bread-stays-selected/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-02-2-only-one-bread-stays-selected/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-02-2-only-one-bread-stays-selected/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-02.3: a priced option raises the price by its price" classname="menu-and-item.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/error-context.md]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  menu-and-item.spec.ts:72:1 › US-02.3: a priced option raises the price by its price ──────────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-02.4: a full group takes no more selections" classname="menu-and-item.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/menu-and-item-US-02-4-a-full-group-takes-no-more-selections/error-context.md]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-02-4-a-full-group-takes-no-more-selections/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  menu-and-item.spec.ts:91:1 › US-02.4: a full group takes no more selections ──────────────────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-02-4-a-full-group-takes-no-more-selections/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-02-4-a-full-group-takes-no-more-selections/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-02-4-a-full-group-takes-no-more-selections/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-03.4: the cart adds up several items with 8.875% tax and no tip" classname="menu-and-item.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/error-context.md]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  menu-and-item.spec.ts:109:1 › US-03.4: the cart adds up several items with 8.875% tax and no tip ─
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="order-and-queue.spec.ts" timestamp="2026-12-18T13:07:18.632Z" hostname="" tests="3" failures="0" skipped="0" time="0.029" errors="3">
+<testcase name="US-05.1 US-09.1 NFR-SYNC-01: a phone order reaches the tablet within 2 seconds" classname="order-and-queue.spec.ts" time="0.011">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/error-context.md]]
+
+[[ATTACHMENT|artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  order-and-queue.spec.ts:10:1 › US-05.1 US-09.1 NFR-SYNC-01: a phone order reaches the tablet within 2 seconds 
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-09.2 US-09.3: the queue is oldest first and marks new orders" classname="order-and-queue.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/error-context.md]]
+
+[[ATTACHMENT|artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  order-and-queue.spec.ts:40:1 › US-09.2 US-09.3: the queue is oldest first and marks new orders ───
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-07.5 US-08.1: no cancel or notifications, and the order survives a reload" classname="order-and-queue.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/error-context.md]]
+
+[[ATTACHMENT|artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  order-and-queue.spec.ts:64:1 › US-07.5 US-08.1: no cancel or notifications, and the order survives a reload 
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="payment-and-retry.spec.ts" timestamp="2026-12-18T13:07:18.632Z" hostname="" tests="8" failures="0" skipped="0" time="0.072" errors="8">
+<testcase name="US-05.3: card 4000 0000 0000 0002 is declined, keeping the cart, name and number" classname="payment-and-retry.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:26:3 › US-05.3: card 4000 0000 0000 0002 is declined, keeping the cart, name and number 
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-05.3: card 1234 5678 9012 3456 is declined, keeping the cart, name and number" classname="payment-and-retry.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:26:3 › US-05.3: card 1234 5678 9012 3456 is declined, keeping the cart, name and number 
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-05.2 US-06.11: invalid fields send no order" classname="payment-and-retry.spec.ts" time="0.01">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:49:1 › US-05.2 US-06.11: invalid fields send no order ──────────────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-06.1: a lost reply and a retry make exactly one order" classname="payment-and-retry.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:75:1 › US-06.1: a lost reply and a retry make exactly one order ────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-06.2 US-06.6: a retry after reload asks only for card" classname="payment-and-retry.spec.ts" time="0.008">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:102:1 › US-06.2 US-06.6: a retry after reload asks only for card ───────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-06.4: after 10 seconds with no reply the outcome is unknown" classname="payment-and-retry.spec.ts" time="0.008">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:125:1 › US-06.4: after 10 seconds with no reply the outcome is unknown ─
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-06.3: a double tap on Pay makes one order" classname="payment-and-retry.spec.ts" time="0.011">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:142:1 › US-06.3: a double tap on Pay makes one order ───────────────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-06.11 NFR-REL-02: offline nothing is sent or queued" classname="payment-and-retry.spec.ts" time="0.008">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:151:1 › US-06.11 NFR-REL-02: offline nothing is sent or queued ─────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="resync.spec.ts" timestamp="2026-12-18T13:07:18.632Z" hostname="" tests="3" failures="0" skipped="0" time="0.026" errors="3">
+<testcase name="US-07.3 US-07.4: an offline phone says so, then shows the current status" classname="resync.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/error-context.md]]
+
+[[ATTACHMENT|artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  resync.spec.ts:11:1 › US-07.3 US-07.4: an offline phone says so, then shows the current status ───
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-09.5 NFR-REL-01: tablet goOffline: banner, buttons off, then orders within 5 seconds" classname="resync.spec.ts" time="0.008">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/error-context.md]]
+
+[[ATTACHMENT|artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  resync.spec.ts:41:3 › US-09.5 NFR-REL-01: tablet goOffline: banner, buttons off, then orders within 5 seconds 
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-09.5 NFR-REL-01: tablet loseServer: banner, buttons off, then orders within 5 seconds" classname="resync.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/error-context.md]]
+
+[[ATTACHMENT|artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  resync.spec.ts:41:3 › US-09.5 NFR-REL-01: tablet loseServer: banner, buttons off, then orders within 5 seconds 
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="sold-out.spec.ts" timestamp="2026-12-18T13:07:18.632Z" hostname="" tests="4" failures="0" skipped="0" time="0.034" errors="4">
+<testcase name="US-12.2 US-12.3: a sold out item shows on menu and cart within 2 seconds, and comes back" classname="sold-out.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/error-context.md]]
+
+[[ATTACHMENT|artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  sold-out.spec.ts:37:1 › US-12.2 US-12.3: a sold out item shows on menu and cart within 2 seconds, and comes back 
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-12.1 US-03.6: a sold out ingredient flags the cart line and unselects on the open item" classname="sold-out.spec.ts" time="0.008">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/error-context.md]]
+
+[[ATTACHMENT|artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  sold-out.spec.ts:71:1 › US-12.1 US-03.6: a sold out ingredient flags the cart line and unselects on the open item 
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-05.5: an order with something just sold out is rejected and named" classname="sold-out.spec.ts" time="0.008">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/error-context.md]]
+
+[[ATTACHMENT|artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  sold-out.spec.ts:109:1 › US-05.5: an order with something just sold out is rejected and named ────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-12.5: an accepted order is not changed by a sell out" classname="sold-out.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/error-context.md]]
+
+[[ATTACHMENT|artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  sold-out.spec.ts:142:1 › US-12.5: an accepted order is not changed by a sell out ─────────────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="staff-access.spec.ts" timestamp="2026-12-18T13:07:18.632Z" hostname="" tests="4" failures="0" skipped="0" time="0.036" errors="4">
+<testcase name="US-14.1 US-14.2: first-run setup needs the code, which works once" classname="staff-access.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/error-context.md]]
+
+[[ATTACHMENT|artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  staff-access.spec.ts:28:1 › US-14.1 US-14.2: first-run setup needs the code, which works once ────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-13.2: four wrong PINs, a right one, four more: not locked" classname="staff-access.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/staff-access-US-13-2-four--9e4ec-ht-one-four-more-not-locked/error-context.md]]
+
+[[ATTACHMENT|artifacts/staff-access-US-13-2-four--9e4ec-ht-one-four-more-not-locked/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  staff-access.spec.ts:62:1 › US-13.2: four wrong PINs, a right one, four more: not locked ─────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/staff-access-US-13-2-four--9e4ec-ht-one-four-more-not-locked/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/staff-access-US-13-2-four--9e4ec-ht-one-four-more-not-locked/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/staff-access-US-13-2-four--9e4ec-ht-one-four-more-not-locked/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-13.3: five wrong PINs in a row lock the account" classname="staff-access.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/staff-access-US-13-3-five--650fd-s-in-a-row-lock-the-account/error-context.md]]
+
+[[ATTACHMENT|artifacts/staff-access-US-13-3-five--650fd-s-in-a-row-lock-the-account/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  staff-access.spec.ts:78:1 › US-13.3: five wrong PINs in a row lock the account ───────────────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/staff-access-US-13-3-five--650fd-s-in-a-row-lock-the-account/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/staff-access-US-13-3-five--650fd-s-in-a-row-lock-the-account/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/staff-access-US-13-3-five--650fd-s-in-a-row-lock-the-account/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-13.4: signed out, the tablet shows no orders" classname="staff-access.spec.ts" time="0.009">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/error-context.md]]
+
+[[ATTACHMENT|artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  staff-access.spec.ts:105:1 › US-13.4: signed out, the tablet shows no orders ─────────────────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="statuses.spec.ts" timestamp="2026-12-18T13:07:18.632Z" hostname="" tests="3" failures="0" skipped="0" time="0.031" errors="3">
+<testcase name="US-07.1 US-10.1 US-10.6: the phone follows each step, pickup is confirmed" classname="statuses.spec.ts" time="0.01">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/error-context.md]]
+
+[[ATTACHMENT|artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  statuses.spec.ts:10:1 › US-07.1 US-10.1 US-10.6: the phone follows each step, pickup is confirmed 
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-10.2: a picked up order reaches the tablet with only the last 4 digits" classname="statuses.spec.ts" time="0.011">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/error-context.md]]
+
+[[ATTACHMENT|artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  statuses.spec.ts:47:1 › US-10.2: a picked up order reaches the tablet with only the last 4 digits 
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-10.3: a change from an out-of-date status is rejected" classname="statuses.spec.ts" time="0.01">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/error-context.md]]
+
+[[ATTACHMENT|artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/trace.zip]]
+]]>
+</system-out>
+<error message="The app is not running at http://localhost:5173. The suite starts it with &quot;pnpm e2e:serve&quot; once that script and both apps exist." type="Error">
+<![CDATA[  statuses.spec.ts:84:1 › US-10.3: a change from an out-of-date status is rejected ─────────────────
+
+    Error: The app is not running at http://localhost:5173. The suite starts it with "pnpm e2e:serve" once that script and both apps exist.
+
+       at ../support/fixtures.ts:57
+
+      55 |       for (const url of [CUSTOMER_URL, CREW_URL]) {
+      56 |         if (!(await reachable(url))) {
+    > 57 |           throw new Error(
+         |                 ^
+      58 |             `The app is not running at ${url}. The suite starts it with "pnpm ${SCRIPTS.serve}" once that script and both apps exist.`,
+      59 |           );
+      60 |         }
+        at Object.base.extend.appRunning.auto (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:57:17)
+
+    Error Context: ../runs/2026-12-18_0807_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0807_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0807_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

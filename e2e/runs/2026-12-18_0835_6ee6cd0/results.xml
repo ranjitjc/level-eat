@@ -1,0 +1,1689 @@
+<testsuites id="" name="" tests="34" failures="5" skipped="0" errors="23" time="384.428435">
+<testsuite name="cancel.spec.ts" timestamp="2026-12-18T13:35:18.351Z" hostname="" tests="2" failures="2" skipped="0" time="4.236" errors="0">
+<testcase name="US-11.1 US-11.2 US-07.2: cancel needs a reason and a confirm, and the phone shows it" classname="cancel.spec.ts" time="1.869">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/error-context.md]]
+
+[[ATTACHMENT|artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  cancel.spec.ts:8:1 › US-11.1 US-11.2 US-07.2: cancel needs a reason and a confirm, and the phone shows it 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Your PIN is saved.')
+    Expected: visible
+    Error: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:
+        1) <p class="rs-alert__title">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })
+        2) <div class="le-vh" role="status" aria-live="polite">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')
+
+    Call log:
+      - Expect "toBeVisible" getByText('Your PIN is saved.') with timeout 10000ms
+      - waiting for getByText('Your PIN is saved.')
+
+
+       at ../support/tablet.ts:25
+
+      23 |   await fillSetup(page, code);
+      24 |   await expect(queueHeading(page)).toBeVisible();
+    > 25 |   await expect(page.getByText('Your PIN is saved.')).toBeVisible();
+         |                                                      ^
+      26 |   const notice = page.getByText(/Your sign-in name is .+\./);
+      27 |   const name = (await notice.innerText()).match(/Your sign-in name is (.+?)\./)?.[1];
+      28 |   if (!name) throw new Error('The setup notice does not give the sign-in name.');
+        at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)
+        at Object.tablet (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:74:5)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="US-11.1: a ready order can be cancelled" classname="cancel.spec.ts" time="2.367">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/error-context.md]]
+
+[[ATTACHMENT|artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/trace.zip]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[The manager already has a PIN. Use reset-manager to replace it.
+file:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36
+  if (result.status !== 0) throw new Error(`"${command} ${args.join(' ')}" failed.`);
+                                 ^
+
+Error: "node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code" failed.
+    at run [90m(file:///Users/ranjit/dev/git/level-eat/[39mscripts/env.ts:36:34[90m)[39m
+    at [90mfile:///Users/ranjit/dev/git/level-eat/[39mscripts/e2e-app.ts:36:3
+[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)[39m
+[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)[39m
+[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)[39m
+
+Node.js v22.23.5
+]]>
+</system-err>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  cancel.spec.ts:63:1 › US-11.1: a ready order can be cancelled ────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Your PIN is saved.')
+    Expected: visible
+    Error: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:
+        1) <p class="rs-alert__title">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })
+        2) <div class="le-vh" role="status" aria-live="polite">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')
+
+    Call log:
+      - Expect "toBeVisible" getByText('Your PIN is saved.') with timeout 10000ms
+      - waiting for getByText('Your PIN is saved.')
+
+
+       at ../support/tablet.ts:25
+
+      23 |   await fillSetup(page, code);
+      24 |   await expect(queueHeading(page)).toBeVisible();
+    > 25 |   await expect(page.getByText('Your PIN is saved.')).toBeVisible();
+         |                                                      ^
+      26 |   const notice = page.getByText(/Your sign-in name is .+\./);
+      27 |   const name = (await notice.innerText()).match(/Your sign-in name is (.+?)\./)?.[1];
+      28 |   if (!name) throw new Error('The setup notice does not give the sign-in name.');
+        at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)
+        at Object.tablet (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:74:5)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="menu-and-item.spec.ts" timestamp="2026-12-18T13:35:18.351Z" hostname="" tests="7" failures="1" skipped="0" time="34.289" errors="2">
+<testcase name="US-01.1: the menu lists categories with named, priced items" classname="menu-and-item.spec.ts" time="0.383">
+</testcase>
+<testcase name="US-01.2: the seeded menu is big enough" classname="menu-and-item.spec.ts" time="2.356">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/error-context.md]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/trace.zip]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[The manager already has a PIN. Use reset-manager to replace it.
+file:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36
+  if (result.status !== 0) throw new Error(`"${command} ${args.join(' ')}" failed.`);
+                                 ^
+
+Error: "node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code" failed.
+    at run [90m(file:///Users/ranjit/dev/git/level-eat/[39mscripts/env.ts:36:34[90m)[39m
+    at [90mfile:///Users/ranjit/dev/git/level-eat/[39mscripts/e2e-app.ts:36:3
+[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)[39m
+[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)[39m
+[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)[39m
+
+Node.js v22.23.5
+]]>
+</system-err>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  menu-and-item.spec.ts:27:1 › US-01.2: the seeded menu is big enough ──────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Your PIN is saved.')
+    Expected: visible
+    Error: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:
+        1) <p class="rs-alert__title">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })
+        2) <div class="le-vh" role="status" aria-live="polite">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')
+
+    Call log:
+      - Expect "toBeVisible" getByText('Your PIN is saved.') with timeout 10000ms
+      - waiting for getByText('Your PIN is saved.')
+
+
+       at ../support/tablet.ts:25
+
+      23 |   await fillSetup(page, code);
+      24 |   await expect(queueHeading(page)).toBeVisible();
+    > 25 |   await expect(page.getByText('Your PIN is saved.')).toBeVisible();
+         |                                                      ^
+      26 |   const notice = page.getByText(/Your sign-in name is .+\./);
+      27 |   const name = (await notice.innerText()).match(/Your sign-in name is (.+?)\./)?.[1];
+      28 |   if (!name) throw new Error('The setup notice does not give the sign-in name.');
+        at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)
+        at Object.tablet (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:74:5)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="US-02.1: an item with no bread is not added" classname="menu-and-item.spec.ts" time="0.456">
+</testcase>
+<testcase name="US-02.2: only one bread stays selected" classname="menu-and-item.spec.ts" time="0.431">
+</testcase>
+<testcase name="US-02.3: a priced option raises the price by its price" classname="menu-and-item.spec.ts" time="15.106">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/error-context.md]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  menu-and-item.spec.ts:72:1 › US-02.3: a priced option raises the price by its price ──────────────
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/menu-and-item.spec.ts:74:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-02.4: a full group takes no more selections" classname="menu-and-item.spec.ts" time="0.451">
+</testcase>
+<testcase name="US-03.4: the cart adds up several items with 8.875% tax and no tip" classname="menu-and-item.spec.ts" time="15.106">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/error-context.md]]
+
+[[ATTACHMENT|artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  menu-and-item.spec.ts:109:1 › US-03.4: the cart adds up several items with 8.875% tax and no tip ─
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/menu-and-item.spec.ts:110:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="order-and-queue.spec.ts" timestamp="2026-12-18T13:35:18.351Z" hostname="" tests="3" failures="1" skipped="0" time="32.715" errors="2">
+<testcase name="US-05.1 US-09.1 NFR-SYNC-01: a phone order reaches the tablet within 2 seconds" classname="order-and-queue.spec.ts" time="2.462">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/error-context.md]]
+
+[[ATTACHMENT|artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/trace.zip]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[The manager already has a PIN. Use reset-manager to replace it.
+file:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36
+  if (result.status !== 0) throw new Error(`"${command} ${args.join(' ')}" failed.`);
+                                 ^
+
+Error: "node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code" failed.
+    at run [90m(file:///Users/ranjit/dev/git/level-eat/[39mscripts/env.ts:36:34[90m)[39m
+    at [90mfile:///Users/ranjit/dev/git/level-eat/[39mscripts/e2e-app.ts:36:3
+[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)[39m
+[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)[39m
+[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)[39m
+
+Node.js v22.23.5
+]]>
+</system-err>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  order-and-queue.spec.ts:10:1 › US-05.1 US-09.1 NFR-SYNC-01: a phone order reaches the tablet within 2 seconds 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Your PIN is saved.')
+    Expected: visible
+    Error: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:
+        1) <p class="rs-alert__title">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })
+        2) <div class="le-vh" role="status" aria-live="polite">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')
+
+    Call log:
+      - Expect "toBeVisible" getByText('Your PIN is saved.') with timeout 10000ms
+      - waiting for getByText('Your PIN is saved.')
+
+
+       at ../support/tablet.ts:25
+
+      23 |   await fillSetup(page, code);
+      24 |   await expect(queueHeading(page)).toBeVisible();
+    > 25 |   await expect(page.getByText('Your PIN is saved.')).toBeVisible();
+         |                                                      ^
+      26 |   const notice = page.getByText(/Your sign-in name is .+\./);
+      27 |   const name = (await notice.innerText()).match(/Your sign-in name is (.+?)\./)?.[1];
+      28 |   if (!name) throw new Error('The setup notice does not give the sign-in name.');
+        at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)
+        at Object.tablet (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:74:5)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="US-09.2 US-09.3: the queue is oldest first and marks new orders" classname="order-and-queue.spec.ts" time="15.13">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/error-context.md]]
+
+[[ATTACHMENT|artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/trace.zip]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[The manager already has a PIN. Use reset-manager to replace it.
+file:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36
+  if (result.status !== 0) throw new Error(`"${command} ${args.join(' ')}" failed.`);
+                                 ^
+
+Error: "node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code" failed.
+    at run [90m(file:///Users/ranjit/dev/git/level-eat/[39mscripts/env.ts:36:34[90m)[39m
+    at [90mfile:///Users/ranjit/dev/git/level-eat/[39mscripts/e2e-app.ts:36:3
+[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)[39m
+[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)[39m
+[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)[39m
+
+Node.js v22.23.5
+]]>
+</system-err>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  order-and-queue.spec.ts:40:1 › US-09.2 US-09.3: the queue is oldest first and marks new orders ───
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/order-and-queue.spec.ts:46:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-07.5 US-08.1: no cancel or notifications, and the order survives a reload" classname="order-and-queue.spec.ts" time="15.123">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/error-context.md]]
+
+[[ATTACHMENT|artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  order-and-queue.spec.ts:64:1 › US-07.5 US-08.1: no cancel or notifications, and the order survives a reload 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/order-and-queue.spec.ts:77:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="payment-and-retry.spec.ts" timestamp="2026-12-18T13:35:18.351Z" hostname="" tests="8" failures="0" skipped="0" time="121.082" errors="8">
+<testcase name="US-05.3: card 4000 0000 0000 0002 is declined, keeping the cart, name and number" classname="payment-and-retry.spec.ts" time="15.137">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:26:3 › US-05.3: card 4000 0000 0000 0002 is declined, keeping the cart, name and number 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:31:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-05.3: card 1234 5678 9012 3456 is declined, keeping the cart, name and number" classname="payment-and-retry.spec.ts" time="15.155">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:26:3 › US-05.3: card 1234 5678 9012 3456 is declined, keeping the cart, name and number 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:31:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-05.2 US-06.11: invalid fields send no order" classname="payment-and-retry.spec.ts" time="15.115">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:49:1 › US-05.2 US-06.11: invalid fields send no order ──────────────────
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:51:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-06.1: a lost reply and a retry make exactly one order" classname="payment-and-retry.spec.ts" time="15.143">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:75:1 › US-06.1: a lost reply and a retry make exactly one order ────────
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:77:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-06.2 US-06.6: a retry after reload asks only for card" classname="payment-and-retry.spec.ts" time="15.147">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:102:1 › US-06.2 US-06.6: a retry after reload asks only for card ───────
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:104:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-06.4: after 10 seconds with no reply the outcome is unknown" classname="payment-and-retry.spec.ts" time="15.118">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:125:1 › US-06.4: after 10 seconds with no reply the outcome is unknown ─
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:126:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-06.3: a double tap on Pay makes one order" classname="payment-and-retry.spec.ts" time="15.157">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:142:1 › US-06.3: a double tap on Pay makes one order ───────────────────
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:144:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-06.11 NFR-REL-02: offline nothing is sent or queued" classname="payment-and-retry.spec.ts" time="15.11">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/error-context.md]]
+
+[[ATTACHMENT|artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  payment-and-retry.spec.ts:151:1 › US-06.11 NFR-REL-02: offline nothing is sent or queued ─────────
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:154:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="resync.spec.ts" timestamp="2026-12-18T13:35:18.351Z" hostname="" tests="3" failures="0" skipped="0" time="45.334" errors="3">
+<testcase name="US-07.3 US-07.4: an offline phone says so, then shows the current status" classname="resync.spec.ts" time="15.117">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/error-context.md]]
+
+[[ATTACHMENT|artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  resync.spec.ts:11:1 › US-07.3 US-07.4: an offline phone says so, then shows the current status ───
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Test ended.
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/resync.spec.ts:19:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-09.5 NFR-REL-01: tablet goOffline: banner, buttons off, then orders within 5 seconds" classname="resync.spec.ts" time="15.106">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/error-context.md]]
+
+[[ATTACHMENT|artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  resync.spec.ts:41:3 › US-09.5 NFR-REL-01: tablet goOffline: banner, buttons off, then orders within 5 seconds 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/resync.spec.ts:49:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-09.5 NFR-REL-01: tablet loseServer: banner, buttons off, then orders within 5 seconds" classname="resync.spec.ts" time="15.111">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/error-context.md]]
+
+[[ATTACHMENT|artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  resync.spec.ts:41:3 › US-09.5 NFR-REL-01: tablet loseServer: banner, buttons off, then orders within 5 seconds 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/resync.spec.ts:49:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="sold-out.spec.ts" timestamp="2026-12-18T13:35:18.351Z" hostname="" tests="4" failures="0" skipped="0" time="60.565" errors="4">
+<testcase name="US-12.2 US-12.3: a sold out item shows on menu and cart within 2 seconds, and comes back" classname="sold-out.spec.ts" time="15.135">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/error-context.md]]
+
+[[ATTACHMENT|artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  sold-out.spec.ts:37:1 › US-12.2 US-12.3: a sold out item shows on menu and cart within 2 seconds, and comes back 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/sold-out.spec.ts:42:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-12.1 US-03.6: a sold out ingredient flags the cart line and unselects on the open item" classname="sold-out.spec.ts" time="15.143">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/error-context.md]]
+
+[[ATTACHMENT|artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  sold-out.spec.ts:71:1 › US-12.1 US-03.6: a sold out ingredient flags the cart line and unselects on the open item 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/sold-out.spec.ts:76:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-05.5: an order with something just sold out is rejected and named" classname="sold-out.spec.ts" time="15.15">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/error-context.md]]
+
+[[ATTACHMENT|artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  sold-out.spec.ts:109:1 › US-05.5: an order with something just sold out is rejected and named ────
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/sold-out.spec.ts:114:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-12.5: an accepted order is not changed by a sell out" classname="sold-out.spec.ts" time="15.137">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/error-context.md]]
+
+[[ATTACHMENT|artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  sold-out.spec.ts:142:1 › US-12.5: an accepted order is not changed by a sell out ─────────────────
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/sold-out.spec.ts:144:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="staff-access.spec.ts" timestamp="2026-12-18T13:35:18.351Z" hostname="" tests="4" failures="1" skipped="0" time="26.644" errors="1">
+<testcase name="US-14.1 US-14.2: first-run setup needs the code, which works once" classname="staff-access.spec.ts" time="2.454">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/error-context.md]]
+
+[[ATTACHMENT|artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/trace.zip]]
+]]>
+</system-out>
+<system-err>
+<![CDATA[The manager already has a PIN. Use reset-manager to replace it.
+file:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36
+  if (result.status !== 0) throw new Error(`"${command} ${args.join(' ')}" failed.`);
+                                 ^
+
+Error: "node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code" failed.
+    at run [90m(file:///Users/ranjit/dev/git/level-eat/[39mscripts/env.ts:36:34[90m)[39m
+    at [90mfile:///Users/ranjit/dev/git/level-eat/[39mscripts/e2e-app.ts:36:3
+[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)[39m
+[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)[39m
+[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)[39m
+
+Node.js v22.23.5
+]]>
+</system-err>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  staff-access.spec.ts:28:1 › US-14.1 US-14.2: first-run setup needs the code, which works once ────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Your PIN is saved.')
+    Expected: visible
+    Error: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:
+        1) <p class="rs-alert__title">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })
+        2) <div class="le-vh" role="status" aria-live="polite">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')
+
+    Call log:
+      - Expect "toBeVisible" getByText('Your PIN is saved.') with timeout 10000ms
+      - waiting for getByText('Your PIN is saved.')
+
+
+       at ../support/tablet.ts:25
+
+      23 |   await fillSetup(page, code);
+      24 |   await expect(queueHeading(page)).toBeVisible();
+    > 25 |   await expect(page.getByText('Your PIN is saved.')).toBeVisible();
+         |                                                      ^
+      26 |   const notice = page.getByText(/Your sign-in name is .+\./);
+      27 |   const name = (await notice.innerText()).match(/Your sign-in name is (.+?)\./)?.[1];
+      28 |   if (!name) throw new Error('The setup notice does not give the sign-in name.');
+        at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/staff-access.spec.ts:45:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="US-13.2: four wrong PINs, a right one, four more: not locked" classname="staff-access.spec.ts" time="4.292">
+</testcase>
+<testcase name="US-13.3: five wrong PINs in a row lock the account" classname="staff-access.spec.ts" time="4.758">
+<system-err>
+<![CDATA[The manager already has a PIN. Use reset-manager to replace it.
+file:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36
+  if (result.status !== 0) throw new Error(`"${command} ${args.join(' ')}" failed.`);
+                                 ^
+
+Error: "node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code" failed.
+    at run [90m(file:///Users/ranjit/dev/git/level-eat/[39mscripts/env.ts:36:34[90m)[39m
+    at [90mfile:///Users/ranjit/dev/git/level-eat/[39mscripts/e2e-app.ts:36:3
+[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)[39m
+[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)[39m
+[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)[39m
+
+Node.js v22.23.5
+]]>
+</system-err>
+</testcase>
+<testcase name="US-13.4: signed out, the tablet shows no orders" classname="staff-access.spec.ts" time="15.14">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/error-context.md]]
+
+[[ATTACHMENT|artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  staff-access.spec.ts:105:1 › US-13.4: signed out, the tablet shows no orders ─────────────────────
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/staff-access.spec.ts:107:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="statuses.spec.ts" timestamp="2026-12-18T13:35:18.351Z" hostname="" tests="3" failures="0" skipped="0" time="45.421" errors="3">
+<testcase name="US-07.1 US-10.1 US-10.6: the phone follows each step, pickup is confirmed" classname="statuses.spec.ts" time="15.144">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/error-context.md]]
+
+[[ATTACHMENT|artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  statuses.spec.ts:10:1 › US-07.1 US-10.1 US-10.6: the phone follows each step, pickup is confirmed 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/statuses.spec.ts:15:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-10.2: a picked up order reaches the tablet with only the last 4 digits" classname="statuses.spec.ts" time="15.14">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/error-context.md]]
+
+[[ATTACHMENT|artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  statuses.spec.ts:47:1 › US-10.2: a picked up order reaches the tablet with only the last 4 digits 
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/statuses.spec.ts:61:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="US-10.3: a change from an out-of-date status is rejected" classname="statuses.spec.ts" time="15.137">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/test-failed-3.png]]
+
+[[ATTACHMENT|artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/error-context.md]]
+
+[[ATTACHMENT|artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 15000ms exceeded." type="Error">
+<![CDATA[  statuses.spec.ts:84:1 › US-10.3: a change from an out-of-date status is rejected ─────────────────
+
+    Test timeout of 15000ms exceeded.
+
+    Error: locator.check: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()
+
+
+       at ../support/phone.ts:65
+
+      63 |     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
+      64 |     const boxes = group.getByRole('checkbox', { disabled: false });
+    > 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
+         |                                                                   ^
+      66 |   }
+      67 | }
+      68 |
+        at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)
+        at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)
+        at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)
+        at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/statuses.spec.ts:93:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

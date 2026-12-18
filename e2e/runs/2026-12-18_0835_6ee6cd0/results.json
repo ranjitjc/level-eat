@@ -1,0 +1,2421 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@22/22.23.5_3/bin/node",
+      "/Users/ranjit/dev/git/level-eat/node_modules/.pnpm/@playwright+test@1.65.2/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "e2e/playwright.config.ts",
+      "--timeout=15000"
+    ],
+    "configFile": "/Users/ranjit/dev/git/level-eat/e2e/playwright.config.ts",
+    "rootDir": "/Users/ranjit/dev/git/level-eat/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/Users/ranjit/dev/git/level-eat/e2e/support/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/ranjit/dev/git/level-eat/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 15000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/Users/ranjit/dev/git/level-eat/e2e/tests",
+        "snapshotDir": "/Users/ranjit/dev/git/level-eat/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 15000,
+        "use": {
+          "browserName": "chromium",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "locale": "en-US"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/results.xml"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "pnpm run e2e:serve",
+      "cwd": "/Users/ranjit/dev/git/level-eat",
+      "url": "http://localhost:5174",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "cancel.spec.ts",
+      "file": "cancel.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "US-11.1 US-11.2 US-07.2: cancel needs a reason and a confirm, and the phone shows it",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1869,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n\n    at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)\n    at Object.tablet (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:74:5)",
+                    "location": {
+                      "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                      "column": 54,
+                      "line": 25
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m../support/tablet.ts:25\n\n \u001b[90m 23 |\u001b[39m   \u001b[36mawait\u001b[39m fillSetup(page\u001b[33m,\u001b[39m code)\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m   \u001b[36mawait\u001b[39m expect(queueHeading(page))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Your PIN is saved.'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m   \u001b[36mconst\u001b[39m notice \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Your sign-in name is .+\\./\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[36mconst\u001b[39m name \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m notice\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mmatch(\u001b[35m/Your sign-in name is (.+?)\\./\u001b[39m)\u001b[33m?.\u001b[39m[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39m\n \u001b[90m 28 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mname) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'The setup notice does not give the sign-in name.'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                        "column": 54,
+                        "line": 25
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n\n\n   at ../support/tablet.ts:25\n\n  23 |   await fillSetup(page, code);\n  24 |   await expect(queueHeading(page)).toBeVisible();\n> 25 |   await expect(page.getByText('Your PIN is saved.')).toBeVisible();\n     |                                                      ^\n  26 |   const notice = page.getByText(/Your sign-in name is .+\\./);\n  27 |   const name = (await notice.innerText()).match(/Your sign-in name is (.+?)\\./)?.[1];\n  28 |   if (!name) throw new Error('The setup notice does not give the sign-in name.');\n    at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)\n    at Object.tablet (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:74:5)"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:35:18.577Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-US-11-2-US--63f7c-firm-and-the-phone-shows-it/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                    "column": 54,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "059c3cd168c5793e469b-0e6679672e5bb1a2ca2a",
+          "file": "cancel.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "US-11.1: a ready order can be cancelled",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2367,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n\n    at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)\n    at Object.tablet (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:74:5)",
+                    "location": {
+                      "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                      "column": 54,
+                      "line": 25
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m../support/tablet.ts:25\n\n \u001b[90m 23 |\u001b[39m   \u001b[36mawait\u001b[39m fillSetup(page\u001b[33m,\u001b[39m code)\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m   \u001b[36mawait\u001b[39m expect(queueHeading(page))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Your PIN is saved.'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m   \u001b[36mconst\u001b[39m notice \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Your sign-in name is .+\\./\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[36mconst\u001b[39m name \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m notice\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mmatch(\u001b[35m/Your sign-in name is (.+?)\\./\u001b[39m)\u001b[33m?.\u001b[39m[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39m\n \u001b[90m 28 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mname) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'The setup notice does not give the sign-in name.'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                        "column": 54,
+                        "line": 25
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n\n\n   at ../support/tablet.ts:25\n\n  23 |   await fillSetup(page, code);\n  24 |   await expect(queueHeading(page)).toBeVisible();\n> 25 |   await expect(page.getByText('Your PIN is saved.')).toBeVisible();\n     |                                                      ^\n  26 |   const notice = page.getByText(/Your sign-in name is .+\\./);\n  27 |   const name = (await notice.innerText()).match(/Your sign-in name is (.+?)\\./)?.[1];\n  28 |   if (!name) throw new Error('The setup notice does not give the sign-in name.');\n    at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)\n    at Object.tablet (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:74:5)"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "The manager already has a PIN. Use reset-manager to replace it.\nfile:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36\n  if (result.status !== 0) throw new Error(`\"${command} ${args.join(' ')}\" failed.`);\n                                 ^\n\nError: \"node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code\" failed.\n    at run \u001b[90m(file:///Users/ranjit/dev/git/level-eat/\u001b[39mscripts/env.ts:36:34\u001b[90m)\u001b[39m\n    at \u001b[90mfile:///Users/ranjit/dev/git/level-eat/\u001b[39mscripts/e2e-app.ts:36:3\n\u001b[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\u001b[39m\n\u001b[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\u001b[39m\n\u001b[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\u001b[39m\n\nNode.js v22.23.5\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:35:20.856Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/cancel-US-11-1-a-ready-order-can-be-cancelled/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                    "column": 54,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "059c3cd168c5793e469b-c2e24c77cd0ecb321f64",
+          "file": "cancel.spec.ts",
+          "line": 63,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "menu-and-item.spec.ts",
+      "file": "menu-and-item.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "US-01.1: the menu lists categories with named, priced items",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 383,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:35:23.636Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb449bb9a600a9130158-ce2df3f1ed68626afafe",
+          "file": "menu-and-item.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "US-01.2: the seeded menu is big enough",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2356,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n\n    at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)\n    at Object.tablet (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:74:5)",
+                    "location": {
+                      "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                      "column": 54,
+                      "line": 25
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m../support/tablet.ts:25\n\n \u001b[90m 23 |\u001b[39m   \u001b[36mawait\u001b[39m fillSetup(page\u001b[33m,\u001b[39m code)\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m   \u001b[36mawait\u001b[39m expect(queueHeading(page))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Your PIN is saved.'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m   \u001b[36mconst\u001b[39m notice \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Your sign-in name is .+\\./\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[36mconst\u001b[39m name \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m notice\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mmatch(\u001b[35m/Your sign-in name is (.+?)\\./\u001b[39m)\u001b[33m?.\u001b[39m[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39m\n \u001b[90m 28 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mname) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'The setup notice does not give the sign-in name.'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                        "column": 54,
+                        "line": 25
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n\n\n   at ../support/tablet.ts:25\n\n  23 |   await fillSetup(page, code);\n  24 |   await expect(queueHeading(page)).toBeVisible();\n> 25 |   await expect(page.getByText('Your PIN is saved.')).toBeVisible();\n     |                                                      ^\n  26 |   const notice = page.getByText(/Your sign-in name is .+\\./);\n  27 |   const name = (await notice.innerText()).match(/Your sign-in name is (.+?)\\./)?.[1];\n  28 |   if (!name) throw new Error('The setup notice does not give the sign-in name.');\n    at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)\n    at Object.tablet (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:74:5)"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "The manager already has a PIN. Use reset-manager to replace it.\nfile:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36\n  if (result.status !== 0) throw new Error(`\"${command} ${args.join(' ')}\" failed.`);\n                                 ^\n\nError: \"node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code\" failed.\n    at run \u001b[90m(file:///Users/ranjit/dev/git/level-eat/\u001b[39mscripts/env.ts:36:34\u001b[90m)\u001b[39m\n    at \u001b[90mfile:///Users/ranjit/dev/git/level-eat/\u001b[39mscripts/e2e-app.ts:36:3\n\u001b[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\u001b[39m\n\u001b[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\u001b[39m\n\u001b[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\u001b[39m\n\nNode.js v22.23.5\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:35:24.105Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-01-2-the-seeded-menu-is-big-enough/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                    "column": 54,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fb449bb9a600a9130158-b92699c735944527311a",
+          "file": "menu-and-item.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "US-02.1: an item with no bread is not added",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 456,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:35:26.776Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb449bb9a600a9130158-1d02c7b2f3677c4f83df",
+          "file": "menu-and-item.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "US-02.2: only one bread stays selected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 431,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:35:27.319Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb449bb9a600a9130158-2f82b6ad2fdfb14fe647",
+          "file": "menu-and-item.spec.ts",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "US-02.3: a priced option raises the price by its price",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15106,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/menu-and-item.spec.ts:74:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:35:27.755Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-02-3-a-pr-48c53-ises-the-price-by-its-price/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fb449bb9a600a9130158-1c8f147b76707cc6f101",
+          "file": "menu-and-item.spec.ts",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "US-02.4: a full group takes no more selections",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 451,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:35:43.130Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb449bb9a600a9130158-8811d72819634b11162d",
+          "file": "menu-and-item.spec.ts",
+          "line": 91,
+          "column": 1
+        },
+        {
+          "title": "US-03.4: the cart adds up several items with 8.875% tax and no tip",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15106,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/menu-and-item.spec.ts:110:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:35:43.665Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/menu-and-item-US-03-4-the--bbe50-s-with-8-875-tax-and-no-tip/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fb449bb9a600a9130158-d183bf9c1c3893df8cb0",
+          "file": "menu-and-item.spec.ts",
+          "line": 109,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "order-and-queue.spec.ts",
+      "file": "order-and-queue.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "US-05.1 US-09.1 NFR-SYNC-01: a phone order reaches the tablet within 2 seconds",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2462,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n\n    at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)\n    at Object.tablet (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:74:5)",
+                    "location": {
+                      "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                      "column": 54,
+                      "line": 25
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m../support/tablet.ts:25\n\n \u001b[90m 23 |\u001b[39m   \u001b[36mawait\u001b[39m fillSetup(page\u001b[33m,\u001b[39m code)\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m   \u001b[36mawait\u001b[39m expect(queueHeading(page))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Your PIN is saved.'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m   \u001b[36mconst\u001b[39m notice \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Your sign-in name is .+\\./\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[36mconst\u001b[39m name \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m notice\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mmatch(\u001b[35m/Your sign-in name is (.+?)\\./\u001b[39m)\u001b[33m?.\u001b[39m[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39m\n \u001b[90m 28 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mname) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'The setup notice does not give the sign-in name.'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                        "column": 54,
+                        "line": 25
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n\n\n   at ../support/tablet.ts:25\n\n  23 |   await fillSetup(page, code);\n  24 |   await expect(queueHeading(page)).toBeVisible();\n> 25 |   await expect(page.getByText('Your PIN is saved.')).toBeVisible();\n     |                                                      ^\n  26 |   const notice = page.getByText(/Your sign-in name is .+\\./);\n  27 |   const name = (await notice.innerText()).match(/Your sign-in name is (.+?)\\./)?.[1];\n  28 |   if (!name) throw new Error('The setup notice does not give the sign-in name.');\n    at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)\n    at Object.tablet (/Users/ranjit/dev/git/level-eat/e2e/support/fixtures.ts:74:5)"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "The manager already has a PIN. Use reset-manager to replace it.\nfile:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36\n  if (result.status !== 0) throw new Error(`\"${command} ${args.join(' ')}\" failed.`);\n                                 ^\n\nError: \"node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code\" failed.\n    at run \u001b[90m(file:///Users/ranjit/dev/git/level-eat/\u001b[39mscripts/env.ts:36:34\u001b[90m)\u001b[39m\n    at \u001b[90mfile:///Users/ranjit/dev/git/level-eat/\u001b[39mscripts/e2e-app.ts:36:3\n\u001b[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\u001b[39m\n\u001b[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\u001b[39m\n\u001b[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\u001b[39m\n\nNode.js v22.23.5\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:35:59.049Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-05-1-US-17e65-the-tablet-within-2-seconds/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                    "column": 54,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "044ab298ee6ea2307861-e1869625cef8c6f9a54e",
+          "file": "order-and-queue.spec.ts",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "US-09.2 US-09.3: the queue is oldest first and marks new orders",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15130,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/order-and-queue.spec.ts:46:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "The manager already has a PIN. Use reset-manager to replace it.\nfile:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36\n  if (result.status !== 0) throw new Error(`\"${command} ${args.join(' ')}\" failed.`);\n                                 ^\n\nError: \"node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code\" failed.\n    at run \u001b[90m(file:///Users/ranjit/dev/git/level-eat/\u001b[39mscripts/env.ts:36:34\u001b[90m)\u001b[39m\n    at \u001b[90mfile:///Users/ranjit/dev/git/level-eat/\u001b[39mscripts/e2e-app.ts:36:3\n\u001b[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\u001b[39m\n\u001b[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\u001b[39m\n\u001b[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\u001b[39m\n\nNode.js v22.23.5\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:36:01.911Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-09-2-US-6fb33--first-and-marks-new-orders/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "044ab298ee6ea2307861-0ff7d0b699d7361aa078",
+          "file": "order-and-queue.spec.ts",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "US-07.5 US-08.1: no cancel or notifications, and the order survives a reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15123,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/order-and-queue.spec.ts:77:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:36:17.424Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/order-and-queue-US-07-5-US-98643-the-order-survives-a-reload/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "044ab298ee6ea2307861-63bc3c59d9125519a7a5",
+          "file": "order-and-queue.spec.ts",
+          "line": 64,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "payment-and-retry.spec.ts",
+      "file": "payment-and-retry.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "US-05.3: card 4000 0000 0000 0002 is declined, keeping the cart, name and number",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15137,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:31:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:36:32.907Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--2befa-ng-the-cart-name-and-number/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aeb0cd9c875f051f91de-69a5f8e11ea6e27bc3c4",
+          "file": "payment-and-retry.spec.ts",
+          "line": 26,
+          "column": 3
+        },
+        {
+          "title": "US-05.3: card 1234 5678 9012 3456 is declined, keeping the cart, name and number",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15155,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:31:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:36:48.439Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-3--27623-ng-the-cart-name-and-number/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aeb0cd9c875f051f91de-1b8bb378f036854c39b8",
+          "file": "payment-and-retry.spec.ts",
+          "line": 26,
+          "column": 3
+        },
+        {
+          "title": "US-05.2 US-06.11: invalid fields send no order",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15115,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:51:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:37:04.029Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-05-2--92efd-nvalid-fields-send-no-order/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aeb0cd9c875f051f91de-b7028e8864e1feb91e31",
+          "file": "payment-and-retry.spec.ts",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "US-06.1: a lost reply and a retry make exactly one order",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15143,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:77:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:37:19.560Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-1--e6390-etry-make-exactly-one-order/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aeb0cd9c875f051f91de-c789e5a6856992ec0fab",
+          "file": "payment-and-retry.spec.ts",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "US-06.2 US-06.6: a retry after reload asks only for card",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15147,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:104:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:37:35.125Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-2--bbbde-r-reload-asks-only-for-card/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aeb0cd9c875f051f91de-2e7b0be617115a0ef075",
+          "file": "payment-and-retry.spec.ts",
+          "line": 102,
+          "column": 1
+        },
+        {
+          "title": "US-06.4: after 10 seconds with no reply the outcome is unknown",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15118,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:126:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:37:50.716Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-4--08fb3-eply-the-outcome-is-unknown/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aeb0cd9c875f051f91de-ed200e304ffcae5c2e6d",
+          "file": "payment-and-retry.spec.ts",
+          "line": 125,
+          "column": 1
+        },
+        {
+          "title": "US-06.3: a double tap on Pay makes one order",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15157,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:144:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:38:06.228Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-3--95592--tap-on-Pay-makes-one-order/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aeb0cd9c875f051f91de-2afeda371ae4f25ebd56",
+          "file": "payment-and-retry.spec.ts",
+          "line": 142,
+          "column": 1
+        },
+        {
+          "title": "US-06.11 NFR-REL-02: offline nothing is sent or queued",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 15,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15110,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/payment-and-retry.spec.ts:154:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:38:21.800Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/payment-and-retry-US-06-11-23446-e-nothing-is-sent-or-queued/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aeb0cd9c875f051f91de-ad2fbcf43085d185f5f8",
+          "file": "payment-and-retry.spec.ts",
+          "line": 151,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "resync.spec.ts",
+      "file": "resync.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "US-07.3 US-07.4: an offline phone says so, then shows the current status",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 16,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15117,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Test ended.\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/resync.spec.ts:19:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:38:37.295Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-07-3-US-07-4-an--b251f-en-shows-the-current-status/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0cf55b7f5e62ae101d76-f4017ae3bdb32e3ff7b8",
+          "file": "resync.spec.ts",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "US-09.5 NFR-REL-01: tablet goOffline: banner, buttons off, then orders within 5 seconds",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 17,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15106,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/resync.spec.ts:49:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:38:52.832Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--af7aa-hen-orders-within-5-seconds/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0cf55b7f5e62ae101d76-01974a1d63d6bda4be59",
+          "file": "resync.spec.ts",
+          "line": 41,
+          "column": 3
+        },
+        {
+          "title": "US-09.5 NFR-REL-01: tablet loseServer: banner, buttons off, then orders within 5 seconds",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 18,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15111,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/resync.spec.ts:49:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:39:08.340Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/resync-US-09-5-NFR-REL-01--1e6ad-hen-orders-within-5-seconds/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0cf55b7f5e62ae101d76-17ce2014c943c742f2d6",
+          "file": "resync.spec.ts",
+          "line": 41,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "sold-out.spec.ts",
+      "file": "sold-out.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "US-12.2 US-12.3: a sold out item shows on menu and cart within 2 seconds, and comes back",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 19,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15135,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/sold-out.spec.ts:42:20"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:39:23.844Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-2-US-12-3-a-c62a7-in-2-seconds-and-comes-back/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "09937563eeb8fc5e75d9-f5fb119bd2226aa8ca79",
+          "file": "sold-out.spec.ts",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "US-12.1 US-03.6: a sold out ingredient flags the cart line and unselects on the open item",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 20,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15143,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/sold-out.spec.ts:76:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:39:39.388Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-1-US-03-6-a-1c858--unselects-on-the-open-item/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "09937563eeb8fc5e75d9-14203ca9ed1d1a8e61f0",
+          "file": "sold-out.spec.ts",
+          "line": 71,
+          "column": 1
+        },
+        {
+          "title": "US-05.5: an order with something just sold out is rejected and named",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 21,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15150,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/sold-out.spec.ts:114:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:39:54.939Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-05-5-an-order--ce1fe-d-out-is-rejected-and-named/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "09937563eeb8fc5e75d9-9244f06630dc766a4c15",
+          "file": "sold-out.spec.ts",
+          "line": 109,
+          "column": 1
+        },
+        {
+          "title": "US-12.5: an accepted order is not changed by a sell out",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 22,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15137,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/sold-out.spec.ts:144:17"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:40:10.448Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/sold-out-US-12-5-an-accept-50fbc-s-not-changed-by-a-sell-out/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "09937563eeb8fc5e75d9-c9c621bd4ce6e3804444",
+          "file": "sold-out.spec.ts",
+          "line": 142,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "staff-access.spec.ts",
+      "file": "staff-access.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "US-14.1 US-14.2: first-run setup needs the code, which works once",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 23,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2454,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n\n    at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/staff-access.spec.ts:45:16",
+                    "location": {
+                      "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                      "column": 54,
+                      "line": 25
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m../support/tablet.ts:25\n\n \u001b[90m 23 |\u001b[39m   \u001b[36mawait\u001b[39m fillSetup(page\u001b[33m,\u001b[39m code)\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m   \u001b[36mawait\u001b[39m expect(queueHeading(page))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Your PIN is saved.'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m   \u001b[36mconst\u001b[39m notice \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[35m/Your sign-in name is .+\\./\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 27 |\u001b[39m   \u001b[36mconst\u001b[39m name \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m notice\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mmatch(\u001b[35m/Your sign-in name is (.+?)\\./\u001b[39m)\u001b[33m?.\u001b[39m[\u001b[35m1\u001b[39m]\u001b[33m;\u001b[39m\n \u001b[90m 28 |\u001b[39m   \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mname) \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(\u001b[32m'The setup notice does not give the sign-in name.'\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                        "column": 54,
+                        "line": 25
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Your PIN is saved.')\nExpected: visible\nError: strict mode violation: getByText('Your PIN is saved.') resolved to 2 elements:\n    1) <p class=\"rs-alert__title\">Your PIN is saved.</p> aka getByText('Your PIN is saved.', { exact: true })\n    2) <div class=\"le-vh\" role=\"status\" aria-live=\"polite\">Your PIN is saved. Your sign-in name is morgan.</div> aka getByText('Your PIN is saved. Your sign-')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Your PIN is saved.') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Your PIN is saved.')\u001b[22m\n\n\n   at ../support/tablet.ts:25\n\n  23 |   await fillSetup(page, code);\n  24 |   await expect(queueHeading(page)).toBeVisible();\n> 25 |   await expect(page.getByText('Your PIN is saved.')).toBeVisible();\n     |                                                      ^\n  26 |   const notice = page.getByText(/Your sign-in name is .+\\./);\n  27 |   const name = (await notice.innerText()).match(/Your sign-in name is (.+?)\\./)?.[1];\n  28 |   if (!name) throw new Error('The setup notice does not give the sign-in name.');\n    at completeSetup (/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts:25:54)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/staff-access.spec.ts:45:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "The manager already has a PIN. Use reset-manager to replace it.\nfile:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36\n  if (result.status !== 0) throw new Error(`\"${command} ${args.join(' ')}\" failed.`);\n                                 ^\n\nError: \"node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code\" failed.\n    at run \u001b[90m(file:///Users/ranjit/dev/git/level-eat/\u001b[39mscripts/env.ts:36:34\u001b[90m)\u001b[39m\n    at \u001b[90mfile:///Users/ranjit/dev/git/level-eat/\u001b[39mscripts/e2e-app.ts:36:3\n\u001b[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\u001b[39m\n\u001b[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\u001b[39m\n\u001b[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\u001b[39m\n\nNode.js v22.23.5\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:40:25.936Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/test-failed-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/test-failed-2.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-14-1-US-14-0ab29-s-the-code-which-works-once/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/ranjit/dev/git/level-eat/e2e/support/tablet.ts",
+                    "column": 54,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c1c40160f6ec0879c1a2-6b4b54e8d0e892fd1027",
+          "file": "staff-access.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "US-13.2: four wrong PINs, a right one, four more: not locked",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 24,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4292,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:40:28.781Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c1c40160f6ec0879c1a2-fa2d92a44e086e88aabc",
+          "file": "staff-access.spec.ts",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "US-13.3: five wrong PINs in a row lock the account",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 24,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4758,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "The manager already has a PIN. Use reset-manager to replace it.\nfile:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36\n  if (result.status !== 0) throw new Error(`\"${command} ${args.join(' ')}\" failed.`);\n                                 ^\n\nError: \"node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code\" failed.\n    at run \u001b[90m(file:///Users/ranjit/dev/git/level-eat/\u001b[39mscripts/env.ts:36:34\u001b[90m)\u001b[39m\n    at \u001b[90mfile:///Users/ranjit/dev/git/level-eat/\u001b[39mscripts/e2e-app.ts:36:3\n\u001b[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\u001b[39m\n\u001b[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\u001b[39m\n\u001b[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\u001b[39m\n\nNode.js v22.23.5\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:40:33.173Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c1c40160f6ec0879c1a2-80da3a14a0f027372be4",
+          "file": "staff-access.spec.ts",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "US-13.4: signed out, the tablet shows no orders",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 24,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15140,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/staff-access.spec.ts:107:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:40:37.935Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/staff-access-US-13-4-signed-out-the-tablet-shows-no-orders/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c1c40160f6ec0879c1a2-b2a01a743ee08a915cb5",
+          "file": "staff-access.spec.ts",
+          "line": 105,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "statuses.spec.ts",
+      "file": "statuses.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "US-07.1 US-10.1 US-10.6: the phone follows each step, pickup is confirmed",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 25,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15144,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/statuses.spec.ts:15:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:40:53.405Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-07-1-US-10-1-U-20257-ch-step-pickup-is-confirmed/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a651859d0acdd829a2cf-ab321bb233f341109101",
+          "file": "statuses.spec.ts",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "US-10.2: a picked up order reaches the tablet with only the last 4 digits",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 26,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15140,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/statuses.spec.ts:61:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:41:08.939Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a651859d0acdd829a2cf-c78703b3c4f24669412e",
+          "file": "statuses.spec.ts",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "US-10.3: a change from an out-of-date status is rejected",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 15000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 27,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 15137,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 15000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts",
+                        "column": 67,
+                        "line": 65
+                      },
+                      "message": "Error: locator.check: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('main').getByRole('group').first().getByRole('checkbox', { disabled: false }).first()\u001b[22m\n\n\n   at ../support/phone.ts:65\n\n  63 |     const min = (await group.innerText()).match(/Choose (\\d+)/)?.[1];\n  64 |     const boxes = group.getByRole('checkbox', { disabled: false });\n> 65 |     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();\n     |                                                                   ^\n  66 |   }\n  67 | }\n  68 |\n    at chooseRequired (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:65:67)\n    at addBreadItem (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:92:3)\n    at readyToPay (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:133:17)\n    at placeOrder (/Users/ranjit/dev/git/level-eat/e2e/support/phone.ts:153:17)\n    at /Users/ranjit/dev/git/level-eat/e2e/tests/statuses.spec.ts:93:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T13:41:24.469Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/test-failed-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/ranjit/dev/git/level-eat/e2e/runs/2026-12-18_0835_6ee6cd0/artifacts/statuses-US-10-3-a-change--3cd53--of-date-status-is-rejected/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a651859d0acdd829a2cf-ea9c05855fb39db1c985",
+          "file": "statuses.spec.ts",
+          "line": 84,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T13:35:15.392Z",
+    "duration": 384428.435,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 28,
+    "flaky": 0
+  }
+}

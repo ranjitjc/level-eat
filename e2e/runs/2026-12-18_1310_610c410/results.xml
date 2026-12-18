@@ -1,0 +1,118 @@
+<testsuites id="" name="" tests="34" failures="0" skipped="0" errors="0" time="72.24605100000001">
+<testsuite name="cancel.spec.ts" timestamp="2026-12-18T18:10:26.598Z" hostname="" tests="2" failures="0" skipped="0" time="4.17" errors="0">
+<testcase name="US-11.1 US-11.2 US-07.2: cancel needs a reason and a confirm, and the phone shows it" classname="cancel.spec.ts" time="2.625">
+</testcase>
+<testcase name="US-11.1: a ready order can be cancelled" classname="cancel.spec.ts" time="1.545">
+</testcase>
+</testsuite>
+<testsuite name="menu-and-item.spec.ts" timestamp="2026-12-18T18:10:26.598Z" hostname="" tests="7" failures="0" skipped="0" time="4.626" errors="0">
+<testcase name="US-01.1: the menu lists categories with named, priced items" classname="menu-and-item.spec.ts" time="0.346">
+</testcase>
+<testcase name="US-01.2: the seeded menu is big enough" classname="menu-and-item.spec.ts" time="1.798">
+</testcase>
+<testcase name="US-02.1: an item with no bread is not added" classname="menu-and-item.spec.ts" time="0.427">
+</testcase>
+<testcase name="US-02.2: only one bread stays selected" classname="menu-and-item.spec.ts" time="0.434">
+</testcase>
+<testcase name="US-02.3: a priced option raises the price by its price" classname="menu-and-item.spec.ts" time="0.48">
+</testcase>
+<testcase name="US-02.4: a full group takes no more selections" classname="menu-and-item.spec.ts" time="0.429">
+</testcase>
+<testcase name="US-03.4: the cart adds up several items with 8.875% tax and no tip" classname="menu-and-item.spec.ts" time="0.712">
+</testcase>
+</testsuite>
+<testsuite name="order-and-queue.spec.ts" timestamp="2026-12-18T18:10:26.598Z" hostname="" tests="3" failures="0" skipped="0" time="4.03" errors="0">
+<testcase name="US-05.1 US-09.1 NFR-SYNC-01: a phone order reaches the tablet within 2 seconds" classname="order-and-queue.spec.ts" time="1.34">
+</testcase>
+<testcase name="US-09.2 US-09.3: the queue is oldest first and marks new orders" classname="order-and-queue.spec.ts" time="1.691">
+</testcase>
+<testcase name="US-07.5 US-08.1: no cancel or notifications, and the order survives a reload" classname="order-and-queue.spec.ts" time="0.999">
+</testcase>
+</testsuite>
+<testsuite name="payment-and-retry.spec.ts" timestamp="2026-12-18T18:10:26.598Z" hostname="" tests="8" failures="0" skipped="0" time="19.652" errors="0">
+<testcase name="US-05.3: card 4000 0000 0000 0002 is declined, keeping the cart, name and number" classname="payment-and-retry.spec.ts" time="1.432">
+</testcase>
+<testcase name="US-05.3: card 1234 5678 9012 3456 is declined, keeping the cart, name and number" classname="payment-and-retry.spec.ts" time="1.436">
+</testcase>
+<testcase name="US-05.2 US-06.11: invalid fields send no order" classname="payment-and-retry.spec.ts" time="0.614">
+</testcase>
+<testcase name="US-06.1: a lost reply and a retry make exactly one order" classname="payment-and-retry.spec.ts" time="1.425">
+</testcase>
+<testcase name="US-06.2 US-06.6: a retry after reload asks only for card" classname="payment-and-retry.spec.ts" time="1.625">
+</testcase>
+<testcase name="US-06.4: after 10 seconds with no reply the outcome is unknown" classname="payment-and-retry.spec.ts" time="10.992">
+</testcase>
+<testcase name="US-06.3: a double tap on Pay makes one order" classname="payment-and-retry.spec.ts" time="1.34">
+</testcase>
+<testcase name="US-06.11 NFR-REL-02: offline nothing is sent or queued" classname="payment-and-retry.spec.ts" time="0.788">
+</testcase>
+</testsuite>
+<testsuite name="resync.spec.ts" timestamp="2026-12-18T18:10:26.598Z" hostname="" tests="3" failures="0" skipped="0" time="5.532" errors="0">
+<testcase name="US-07.3 US-07.4: an offline phone says so, then shows the current status" classname="resync.spec.ts" time="1.506">
+</testcase>
+<testcase name="US-09.5 NFR-REL-01: tablet goOffline: banner, buttons off, then orders within 5 seconds" classname="resync.spec.ts" time="1.871">
+</testcase>
+<testcase name="US-09.5 NFR-REL-01: tablet loseServer: banner, buttons off, then orders within 5 seconds" classname="resync.spec.ts" time="2.155">
+</testcase>
+</testsuite>
+<testsuite name="sold-out.spec.ts" timestamp="2026-12-18T18:10:26.598Z" hostname="" tests="4" failures="0" skipped="0" time="12.056" errors="0">
+<testcase name="US-12.2 US-12.3: a sold out item shows on menu and cart within 2 seconds, and comes back" classname="sold-out.spec.ts" time="6.918">
+</testcase>
+<testcase name="US-12.1 US-03.6: a sold out ingredient flags the cart line and unselects on the open item" classname="sold-out.spec.ts" time="1.922">
+</testcase>
+<testcase name="US-05.5: an order with something just sold out is rejected and named" classname="sold-out.spec.ts" time="1.593">
+</testcase>
+<testcase name="US-12.5: an accepted order is not changed by a sell out" classname="sold-out.spec.ts" time="1.623">
+</testcase>
+</testsuite>
+<testsuite name="staff-access.spec.ts" timestamp="2026-12-18T18:10:26.598Z" hostname="" tests="4" failures="0" skipped="0" time="12.918" errors="0">
+<testcase name="US-14.1 US-14.2: first-run setup needs the code, which works once" classname="staff-access.spec.ts" time="2.901">
+<system-err>
+<![CDATA[The manager already has a PIN. Use reset-manager to replace it.
+file:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36
+  if (result.status !== 0) throw new Error(`"${command} ${args.join(' ')}" failed.`);
+                                 ^
+
+Error: "node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code" failed.
+    at run [90m(file:///Users/ranjit/dev/git/level-eat/[39mscripts/env.ts:36:34[90m)[39m
+    at [90mfile:///Users/ranjit/dev/git/level-eat/[39mscripts/e2e-app.ts:36:3
+[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)[39m
+[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)[39m
+[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)[39m
+
+Node.js v22.24.0
+]]>
+</system-err>
+</testcase>
+<testcase name="US-13.2: four wrong PINs, a right one, four more: not locked" classname="staff-access.spec.ts" time="4.14">
+</testcase>
+<testcase name="US-13.3: five wrong PINs in a row lock the account" classname="staff-access.spec.ts" time="4.329">
+<system-err>
+<![CDATA[The manager already has a PIN. Use reset-manager to replace it.
+file:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36
+  if (result.status !== 0) throw new Error(`"${command} ${args.join(' ')}" failed.`);
+                                 ^
+
+Error: "node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code" failed.
+    at run [90m(file:///Users/ranjit/dev/git/level-eat/[39mscripts/env.ts:36:34[90m)[39m
+    at [90mfile:///Users/ranjit/dev/git/level-eat/[39mscripts/e2e-app.ts:36:3
+[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)[39m
+[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)[39m
+[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)[39m
+
+Node.js v22.24.0
+]]>
+</system-err>
+</testcase>
+<testcase name="US-13.4: signed out, the tablet shows no orders" classname="staff-access.spec.ts" time="1.548">
+</testcase>
+</testsuite>
+<testsuite name="statuses.spec.ts" timestamp="2026-12-18T18:10:26.598Z" hostname="" tests="3" failures="0" skipped="0" time="5.539" errors="0">
+<testcase name="US-07.1 US-10.1 US-10.6: the phone follows each step, pickup is confirmed" classname="statuses.spec.ts" time="1.608">
+</testcase>
+<testcase name="US-10.2: a picked up order reaches the tablet with only the last 4 digits" classname="statuses.spec.ts" time="1.807">
+</testcase>
+<testcase name="US-10.3: a change from an out-of-date status is rejected" classname="statuses.spec.ts" time="2.124">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,170 @@
+<testsuites id="" name="" tests="34" failures="1" skipped="0" errors="0" time="72.400791">
+<testsuite name="cancel.spec.ts" timestamp="2026-12-18T14:19:33.109Z" hostname="" tests="2" failures="0" skipped="0" time="4.133" errors="0">
+<testcase name="US-11.1 US-11.2 US-07.2: cancel needs a reason and a confirm, and the phone shows it" classname="cancel.spec.ts" time="2.593">
+</testcase>
+<testcase name="US-11.1: a ready order can be cancelled" classname="cancel.spec.ts" time="1.54">
+</testcase>
+</testsuite>
+<testsuite name="menu-and-item.spec.ts" timestamp="2026-12-18T14:19:33.109Z" hostname="" tests="7" failures="0" skipped="0" time="4.476" errors="0">
+<testcase name="US-01.1: the menu lists categories with named, priced items" classname="menu-and-item.spec.ts" time="0.31">
+</testcase>
+<testcase name="US-01.2: the seeded menu is big enough" classname="menu-and-item.spec.ts" time="1.761">
+</testcase>
+<testcase name="US-02.1: an item with no bread is not added" classname="menu-and-item.spec.ts" time="0.426">
+</testcase>
+<testcase name="US-02.2: only one bread stays selected" classname="menu-and-item.spec.ts" time="0.397">
+</testcase>
+<testcase name="US-02.3: a priced option raises the price by its price" classname="menu-and-item.spec.ts" time="0.462">
+</testcase>
+<testcase name="US-02.4: a full group takes no more selections" classname="menu-and-item.spec.ts" time="0.411">
+</testcase>
+<testcase name="US-03.4: the cart adds up several items with 8.875% tax and no tip" classname="menu-and-item.spec.ts" time="0.709">
+</testcase>
+</testsuite>
+<testsuite name="order-and-queue.spec.ts" timestamp="2026-12-18T14:19:33.109Z" hostname="" tests="3" failures="0" skipped="0" time="4.045" errors="0">
+<testcase name="US-05.1 US-09.1 NFR-SYNC-01: a phone order reaches the tablet within 2 seconds" classname="order-and-queue.spec.ts" time="1.309">
+</testcase>
+<testcase name="US-09.2 US-09.3: the queue is oldest first and marks new orders" classname="order-and-queue.spec.ts" time="1.723">
+</testcase>
+<testcase name="US-07.5 US-08.1: no cancel or notifications, and the order survives a reload" classname="order-and-queue.spec.ts" time="1.013">
+</testcase>
+</testsuite>
+<testsuite name="payment-and-retry.spec.ts" timestamp="2026-12-18T14:19:33.109Z" hostname="" tests="8" failures="0" skipped="0" time="19.439" errors="0">
+<testcase name="US-05.3: card 4000 0000 0000 0002 is declined, keeping the cart, name and number" classname="payment-and-retry.spec.ts" time="1.407">
+</testcase>
+<testcase name="US-05.3: card 1234 5678 9012 3456 is declined, keeping the cart, name and number" classname="payment-and-retry.spec.ts" time="1.389">
+</testcase>
+<testcase name="US-05.2 US-06.11: invalid fields send no order" classname="payment-and-retry.spec.ts" time="0.624">
+</testcase>
+<testcase name="US-06.1: a lost reply and a retry make exactly one order" classname="payment-and-retry.spec.ts" time="1.423">
+</testcase>
+<testcase name="US-06.2 US-06.6: a retry after reload asks only for card" classname="payment-and-retry.spec.ts" time="1.559">
+</testcase>
+<testcase name="US-06.4: after 10 seconds with no reply the outcome is unknown" classname="payment-and-retry.spec.ts" time="10.947">
+</testcase>
+<testcase name="US-06.3: a double tap on Pay makes one order" classname="payment-and-retry.spec.ts" time="1.341">
+</testcase>
+<testcase name="US-06.11 NFR-REL-02: offline nothing is sent or queued" classname="payment-and-retry.spec.ts" time="0.749">
+</testcase>
+</testsuite>
+<testsuite name="resync.spec.ts" timestamp="2026-12-18T14:19:33.109Z" hostname="" tests="3" failures="0" skipped="0" time="5.63" errors="0">
+<testcase name="US-07.3 US-07.4: an offline phone says so, then shows the current status" classname="resync.spec.ts" time="1.542">
+</testcase>
+<testcase name="US-09.5 NFR-REL-01: tablet goOffline: banner, buttons off, then orders within 5 seconds" classname="resync.spec.ts" time="1.85">
+</testcase>
+<testcase name="US-09.5 NFR-REL-01: tablet loseServer: banner, buttons off, then orders within 5 seconds" classname="resync.spec.ts" time="2.238">
+</testcase>
+</testsuite>
+<testsuite name="sold-out.spec.ts" timestamp="2026-12-18T14:19:33.109Z" hostname="" tests="4" failures="0" skipped="0" time="12.011" errors="0">
+<testcase name="US-12.2 US-12.3: a sold out item shows on menu and cart within 2 seconds, and comes back" classname="sold-out.spec.ts" time="6.955">
+</testcase>
+<testcase name="US-12.1 US-03.6: a sold out ingredient flags the cart line and unselects on the open item" classname="sold-out.spec.ts" time="1.888">
+</testcase>
+<testcase name="US-05.5: an order with something just sold out is rejected and named" classname="sold-out.spec.ts" time="1.579">
+</testcase>
+<testcase name="US-12.5: an accepted order is not changed by a sell out" classname="sold-out.spec.ts" time="1.589">
+</testcase>
+</testsuite>
+<testsuite name="staff-access.spec.ts" timestamp="2026-12-18T14:19:33.109Z" hostname="" tests="4" failures="0" skipped="0" time="12.605" errors="0">
+<testcase name="US-14.1 US-14.2: first-run setup needs the code, which works once" classname="staff-access.spec.ts" time="2.602">
+<system-err>
+<![CDATA[The manager already has a PIN. Use reset-manager to replace it.
+file:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36
+  if (result.status !== 0) throw new Error(`"${command} ${args.join(' ')}" failed.`);
+                                 ^
+
+Error: "node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code" failed.
+    at run [90m(file:///Users/ranjit/dev/git/level-eat/[39mscripts/env.ts:36:34[90m)[39m
+    at [90mfile:///Users/ranjit/dev/git/level-eat/[39mscripts/e2e-app.ts:36:3
+[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)[39m
+[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)[39m
+[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)[39m
+
+Node.js v22.24.0
+]]>
+</system-err>
+</testcase>
+<testcase name="US-13.2: four wrong PINs, a right one, four more: not locked" classname="staff-access.spec.ts" time="4.167">
+</testcase>
+<testcase name="US-13.3: five wrong PINs in a row lock the account" classname="staff-access.spec.ts" time="4.354">
+<system-err>
+<![CDATA[The manager already has a PIN. Use reset-manager to replace it.
+file:///Users/ranjit/dev/git/level-eat/scripts/env.ts:36
+  if (result.status !== 0) throw new Error(`"${command} ${args.join(' ')}" failed.`);
+                                 ^
+
+Error: "node /Users/ranjit/dev/git/level-eat/apps/api/src/cli.ts setup-code" failed.
+    at run [90m(file:///Users/ranjit/dev/git/level-eat/[39mscripts/env.ts:36:34[90m)[39m
+    at [90mfile:///Users/ranjit/dev/git/level-eat/[39mscripts/e2e-app.ts:36:3
+[90m    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)[39m
+[90m    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)[39m
+[90m    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)[39m
+
+Node.js v22.24.0
+]]>
+</system-err>
+</testcase>
+<testcase name="US-13.4: signed out, the tablet shows no orders" classname="staff-access.spec.ts" time="1.482">
+</testcase>
+</testsuite>
+<testsuite name="statuses.spec.ts" timestamp="2026-12-18T14:19:33.109Z" hostname="" tests="3" failures="1" skipped="0" time="5.996" errors="0">
+<testcase name="US-07.1 US-10.1 US-10.6: the phone follows each step, pickup is confirmed" classname="statuses.spec.ts" time="1.608">
+</testcase>
+<testcase name="US-10.2: a picked up order reaches the tablet with only the last 4 digits" classname="statuses.spec.ts" time="2">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/error-context.md]]
+
+[[ATTACHMENT|artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(received).toEqual(expected) // deep equality" type="expect.toEqual">
+<![CDATA[  statuses.spec.ts:48:1 › US-10.2: a picked up order reaches the tablet with only the last 4 digits 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "{\"type\":\"snapshot\",\"stream\":\"store\",\"stream_seq\":42,\"state\":{\"orders\":[{\"order_id\":\"20223733-4d67-456d-8d48-83cb53185e6b\",\"order_number\":1,\"status\":\"cancelled\",\"cancel_reason\":\"out_of_ingredient\",\"cancelled_at\":\"2026-12-18T14:19:35.797Z\",\"placed_at\":\"2026-12-18T14:19:35.478Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"voided\",\"first_name\":\"Demory 59pnb\",\"status_changed_at\":\"2026-12-18T14:19:35.797Z\",\"mobile_last4\":\"0146\"},{\"order_id\":\"d705e51d-4fc6-4d92-bede-b6d62e21f924\",\"order_number\":2,\"status\":\"cancelled\",\"cancel_reason\":\"store_closing\",\"cancelled_at\":\"2026-12-18T14:19:37.488Z\",\"placed_at\":\"2026-12-18T14:19:37.202Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"voided\",\"first_name\":\"Mockwell og4el\",\"status_changed_at\":\"2026-12-18T14:19:37.488Z\",\"mobile_last4\":\"0102\"},{\"order_id\":\"647cb3bc-9529-4350-9e00-f794dde2c1e3\",\"order_number\":3,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:19:43.307Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":1200,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Roast chicken\",\"price_cents\":300},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":1200,\"tax_cents\":107,\"total_cents\":1307,\"payment_status\":\"paid\",\"first_name\":\"Testa iojdw\",\"mobile_number\":\"2125550196\",\"status_changed_at\":\"2026-12-18T14:19:43.307Z\"},{\"order_id\":\"01ec6d1d-2a64-4697-91dc-2d790eff4bd6\",\"order_number\":4,\"status\":\"in_progress\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:19:44.583Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Testa cfi90\",\"mobile_number\":\"2125550172\",\"status_changed_at\":\"2026-12-18T14:19:45.064Z\"},{\"order_id\":\"4c706158-6349-4ab7-a1ca-a91beee8f5a9\",\"order_number\":5,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:19:44.948Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Samplio ff5au\",\"mobile_number\":\"2125550191\",\"status_changed_at\":\"2026-12-18T14:19:44.948Z\"},{\"order_id\":\"4e0a53d5-1df3-4c9b-b786-618896ef4eba\",\"order_number\":6,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:19:45.883Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Testa azbgu\",\"mobile_number\":\"2125550184\",\"status_changed_at\":\"2026-12-18T14:19:45.883Z\"},{\"order_id\":\"5f96678c-9fd4-4ab5-8504-14b173d4c845\",\"order_number\":7,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:19:47.444Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Fixtura mc151\",\"mobile_number\":\"2125550133\",\"status_changed_at\":\"2026-12-18T14:19:47.444Z\"},{\"order_id\":\"0fe861b0-f958-4144-b07a-9a6a11f415fc\",\"order_number\":8,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:19:48.838Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Testa kt5a3\",\"mobile_number\":\"2125550112\",\"status_changed_at\":\"2026-12-18T14:19:48.838Z\"},{\"order_id\":\"2a1d92ab-2d34-454c-ad0e-f5db2e06525e\",\"order_number\":9,\"status\":\"in_progress\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:19:50.769Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Fixtura ob9cp\",\"mobile_number\":\"2125550121\",\"status_changed_at\":\"2026-12-18T14:19:50.947Z\"},{\"order_id\":\"31468c7c-f96a-41f8-82d8-255646cfbd75\",\"order_number\":10,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:19:52.181Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Mockwell me4t8\",\"mobile_number\":\"2125550132\",\"status_changed_at\":\"2026-12-18T14:19:52.181Z\"},{\"order_id\":\"cf076ed4-ccfc-4828-a046-06ede4af1206\",\"order_number\":11,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:20:04.722Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Trialle 0czry\",\"mobile_number\":\"2125550171\",\"status_changed_at\":\"2026-12-18T14:20:04.722Z\"},{\"order_id\":\"adec3221-da2d-4dc9-87c3-681f86bc3f80\",\"order_number\":12,\"status\":\"ready\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:20:06.807Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Samplio 4vacw\",\"mobile_number\":\"2125550155\",\"status_changed_at\":\"2026-12-18T14:20:07.037Z\"},{\"order_id\":\"abd7300a-7fb7-4fc6-a620-3ca147b3de68\",\"order_number\":13,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:20:08.348Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Testa uxvf9\",\"mobile_number\":\"2125550154\",\"status_changed_at\":\"2026-12-18T14:20:08.348Z\"},{\"order_id\":\"9820dc6e-e241-471d-ad54-29993b189ddd\",\"order_number\":14,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:20:08.840Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Trialle syryr\",\"mobile_number\":\"2125550159\",\"status_changed_at\":\"2026-12-18T14:20:08.840Z\"},{\"order_id\":\"f6624fa2-c757-42d5-9d50-f021f85f07f4\",\"order_number\":15,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:20:10.269Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Testa 6iwq5\",\"mobile_number\":\"2125550124\",\"status_changed_at\":\"2026-12-18T14:20:10.269Z\"},{\"order_id\":\"c035c6e3-b27f-417f-a3d2-5d7f1d5455d4\",\"order_number\":16,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:20:10.815Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Samplio ecmhs\",\"mobile_number\":\"2125550137\",\"status_changed_at\":\"2026-12-18T14:20:10.815Z\"},{\"order_id\":\"e6346ba6-4bcc-425c-a794-5c8ca24545f1\",\"order_number\":17,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:20:22.927Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":1200,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Roast chicken\",\"price_cents\":300},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":1200,\"tax_cents\":107,\"total_cents\":1307,\"payment_status\":\"paid\",\"first_name\":\"Trialle t3d5f\",\"mobile_number\":\"2125550129\",\"status_changed_at\":\"2026-12-18T14:20:22.927Z\"},{\"order_id\":\"cbfb35af-af4e-46cd-a1c0-15cc257b3213\",\"order_number\":18,\"status\":\"received\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:20:35.619Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Testa kwbto\",\"mobile_number\":\"2125550112\",\"status_changed_at\":\"2026-12-18T14:20:35.619Z\"},{\"order_id\":\"e4f98dc2-2f91-4942-a85a-7307684b799e\",\"order_number\":19,\"status\":\"picked_up\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:20:37.123Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Trialle ff7tc\",\"status_changed_at\":\"2026-12-18T14:20:37.453Z\",\"mobile_last4\":\"0183\"},{\"order_id\":\"c6cbbda7-c1df-475b-aa7a-e84f0543e010\",\"order_number\":20,\"status\":\"picked_up\",\"cancel_reason\":null,\"cancelled_at\":null,\"placed_at\":\"2026-12-18T14:20:38.716Z\",\"lines\":[{\"name\":\"Build your own sandwich\",\"unit_price_cents\":900,\"quantity\":1,\"options\":[{\"name\":\"Sourdough\",\"price_cents\":0},{\"name\":\"Tomato\",\"price_cents\":0}]}],\"currency\":\"USD\",\"subtotal_cents\":900,\"tax_cents\":80,\"total_cents\":980,\"payment_status\":\"paid\",\"first_name\":\"Testa mbm7d\",\"status_changed_at\":\"2026-12-18T14:20:39.230Z\",\"mobile_last4\":\"0154\"}],\"unavailable\":[]}}",
+    + ]
+
+      78 |   await expect(tablet.getByRole('heading', { name: /^Orders \(\d+\)$/ })).toBeVisible();
+      79 |   await expect.poll(() => data.some((d) => d.includes(who.name))).toBe(true);
+    > 80 |   expect(data.filter((d) => full.test(d))).toEqual([]);
+         |                                            ^
+      81 |   await expect(tablet.getByText(who.phone)).toHaveCount(0);
+      82 | });
+      83 |
+        at /Users/ranjit/dev/git/level-eat/e2e/tests/statuses.spec.ts:80:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0919_972b73d/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0919_972b73d/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../runs/2026-12-18_0919_972b73d/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../runs/2026-12-18_0919_972b73d/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace ../runs/2026-12-18_0919_972b73d/artifacts/statuses-US-10-2-a-picked--fa6b3-with-only-the-last-4-digits/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="US-10.3: a change from an out-of-date status is rejected" classname="statuses.spec.ts" time="2.388">
+</testcase>
+</testsuite>
+</testsuites>
