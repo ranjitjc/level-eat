@@ -17,14 +17,14 @@
 | P1-05 | Write FRs, NFRs and user stories, with the sync targets (2 s, 5 s), 90-day retention, phone masking, and the backup-retention question | requirements | Done | P1-02, P1-03 | docs/requirements/ |
 | P1-06 | Check requirements | qa | Done | P1-05 | docs/qa/phase-1-ordering/reviews/2026-12-17-requirements.md |
 | P1-07 | Approval gate 1: requirements | user | Done | P1-06 | none |
-| P1-08 | UX flows, state inventories and copy decks | ux | In progress | P1-07 | docs/ux/; demo path done, not yet QA-checked (docs/reviews/design/13-ux-demo-path.md, docs/reviews/design/19-ux-fixes.md) |
-| P1-09 | Design system foundations and components for the Roast tokens | design-systems | In progress | P1-07 | docs/design-system/; 0.1.0 done, not yet QA-checked (docs/reviews/design/14-design-systems.md) |
-| P1-10 | Feature ADRs for requirements not covered by ADR 0001 to 0003, including the staff-auth ADR | architect | Done | P1-07 | docs/adr/ (0001 to 0007; docs/reviews/design/12-architect-gate1-updates.md, docs/reviews/design/16-architect-review-fixes.md). Architect still to mark 0004, 0005 and 0007 Accepted |
-| P1-11 | Review feature ADRs | code-reviewer | Done | P1-10 | ADRs 0001 to 0007 approved: docs/reviews/design/15-code-reviewer-adrs-gate1.md, docs/reviews/design/18-code-reviewer-recheck.md |
-| P1-12 | HTML screen designs for both apps | ui | In progress | P1-08, P1-09 | docs/ui/ |
-| P1-13 | Check UX, design system and UI | qa | Not started | P1-08, P1-09, P1-12 | docs/qa/ |
-| P1-14 | Approval gate 2: designs and architecture | user | Not started | P1-11, P1-13 | none |
-| P1-15 | Backend Build: API, shared package, database and Docker, workspace rename to level-eat, CI | backend-build | Not started | P1-04, P1-14, staff-auth ADR Accepted before any staff sign-in or store subscription code, P1-26 done before checkout is built | docs/build/ |
+| P1-08 | UX flows, state inventories and copy decks | ux | Done (demo path only; other screens are a second round) | P1-07 | docs/ux/; docs/reviews/design/13-ux-demo-path.md, docs/reviews/design/19-ux-fixes.md, docs/reviews/design/20-ux-design-qa-fixes.md |
+| P1-09 | Design system foundations and components for the Roast tokens | design-systems | Done (demo path only; other screens are a second round) | P1-07 | docs/design-system/; 0.1.1 (docs/reviews/design/14-design-systems.md, docs/reviews/design/22-design-systems-qa-fixes.md) |
+| P1-10 | Feature ADRs for requirements not covered by ADR 0001 to 0003, including the staff-auth ADR | architect | Done (demo path only; other screens are a second round) | P1-07 | docs/adr/ (0001 to 0007; docs/reviews/design/12-architect-gate1-updates.md, docs/reviews/design/16-architect-review-fixes.md). Architect still to mark 0004, 0005 and 0007 Accepted |
+| P1-11 | Review feature ADRs | code-reviewer | Done (demo path only; other screens are a second round) | P1-10 | ADRs 0001 to 0007 approved: docs/reviews/design/15-code-reviewer-adrs-gate1.md, docs/reviews/design/18-code-reviewer-recheck.md |
+| P1-12 | HTML screen designs for both apps | ui | Done (demo path only; other screens are a second round) | P1-08, P1-09 | docs/ui/; docs/reviews/design/17-ui-demo-path.md, docs/reviews/design/21-ui-qa-fixes.md |
+| P1-13 | Check UX, design system and UI | qa | Done (demo path only; other screens are a second round) | P1-08, P1-09, P1-12 | docs/qa/phase-1-ordering/reviews/2026-12-17-demo-path-designs.md, docs/qa/phase-1-ordering/reviews/2026-12-18-demo-path-designs-recheck.md (pass with fixes, 4 minor) |
+| P1-14 | Approval gate 2: designs and architecture | user | Done (demo path only; other screens are a second round) | P1-11, P1-13 | Approved 18 Dec 2026 (see the decisions log) |
+| P1-15 | Backend Build: API, shared package, database and Docker, workspace rename to level-eat, CI | backend-build | In progress | P1-04, P1-14, staff-auth ADR Accepted before any staff sign-in or store subscription code, P1-26 done before checkout is built | docs/build/ |
 | P1-16 | Frontend Build: design system in code, both apps, PWA | frontend-build | Not started | P1-15 | docs/build/ |
 | P1-17 | End-to-end acceptance tests, side by side with P1-16 | test-author | Not started | P1-14 (runs alongside P1-16) | e2e/ |
 | P1-18 | Code review of backend and frontend changes | code-reviewer | Not started | P1-16, P1-17 | docs/reviews/develop/ |
@@ -48,10 +48,10 @@
 - Release go/no-go date for v0.1.0: user to confirm.
 - Backup retention: closed, 7-day backups (see the decisions log).
 - Cloudflare account and domain needed before the first real-phone test.
-- Crew sign-in: does crew tap their name or type it? Blocks the sign-in screen.
-- Render Cron Job for the purge (paid, from $1/month): user to approve. Blocks hosting only.
-- The two @fontsource-variable packages for self-hosted fonts: user to approve.
-- May backend Build start before gate 2 (P1-15 depends on P1-14)?
+- Crew sign-in: closed, typed name (see the decisions log).
+- Render Cron Job for the purge: closed, approved (from about $1/month).
+- The two @fontsource-variable packages for self-hosted fonts: closed, approved.
+- May backend Build start before gate 2: closed, gate 2 approved and backend Build started.
 
 ## Decisions log
 
@@ -86,3 +86,4 @@
 | 17 Dec 2026 | Order statuses forward only, no undo; confirm step before Picked up and Cancel | User |
 | 17 Dec 2026 | Demo priority: place order, crew queue, status tracking, mark item unavailable, built first | User |
 | 17 Dec 2026 | Gate 1: Phase 1 requirements approved, including the 18 proposed choices in docs/reviews/define/03-requirements-fixes.md. Corrections: only developer machines and CI are exempt from the 90-day limit; there is also a decline test card and past-expiry cards are refused; sample data includes crew accounts. | User |
+| 18 Dec 2026 | Gate 2: demo-path designs and architecture approved, including typed sign-in name, one primary button per tablet order card, themes follow the device, the two @fontsource-variable packages, the Render Cron Job (from about $1/month), and turning off password saving in the store tablet's browser. Backend build starts. | User |

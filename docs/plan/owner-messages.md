@@ -94,3 +94,9 @@ log my messages to you also
 ~~~text
 approve
 ~~~
+
+## 12. 2026-12-18 07:58
+
+~~~text
+approve the designs and architecture, start the backend
+~~~

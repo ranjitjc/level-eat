@@ -11,12 +11,12 @@ On a new project, ADR 0001 records the stack the Chief of Staff agreed with you 
 | ADR | Decision | Status |
 | --- | --- | --- |
 | [0001](0001-phase-1-tech-stack.md) | Phase 1 tech stack (React 18 apps, Fastify API, PostgreSQL with Drizzle, folder layout) | Accepted, 2026-12-17 |
-| [0002](0002-phase-1-hosting.md) | Phase 1 hosting (local and CI only now; Render, decided by the owner, for the later deploy) | Accepted, 2026-12-17 (Cron Job cost awaits the owner) |
+| [0002](0002-phase-1-hosting.md) | Phase 1 hosting (local and CI only now; Render, decided by the owner, for the later deploy) | Accepted, 2026-12-17 (Cron Job approved by the owner, 2026-12-18) |
 | [0003](0003-real-time-sync-protocol.md) | Real-time sync protocol (server as sole writer, three streams each with its own sequence, resume from cursor) | Accepted, 2026-12-17 |
-| [0004](0004-staff-authentication.md) | Staff sign-in (scrypt and pepper, 12-hour opaque tokens, lockout, rate limits, setup code) | Proposed, 2026-12-17 |
-| [0005](0005-place-order-attempts.md) | A lost place-order reply (attempt key, safe retry, extra order tokens) | Proposed, 2026-12-17 |
+| [0004](0004-staff-authentication.md) | Staff sign-in (scrypt and pepper, 12-hour opaque tokens, lockout, rate limits, setup code) | Accepted, 2026-12-18 |
+| [0005](0005-place-order-attempts.md) | A lost place-order reply (attempt key, safe retry, extra order tokens) | Accepted, 2026-12-18 |
 | [0006](0006-order-creation-money-and-catalog.md) | One order-creation operation, integer cents and tax, stable catalog IDs | Accepted, 2026-12-17 |
-| [0007](0007-commands-and-app-api-wiring.md) | Crew commands (conditional status change) and how the apps reach the API | Proposed, 2026-12-17 |
+| [0007](0007-commands-and-app-api-wiring.md) | Crew commands (conditional status change) and how the apps reach the API | Accepted, 2026-12-18 |
 
 ## Template
 

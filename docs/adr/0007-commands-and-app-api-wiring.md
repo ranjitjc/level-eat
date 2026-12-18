@@ -1,6 +1,6 @@
 # 0007. Crew commands and how the apps reach the API
 
-- Status: Proposed (2026-12-17). Becomes Accepted when the Code Reviewer approves it (`docs/adr/README.md`). The crew commands also wait for ADR 0004.
+- Status: Accepted (2026-12-18). Proposed 2026-12-17; approved by the Code Reviewer (`docs/reviews/design/18-code-reviewer-recheck.md`).
 - Date: 2026-12-17. Revised 2026-12-17 after `docs/reviews/design/15-code-reviewer-adrs-gate1.md` (M4).
 - Requirements: FR-ORDER-01, 03, 07, 08, 10; FR-QUEUE-02, 03, 06, 07, 09, 10, 11; FR-AVAIL-01, 02, 03, 06; NFR-REL-02, 03; NFR-SEC-03, 04, 10; NFR-PRIV-03, 04; NFR-OPS-01.
 

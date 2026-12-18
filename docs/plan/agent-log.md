@@ -41,7 +41,18 @@ The owner's messages are in [owner-messages.md](owner-messages.md).
 | 33 | 2026-12-17 | design-systems | Design system for demo-path screens | Done (0.1.0), not yet QA-checked | docs/reviews/design/14-design-systems.md | [brief](agent-briefs/33-design-systems.md) |
 | 34 | 2026-12-17 | code-reviewer | Review ADRs 0001-0007 after gate 1 | Changes needed (4 major, 7 minor); 0001-0003 and 0006 approved | docs/reviews/design/15-code-reviewer-adrs-gate1.md | [brief](agent-briefs/34-code-reviewer.md) |
 | 35 | 2026-12-17 | architect | Fix ADR 0004, 0005, 0007 findings | Done | docs/reviews/design/16-architect-review-fixes.md | [brief](agent-briefs/35-architect.md) |
-| 36 | 2026-12-17 | ui | UI designs for demo-path screens | Running | docs/ui/ | [brief](agent-briefs/36-ui.md) |
+| 36 | 2026-12-17 | ui | UI designs for demo-path screens | Done | docs/reviews/design/17-ui-demo-path.md | [brief](agent-briefs/36-ui.md) |
 | 37 | 2026-12-17 | code-reviewer | Re-check ADRs 0005, 0004, 0007 | ADRs approved; open: 2 major (UX), 3 minor | docs/reviews/design/18-code-reviewer-recheck.md | [brief](agent-briefs/37-code-reviewer.md) |
 | 38 | 2026-12-17 | ux | UX fixes from review reports | Done | docs/reviews/design/19-ux-fixes.md | [brief](agent-briefs/38-ux.md) |
-| 39 | 2026-12-17 | general-purpose | Bring logs and tracker up to date | Running | docs/plan/ | [brief](agent-briefs/39-general-purpose.md) |
+| 39 | 2026-12-17 | general-purpose | Bring logs and tracker up to date | Done | docs/plan/ | [brief](agent-briefs/39-general-purpose.md) |
+| 40 | 2026-12-17 | housekeeping | Commit ADRs, UX, design system, logs | Cut off by usage limit; rerun | - | [brief](agent-briefs/40-housekeeping.md) |
+| 41 | 2026-12-17 | qa | QA check of UX, design system, UI | Pass with fixes (7 major, 6 minor) | docs/qa/phase-1-ordering/reviews/2026-12-17-demo-path-designs.md | [brief](agent-briefs/41-qa.md) |
+| 42 | 2026-12-17 | ux | UX fixes from design QA | Done | docs/reviews/design/20-ux-design-qa-fixes.md | [brief](agent-briefs/42-ux.md) |
+| 43 | 2026-12-17 | ui | UI fixes from design QA | Cut off by usage limit; rerun | - | [brief](agent-briefs/43-ui.md) |
+| 44 | 2026-12-17 | design-systems | Design system fixes from design QA | Done (0.1.1) | docs/reviews/design/22-design-systems-qa-fixes.md | [brief](agent-briefs/44-design-systems.md) |
+| 45 | 2026-12-18 | ui | Finish UI fixes after interrupted run | Done | docs/reviews/design/21-ui-qa-fixes.md | [brief](agent-briefs/45-ui.md) |
+| 46 | 2026-12-18 | housekeeping | Finish interrupted commit of reviewed work | Done: 3b8efa8, b74a79a, 36b66e9, ae1056e, pushed | - | [brief](agent-briefs/46-housekeeping.md) |
+| 47 | 2026-12-18 | qa | QA re-check of fixed designs | Pass with fixes (4 minor) | docs/qa/phase-1-ordering/reviews/2026-12-18-demo-path-designs-recheck.md | [brief](agent-briefs/47-qa.md) |
+| 48 | 2026-12-18 | housekeeping | Commit screen designs and QA re-check | Done: 1653c1d, pushed; no separate QA commit (nothing to commit) | - | [brief](agent-briefs/48-housekeeping.md) |
+| 49 | 2026-12-18 | backend-build | Build Phase 1 backend, demo path | Running | docs/build/ | [brief](agent-briefs/49-backend-build.md) |
+| 50 | 2026-12-18 | general-purpose | Record gate 2 approval in logs | Done | docs/plan/ | [brief](agent-briefs/50-general-purpose.md) |

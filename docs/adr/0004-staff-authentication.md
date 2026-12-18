@@ -1,6 +1,6 @@
 # 0004. Staff sign-in: PIN, sessions, lockout, setup code
 
-- Status: Proposed (2026-12-17). Becomes Accepted when the Code Reviewer approves it (`docs/adr/README.md`). **Until then no staff sign-in code, no staff token code, no staff command and no `store` subscription is written** (ADR 0003, Decision 14).
+- Status: Accepted (2026-12-18). Proposed 2026-12-17; approved by the Code Reviewer (`docs/reviews/design/18-code-reviewer-recheck.md`).
 - Date: 2026-12-17. Revised 2026-12-17 after `docs/reviews/design/15-code-reviewer-adrs-gate1.md` (M1, M2, m1 to m3).
 - Requirements: FR-AUTH-01 to 12; NFR-SEC-03, 04, 05, 06, 08, 09; NFR-DATA-06, 10.
 
@@ -24,7 +24,7 @@ Crew sign in on a shared tablet with a staff account and a 4-digit PIN (FR-AUTH-
 ### Accounts and sign-in
 
 - Each account has a **sign-in name**, unique per store, case-insensitive, from seed data. The request is `{ store_id, sign_in_name, pin, device_id }`.
-- **Not decided here:** whether the crew tap a name or type it, and so whether a signed-out tablet may list staff names. It waits for the owner. No list endpoint is built until then; the request above is the same either way.
+- **The crew type the sign-in name** (approved by the owner at gate 2, 18 Dec 2026; decisions log in `docs/plan/phase-1-tasks.md`). A signed-out tablet does not list staff names, and no list endpoint is built.
 - **A successful sign-in** replies `{ staff_token, expires_at, display_name, sign_in_name, role }`.
 - **Refusals** use the shared error shape (ADR 0007), checked in this order:
 

@@ -1,6 +1,6 @@
 # 0005. A lost place-order reply: attempt key and safe retry
 
-- Status: Proposed (2026-12-17). Becomes Accepted when the Code Reviewer approves it (`docs/adr/README.md`). Checkout is not built before then (tracker P1-26).
+- Status: Accepted (2026-12-18). Proposed 2026-12-17; approved by the Code Reviewer (`docs/reviews/design/18-code-reviewer-recheck.md`).
 - Date: 2026-12-17. Revised 2026-12-17 after `docs/reviews/design/15-code-reviewer-adrs-gate1.md` (M3, m4).
 - Requirements: FR-CHK-08, 09, 12 to 23; FR-CART-08; FR-ORDER-11; NFR-REL-02; NFR-SEC-01, 02, 07, 12, 13; NFR-PRIV-05; NFR-DATA-01, 08, 09.
 

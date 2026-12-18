@@ -2,7 +2,7 @@
 
 The day-one picture of the LEVEL eat system. The decisions behind it are in [`docs/adr/`](../adr/README.md). Read this index, then only the section you need.
 
-Status: Phase 1 design, written 2026-12-17 from ADR 0001 to 0007. ADRs 0001, 0002, 0003 and 0006 are Accepted; 0004, 0005 and 0007 are still Proposed.
+Status: Phase 1 design, written 2026-12-17 from ADR 0001 to 0007. ADRs 0001 to 0007 are Accepted.
 
 ## Contents
 

@@ -1,4 +1,4 @@
-/* Preview only. Themes follow the device (pending owner decision); buttons force Oat or Espresso.
+/* Preview only. Themes follow the device (approved 18 Dec); buttons force Oat or Espresso.
    Without JavaScript every state still shows, in Oat. */
 (function () {
   var root = document.documentElement;

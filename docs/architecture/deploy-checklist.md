@@ -19,7 +19,7 @@ For the owner's go-live, and for **any hosted server, test ones included**: the 
 - [ ] Create two static sites: customer and crew, each with its own domain.
 - [ ] Confirm every kind of backup, point-in-time recovery and logical exports included, is kept 7 days at most. Record the plan and the date checked: ____ (ADR 0002).
 - [ ] No export is downloaded and no `pg_dump` or other copy of hosted data is made. A spare instance left by a restore is removed.
-- [ ] Create the purge Cron Job (hourly, same database and `PURGE_AGE_DAYS`), separate from the API, with failure notification on (NFR-DATA-09; needs the owner's approval of its cost).
+- [ ] Create the purge Cron Job (hourly, same database and `PURGE_AGE_DAYS`), separate from the API, with failure notification on (NFR-DATA-09; cost approved by the owner, 18 Dec 2026).
 - [ ] Rehearse: stop the API, age a made-up order past the purge age, confirm the job removes it.
 - [ ] Before suspending or shutting down anything: run `purge --all` first.
 - [ ] Decide on tablet enrolment or another guard against remote PIN lockout (ADR 0004).
