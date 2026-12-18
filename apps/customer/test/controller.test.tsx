@@ -1,8 +1,8 @@
-import type { Menu, SyncClient, SyncState } from '@level-eat/shared';
+import { WORDING, type Menu, type SyncClient, type SyncState } from '@level-eat/shared';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../src/app.tsx';
-import { createController } from '../src/controller.ts';
+import { createController, RESYNC_GRACE_MS } from '../src/controller.ts';
 import { createStorage, liveEntries, type KeyValue } from '../src/storage.ts';
 
 const menu: Menu = {
@@ -209,6 +209,242 @@ describe('checkout', () => {
     expect(t.controller.getState().discarded).not.toBeNull();
     expect(t.map.has('le.attempt')).toBe(false);
     expect(t.controller.getState().cart).toHaveLength(0);
+  });
+});
+
+const rejected = (reason: string, more: object = {}) =>
+  Promise.resolve(json({ outcome: 'rejected', reason, ...more }));
+const cardOf = (t: ReturnType<typeof setup>) => {
+  const { form } = t.controller.getState();
+  return form.card_number + form.expiry + form.security_code;
+};
+const nameAndNumber = { first_name: 'Maya', mobile_number: '212 555 0147' };
+/** The attempt is over: nothing kept of it, no card in memory, cart, name and number still there. */
+const expectRefused = (t: ReturnType<typeof setup>) => {
+  expect(t.controller.getState()).toMatchObject({ phase: 'idle', form: nameAndNumber });
+  expect(cardOf(t)).toBe('');
+  expect(t.map.has('le.attempt')).toBe(false);
+  expect(t.controller.getState().cart).toHaveLength(1);
+};
+
+describe('refusals', () => {
+  const run = async (reply: () => Promise<Response>) => {
+    const t = setup(reply);
+    t.ready();
+    await t.controller.pay();
+    return t;
+  };
+
+  it('shows the old and new total when the price changed', async () => {
+    const t = await run(() => rejected('price_changed', { total_cents: 1000 }));
+    expectRefused(t);
+    expect(t.controller.getState().payNotice).toEqual({
+      kind: 'priceChanged',
+      old: 980,
+      new: 1000,
+    });
+    expect(t.paths.at(-1)).toBe('/pay');
+  });
+
+  it('stays on payment when the store is closed', async () => {
+    const t = await run(() => rejected('store_closed'));
+    expectRefused(t);
+    expect(t.controller.getState().payNotice).toEqual({ kind: 'closed' });
+    expect(t.paths.at(-1)).toBe('/pay');
+  });
+
+  it('marks the field the server refused', async () => {
+    const t = await run(() => rejected('invalid_field', { field: 'first_name' }));
+    expectRefused(t);
+    expect(t.controller.getState().errors).toEqual({ first_name: 'Enter your first name.' });
+    expect(t.paths.at(-1)).toBe('/pay');
+  });
+
+  it('opens the order and reloads the menu when the cart was refused', async () => {
+    const t = await run(() => rejected('invalid_field', { field: 'cart' }));
+    expectRefused(t);
+    expect(t.controller.getState().cartNotice).toEqual({ kind: 'invalid' });
+    expect(t.paths.at(-1)).toBe('/cart');
+    // The stub's menu request fails, which shows that it was made.
+    await vi.waitFor(() => expect(t.controller.getState().menuFailed).toBe(true));
+  });
+
+  it('keeps no card after something sold out', async () => {
+    const t = await run(() =>
+      rejected('sold_out', {
+        sold_out: [{ target_type: 'ingredient', target_id: 'i', name: 'Rye' }],
+      }),
+    );
+    expectRefused(t);
+  });
+
+  it('gives the attempt up at once when the server says it expired', async () => {
+    const t = await run(() => rejected('attempt_expired'));
+    expect(t.controller.getState()).toMatchObject({
+      phase: 'idle',
+      discarded: '2026-12-18T12:00:00.000Z',
+      cart: [],
+      form: { first_name: '', mobile_number: '', card_number: '' },
+    });
+    expect(t.map.has('le.attempt')).toBe(false);
+    expect(t.paths.at(-1)).toBe('/unsure');
+  });
+
+  it('says so when a retry is still unknown, and keeps the card for the next one', async () => {
+    const t = await run(() => Promise.resolve(json({}, 500)));
+    expect(t.controller.getState().stillUnknown).toBe(false);
+    await t.controller.retry();
+    expect(t.posts).toHaveLength(2);
+    expect(t.controller.getState()).toMatchObject({ phase: 'unresolved', stillUnknown: true });
+    expect(cardOf(t)).not.toBe('');
+  });
+
+  it('forgets the card on Back from payment, but not while an attempt is open', async () => {
+    const t = setup(() => new Promise(() => {}));
+    t.ready();
+    t.controller.setPath('/pay');
+    t.controller.setPath('/cart');
+    expect(cardOf(t)).toBe('');
+    expect(t.controller.getState().form).toMatchObject(nameAndNumber);
+    t.fill();
+    t.controller.setPath('/pay');
+    const sent = t.controller.pay();
+    t.controller.setPath('/cart');
+    expect(cardOf(t)).not.toBe('');
+    await vi.advanceTimersByTimeAsync(10_000);
+    await sent;
+    expect(cardOf(t)).not.toBe('');
+  });
+});
+
+describe('two tabs on one phone', () => {
+  /** Two controllers on one store, both showing the same cart, neither told of any change. */
+  const tabs = (reply: () => Promise<Response>) => {
+    const backing = memory();
+    const a = setup(reply, backing);
+    a.ready();
+    const b = setup(reply, backing);
+    b.controller.start('/pay', true);
+    b.live();
+    b.fill();
+    return { a, b };
+  };
+  const unknown = () => Promise.resolve(json({}, 500));
+
+  it('places no second order for a cart the other tab paid, and loses no order', async () => {
+    const { a, b } = tabs(accepted);
+    await a.controller.pay();
+    await b.controller.pay();
+    expect(b.posts).toHaveLength(0);
+    expect(b.controller.getState().cart).toHaveLength(0);
+    expect(b.map.get('le.orders')).toContain('"ord"');
+    b.controller.addLine(line, 'Sandwich');
+    b.live({ orders: {} });
+    expect(b.map.get('le.orders')).toContain('"ord"');
+    expect(b.controller.getState().orders).toHaveLength(1);
+  });
+
+  it('merges the kept orders of both', async () => {
+    const other = { ...order, order_id: 'two', order_number: 8 };
+    const backing = memory();
+    const a = setup(accepted, backing);
+    const b = setup(
+      () =>
+        Promise.resolve(json({ outcome: 'accepted', order: other, order_token: 'y'.repeat(30) })),
+      backing,
+    );
+    a.ready();
+    b.controller.start('/pay', true);
+    b.live();
+    await a.controller.pay();
+    b.controller.addLine(line, 'Sandwich');
+    b.fill();
+    await b.controller.pay();
+    const ids = (JSON.parse(backing.map.get('le.orders')!) as { order_id: string }[]).map(
+      (e) => e.order_id,
+    );
+    expect(ids).toEqual(['ord', 'two']);
+  });
+
+  it('lets nothing change or be paid while the other tab has an attempt open', async () => {
+    const { a, b } = tabs(unknown);
+    await a.controller.pay();
+    const before = a.map.get('le.cart');
+    expect(b.controller.addLine(line, 'Sandwich')).toBe(false);
+    b.controller.setQuantity(0, 3);
+    b.controller.removeLine(0);
+    b.controller.edit('first_name', 'Sam');
+    await b.controller.pay();
+    expect(a.map.get('le.cart')).toBe(before);
+    expect(b.posts).toHaveLength(0);
+    expect(b.paths.at(-1)).toBe('/unsure');
+    expect(b.controller.getState()).toMatchObject({ phase: 'unresolved', restored: true });
+    expect(b.controller.getState().form.first_name).toBe('Maya');
+    expect(cardOf(b)).toBe('');
+  });
+
+  it('follows the other tab when told of a change', async () => {
+    let answer = unknown;
+    const { a, b } = tabs(() => answer());
+    await a.controller.pay();
+    b.controller.storageChanged();
+    expect(b.controller.getState().phase).toBe('unresolved');
+    answer = accepted;
+    await a.controller.retry();
+    b.controller.storageChanged();
+    expect(b.controller.getState()).toMatchObject({ phase: 'idle', cart: [] });
+    expect(b.controller.getState().orders).toHaveLength(1);
+  });
+
+  it('drops the card when the other tab ends this attempt', async () => {
+    let answer = unknown;
+    const { a, b } = tabs(() => answer());
+    await a.controller.pay();
+    expect(cardOf(a)).not.toBe('');
+    b.controller.storageChanged();
+    answer = () => Promise.resolve(json({ outcome: 'declined' }));
+    b.fill();
+    await b.controller.retry();
+    a.controller.storageChanged();
+    expect(a.controller.getState().phase).toBe('idle');
+    expect(cardOf(a)).toBe('');
+  });
+
+  it('keeps the screen right line when the other tab removed one above it', () => {
+    const backing = memory();
+    const a = setup(accepted, backing);
+    a.ready();
+    a.controller.addLine({ ...line, option_ids: [] }, 'Sandwich');
+    const b = setup(accepted, backing);
+    a.controller.removeLine(0);
+    b.controller.setQuantity(1, 4);
+    expect(b.controller.getState().cart).toEqual([{ ...line, option_ids: [], quantity: 4 }]);
+  });
+});
+
+describe('return to the tab', () => {
+  it('shows and announces nothing when the resync is quick', async () => {
+    const t = setup(accepted);
+    t.ready();
+    const said = t.announced.length;
+    t.controller.resync();
+    t.live({ connection: 'reconnecting' });
+    expect(t.controller.getState().sync.connection).toBe('live');
+    t.live();
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(t.controller.getState()).toMatchObject({ sync: { connection: 'live' }, stalled: false });
+    expect(t.announced).toHaveLength(said);
+  });
+
+  it('says it is reconnecting when the resync takes longer', async () => {
+    const t = setup(accepted);
+    t.ready();
+    t.controller.resync();
+    t.live({ connection: 'reconnecting' });
+    await vi.advanceTimersByTimeAsync(RESYNC_GRACE_MS);
+    expect(t.controller.getState().sync.connection).toBe('reconnecting');
+    t.live();
+    expect(t.announced.at(-1)).toBe(WORDING['w.con.back']);
   });
 });
 

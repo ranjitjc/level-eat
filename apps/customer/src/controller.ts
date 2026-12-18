@@ -28,10 +28,18 @@ import {
   type WordingKey,
 } from '@level-eat/shared';
 import { priceCart } from './menu-data.ts';
-import { ATTEMPT_LIFE_MS, liveEntries, type AppStorage, type OrderEntry } from './storage.ts';
+import {
+  ATTEMPT_LIFE_MS,
+  liveEntries,
+  type AppStorage,
+  type Attempt,
+  type OrderEntry,
+} from './storage.ts';
 import { t } from './strings.ts';
 
 export const REPLY_TIMEOUT_MS = 10_000;
+/** A resync on return to the tab is not mentioned unless it takes longer than this (R-CON-1). */
+export const RESYNC_GRACE_MS = 1000;
 
 export interface Form {
   first_name: string;
@@ -117,6 +125,10 @@ export interface Deps {
   storeId?: string;
 }
 
+/** What makes two cart lines the same item (R-QTY). */
+export const lineKey = (line: CartLine): string => `${line.item_id}|${line.option_ids.join()}`;
+const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+
 export function createController(deps: Deps) {
   const { storage, announce } = deps;
   const now = deps.now ?? Date.now;
@@ -126,8 +138,12 @@ export function createController(deps: Deps) {
   let stallTimer: ReturnType<typeof setTimeout> | undefined;
   let expiryTimer: ReturnType<typeof setTimeout> | undefined;
   let syncedMenu: Menu | null = null;
+  let grace: ReturnType<typeof setTimeout> | undefined;
+  let unshown: SyncState | null = null;
 
   const stored = storage.attempt();
+  /** The attempt this tab knows of: its own, or one another tab started. */
+  let held: Attempt | null = stored;
   let state: State = {
     path: '/',
     online: true,
@@ -161,6 +177,15 @@ export function createController(deps: Deps) {
   const sync = deps.sync(onSync);
 
   function onSync(next: SyncState) {
+    if (grace) {
+      if (next.connection === 'reconnecting' || next.connection === 'connecting') {
+        unshown = next;
+        next = { ...next, connection: 'live' };
+      } else {
+        clearTimeout(grace);
+        grace = undefined;
+      }
+    }
     const patch: Partial<State> = { sync: next };
     const before = state.sync.connection;
     if (next.catalog) {
@@ -172,7 +197,9 @@ export function createController(deps: Deps) {
       }
       patch.unavailable = next.catalog.unavailable;
     }
-    let entries = state.orders;
+    // From storage, not from this tab's copy: another tab may have added or removed an order.
+    const kept = storage.orders();
+    let entries = kept;
     const seen = { ...state.seen };
     for (const [orderId, order] of Object.entries(next.orders)) {
       if (!order) continue;
@@ -203,10 +230,8 @@ export function createController(deps: Deps) {
       }
     }
     patch.seen = seen;
-    if (entries !== state.orders) {
-      storage.saveOrders(entries);
-      patch.orders = entries;
-    }
+    if (!same(entries, kept)) storage.saveOrders(entries);
+    if (!same(entries, state.orders)) patch.orders = entries;
 
     const lost = next.connection === 'reconnecting' || next.connection === 'connecting';
     if (next.connection === 'live') {
@@ -272,7 +297,55 @@ export function createController(deps: Deps) {
     security_code: '',
   });
 
+  /**
+   * Takes in what other tabs have stored (ADR 0005, Decision 8). Run before every change and write,
+   * and on a `storage` event.
+   */
+  function refresh() {
+    const attempt = storage.attempt();
+    const cart = storage.cart();
+    const orders = storage.orders();
+    const patch: Partial<State> = {};
+    if (!same(cart, state.cart)) patch.cart = cart;
+    if (!same(orders, state.orders)) patch.orders = orders;
+    let adopted = false;
+    // While this tab's own request is out, the phase is its own; the reply reads storage again.
+    if (!request) {
+      if (attempt && (state.phase === 'idle' || attempt.attempt_key !== held?.attempt_key)) {
+        adopted = true;
+        held = attempt;
+        Object.assign(patch, {
+          phase: 'unresolved',
+          restored: true,
+          stillUnknown: false,
+          discarded: null,
+          form: withoutCard(state.form),
+          errors: {},
+          payNotice: null,
+          added: null,
+        } satisfies Partial<State>);
+      } else if (!attempt && state.phase !== 'idle') {
+        // Ended in another tab. If it was given up there for its age, say so here too (R-ATT-5).
+        const old = held && now() - Date.parse(held.started_at) >= ATTEMPT_LIFE_MS;
+        if (old) patch.discarded = held!.started_at;
+        held = null;
+        clearTimeout(expiryTimer);
+        Object.assign(patch, {
+          phase: 'idle',
+          restored: false,
+          stillUnknown: false,
+          form: withoutCard(state.form),
+          errors: {},
+        } satisfies Partial<State>);
+      }
+    }
+    if (Object.keys(patch).length) set(patch);
+    if (adopted) watchExpiry();
+    follow(orders);
+  }
+
   function discard(startedAt: string) {
+    held = null;
     clearTimeout(expiryTimer);
     request?.abort();
     request = null;
@@ -306,20 +379,23 @@ export function createController(deps: Deps) {
     expiryTimer = setTimeout(() => void expired(), Math.max(0, left));
   }
 
-  function finish(reply: PlaceOrderResponse, sentTotal: number) {
-    const attempt = storage.attempt();
+  function finish(reply: PlaceOrderResponse, sent: Attempt) {
+    const ours = storage.attempt()?.attempt_key === sent.attempt_key;
+    // A refusal of an attempt that another tab has already ended says nothing any more.
+    if (!ours && reply.outcome !== 'accepted') return refresh();
     const ended = {
       phase: 'idle' as const,
       restored: false,
       stillUnknown: false,
       focusSeq: state.focusSeq + 1,
     };
-    // Name and number stay on screen after a refusal, in memory only (R-ATT-6).
-    const kept: Form = {
+    // Name and number stay on screen after a refusal, in memory only (R-ATT-6). The card does
+    // not: the attempt is over (R-CARDMEM).
+    const kept: Form = withoutCard({
       ...state.form,
-      first_name: state.form.first_name || (attempt?.first_name ?? ''),
-      mobile_number: state.form.mobile_number || (attempt?.mobile_number ?? ''),
-    };
+      first_name: state.form.first_name || sent.first_name,
+      mobile_number: state.form.mobile_number || sent.mobile_number,
+    });
 
     if (reply.outcome === 'accepted') {
       const entry: OrderEntry = {
@@ -328,15 +404,16 @@ export function createController(deps: Deps) {
         placed_at: reply.order.placed_at,
         cancelled_at: reply.order.cancelled_at,
       };
-      const orders = [...state.orders.filter((e) => e.order_id !== entry.order_id), entry];
+      const orders = [...storage.orders().filter((e) => e.order_id !== entry.order_id), entry];
       // The order is saved before the attempt is deleted (ADR 0005).
       storage.saveOrders(orders);
-      storage.clearAttempt();
-      storage.saveCart([]);
+      if (ours) storage.clearAttempt();
+      if (ours || same(storage.cart(), sent.cart)) storage.saveCart([]);
+      held = null;
       set({
         ...ended,
         orders,
-        cart: [],
+        cart: storage.cart(),
         added: null,
         cartNotice: null,
         payNotice: null,
@@ -346,24 +423,27 @@ export function createController(deps: Deps) {
       });
       sync.subscribeOrder(entry.order_id, entry.order_token);
       deps.navigate(`/order/${entry.order_id}`, true);
+      // Another tab may have started an attempt of its own meanwhile.
+      refresh();
       return;
     }
 
     clearTimeout(expiryTimer);
     if (reply.outcome === 'rejected' && reply.reason === 'attempt_expired') {
-      discard(attempt?.started_at ?? new Date(now()).toISOString());
+      discard(sent.started_at);
       return;
     }
     storage.clearAttempt();
+    held = null;
 
     if (reply.outcome === 'declined') {
-      set({ ...ended, form: withoutCard(kept), payNotice: { kind: 'declined' }, errors: {} });
+      set({ ...ended, form: kept, payNotice: { kind: 'declined' }, errors: {} });
       deps.navigate('/pay', true);
     } else if (reply.reason === 'price_changed') {
       set({
         ...ended,
         form: kept,
-        payNotice: { kind: 'priceChanged', old: sentTotal, new: reply.total_cents },
+        payNotice: { kind: 'priceChanged', old: sent.expected_total_cents, new: reply.total_cents },
       });
       void loadMenu();
       deps.navigate('/pay', true);
@@ -389,7 +469,9 @@ export function createController(deps: Deps) {
     }
   }
 
-  async function send(body: unknown, sentTotal: number, isRetry: boolean): Promise<void> {
+  async function send(sent: Attempt, isRetry: boolean): Promise<void> {
+    const { started_at: _, ...fields } = sent;
+    const body = { ...fields, card: card() };
     request?.abort();
     const controller = new AbortController();
     request = controller;
@@ -412,7 +494,9 @@ export function createController(deps: Deps) {
     // Discarded, or replaced by a newer try, while waiting.
     if (request !== controller) return;
     request = null;
-    if (outcome) return finish(outcome, sentTotal);
+    if (outcome) return finish(outcome, sent);
+    // Ended or replaced by another tab while this one waited.
+    if (storage.attempt()?.attempt_key !== sent.attempt_key) return refresh();
     set({ phase: 'unresolved', stillUnknown: isRetry });
     watchExpiry();
     deps.navigate('/unsure', true);
@@ -437,17 +521,17 @@ export function createController(deps: Deps) {
 
   /** A send of the current cart. Nothing starts while anything blocks it (R-BLOCK). */
   async function pay(): Promise<void> {
-    if (state.phase !== 'idle' || !state.menu || !connected()) return;
+    const shown = state.cart;
+    refresh();
     // Another tab may have an attempt open (ADR 0005, Decision 8).
-    if (storage.attempt()) {
-      set({ phase: 'unresolved', restored: true });
-      deps.navigate('/unsure', true);
-      return;
-    }
+    if (state.phase === 'unresolved') return deps.navigate('/unsure', true);
+    if (state.phase !== 'idle' || !state.menu || !connected()) return;
+    // Never charge for an order other than the one that was on screen at the tap.
+    if (!same(shown, state.cart)) return;
     const priced = priceCart(state.menu, state.unavailable, state.cart);
     if (!state.cart.length || priced.blocked) return;
     if (!validate(FIELDS)) return;
-    const attempt = {
+    const attempt: Attempt = {
       attempt_key: createAttemptKey(),
       started_at: new Date(now()).toISOString(),
       cart: state.cart,
@@ -456,24 +540,32 @@ export function createController(deps: Deps) {
       expected_total_cents: priced.total_cents,
     };
     storage.saveAttempt(attempt);
+    held = attempt;
     set({ phase: 'placing', restored: false, payNotice: null, added: null });
     watchExpiry();
-    const { started_at: _, ...body } = attempt;
-    await send({ ...body, card: card() }, priced.total_cents, false);
+    await send(attempt, false);
   }
 
   async function retry(): Promise<void> {
-    if (state.phase !== 'unresolved' || !state.online || expired()) return;
+    if (state.phase !== 'unresolved' || !state.online) return;
+    refresh();
     const attempt = storage.attempt();
     if (!attempt) {
-      set({ phase: 'idle', restored: false });
-      deps.navigate('/', true);
+      // Ended in another tab.
+      if (state.discarded === null) deps.navigate('/', true);
       return;
     }
-    if (!validate(CARD_FIELDS)) return;
+    if (expired() || !validate(CARD_FIELDS)) return;
     set({ phase: 'placing', stillUnknown: false });
-    const { started_at: _, ...body } = attempt;
-    await send({ ...body, card: card() }, attempt.expected_total_cents, true);
+    await send(attempt, true);
+  }
+
+  /** The cart line the screen showed at `index`, found again in what is stored now. */
+  function freshIndex(index: number): number {
+    const line = state.cart[index];
+    refresh();
+    if (state.phase !== 'idle' || !line) return -1;
+    return state.cart.findIndex((l) => lineKey(l) === lineKey(line));
   }
 
   return {
@@ -502,7 +594,11 @@ export function createController(deps: Deps) {
         // Notices last until the next screen change.
         if (path !== state.added?.on) patch.added = null;
         if (state.path === '/cart') patch.cartNotice = null;
-        if (state.path === '/pay') patch.errors = {};
+        if (state.path === '/pay') {
+          patch.errors = {};
+          // Back from payment: the card is kept only for an attempt still open (R-CARDMEM).
+          if (state.phase === 'idle') patch.form = withoutCard(state.form);
+        }
         if (path !== '/cart') patch.limitHit = false;
         if (state.path === '/unsure') patch.discarded = null;
         if (state.path.startsWith('/order/')) {
@@ -518,13 +614,25 @@ export function createController(deps: Deps) {
       sync.setOnline(online);
       if (online && !state.menu) void loadMenu();
     },
+    /** On return to the tab. Quiet unless it takes longer than a moment. */
     resync() {
+      if (!grace && state.sync.connection === 'live') {
+        unshown = null;
+        grace = setTimeout(() => {
+          grace = undefined;
+          if (unshown) onSync(unshown);
+        }, RESYNC_GRACE_MS);
+      }
       sync.resync();
+      refresh();
       expired();
     },
+    /** Another tab changed what the phone keeps. */
+    storageChanged: refresh,
     stop() {
       clearTimeout(stallTimer);
       clearTimeout(expiryTimer);
+      clearTimeout(grace);
       sync.stop();
     },
     loadMenu,
@@ -535,6 +643,7 @@ export function createController(deps: Deps) {
 
     /** False when an identical line is already at the most, so nothing changed. */
     addLine(line: CartLine, name: string): boolean {
+      refresh();
       if (state.phase !== 'idle') return false;
       const next = addToCart(state.cart, line);
       const full =
@@ -546,32 +655,38 @@ export function createController(deps: Deps) {
       return !full;
     },
     replaceLine(index: number, line: CartLine, name: string) {
-      if (state.phase !== 'idle') return;
+      const at = freshIndex(index);
+      if (at < 0) return;
       // Saving a line can make it identical to another one (R-QTY).
-      const rest = state.cart.filter((_, i) => i !== index);
+      const rest = state.cart.filter((_, i) => i !== at);
       const merged = addToCart(rest, line);
       const next =
         merged.length > rest.length
-          ? [...state.cart.slice(0, index), line, ...state.cart.slice(index + 1)]
+          ? [...state.cart.slice(0, at), line, ...state.cart.slice(at + 1)]
           : merged;
       storage.saveCart(next);
       set({ cart: next, added: { name, on: '/cart' } });
       announce(t('p.menu.added', { item: name }));
     },
     setQuantity(index: number, quantity: number) {
-      if (state.phase !== 'idle') return;
-      const next = state.cart.map((l, i) => (i === index ? { ...l, quantity } : l));
+      const at = freshIndex(index);
+      if (at < 0) return;
+      const next = state.cart.map((l, i) => (i === at ? { ...l, quantity } : l));
       storage.saveCart(next);
       set({ cart: next });
       announce(String(quantity));
     },
     removeLine(index: number) {
-      if (state.phase !== 'idle') return;
-      const next = state.cart.filter((_, i) => i !== index);
+      const at = freshIndex(index);
+      if (at < 0) return;
+      const next = state.cart.filter((_, i) => i !== at);
       storage.saveCart(next);
       set({ cart: next, cartNotice: null });
     },
     edit(field: Field, value: string) {
+      refresh();
+      // Name and number cannot be changed while an attempt is open (R-ATT-2).
+      if (state.phase === 'unresolved' && !CARD_FIELDS.includes(field)) return;
       const errors = { ...state.errors };
       delete errors[field];
       set({ form: { ...state.form, [field]: value }, errors });

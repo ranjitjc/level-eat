@@ -40,6 +40,7 @@ const controller = createController({
 });
 
 const here = () => location.pathname + location.search;
+window.addEventListener('storage', () => controller.storageChanged());
 window.addEventListener('popstate', () => controller.setPath(here()));
 window.addEventListener('online', () => controller.setOnline(true));
 window.addEventListener('offline', () => controller.setOnline(false));

@@ -25,6 +25,8 @@ import type { Sound } from './sound.ts';
 import { t } from './strings.ts';
 
 export const REPLY_TIMEOUT_MS = 10_000;
+/** A resync on return to the tab is not mentioned unless it takes longer than this (R-CON-1). */
+export const RESYNC_GRACE_MS = 1000;
 const SESSION_KEY = 'le.crew.session';
 const DEVICE_KEY = 'le.crew.device';
 
@@ -129,6 +131,8 @@ export function createController(deps: Deps) {
   let expiryTimer: ReturnType<typeof setTimeout> | undefined;
   let known: Set<string> | null = null;
   let noticeId = 0;
+  let grace: ReturnType<typeof setTimeout> | undefined;
+  let unshown: SyncState | null = null;
   let memoryDevice: string | null = null;
 
   const read = (key: string): string | null => {
@@ -203,6 +207,15 @@ export function createController(deps: Deps) {
   const sync = deps.sync(onSync, () => end(true));
 
   function onSync(next: SyncState) {
+    if (grace) {
+      if (next.connection === 'reconnecting' || next.connection === 'connecting') {
+        unshown = next;
+        next = { ...next, connection: 'live' };
+      } else {
+        clearTimeout(grace);
+        grace = undefined;
+      }
+    }
     const before = state.sync.connection;
     const patch: Partial<State> = { sync: next };
     if (next.connection === 'live') {
@@ -549,13 +562,22 @@ export function createController(deps: Deps) {
     stop() {
       clearTimeout(stallTimer);
       clearTimeout(expiryTimer);
+      clearTimeout(grace);
       sync.stop();
     },
     setOnline(online: boolean) {
       set({ online });
       sync.setOnline(online);
     },
+    /** On return to the tab or unlock. Quiet unless it takes longer than a moment. */
     resync() {
+      if (!grace && state.sync.connection === 'live') {
+        unshown = null;
+        grace = setTimeout(() => {
+          grace = undefined;
+          if (unshown) onSync(unshown);
+        }, RESYNC_GRACE_MS);
+      }
       sync.resync();
     },
     navigate(path: string) {

@@ -44,7 +44,7 @@ Use made-up names and numbers in every demo and test (NFR-DATA-10).
 | Back from item without adding | Choices are dropped, no prompt. Back from an edit keeps the old line |
 | Bread or required choice missing | Not added; the group is named and focus moves to it |
 | Sold out while browsing, building or in the cart | R-AVAIL-4; live, no refresh |
-| Back from payment | Name, number and card fields kept in memory until the app is closed |
+| Back from payment | Name and number kept in memory until the app is closed; card fields are emptied (R-CARDMEM) |
 | Double tap on Pay | One request from the button; the server also makes it one order (R-ATT-1) |
 | Back or navigation while placing | Allowed; the attempt carries on and the menu shows the "placing" banner. The result opens the matching screen |
 | Reload or close while placing | Reopens on P-UNSURE |

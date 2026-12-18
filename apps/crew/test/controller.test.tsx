@@ -2,7 +2,7 @@ import type { StaffOrder, SyncClient, SyncState } from '@level-eat/shared';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../src/app.tsx';
-import { createController, openOrders } from '../src/controller.ts';
+import { createController, openOrders, RESYNC_GRACE_MS } from '../src/controller.ts';
 import { phoneText, placedTime } from '../src/format.ts';
 import { ingredientGroups } from '../src/screens/soldout.tsx';
 
@@ -58,7 +58,13 @@ function setup(routes: (url: string) => Response | Promise<Response>) {
     sync: (onChange) => {
       push = onChange;
       const none = () => {};
-      return new Proxy({}, { get: () => none }) as SyncClient;
+      // As the real client does, signing out of the store drops its orders.
+      const unsubscribeStore = () =>
+        onChange({ connection: 'reconnecting', catalog: null, store: null, orders: {} });
+      return new Proxy(
+        {},
+        { get: (_, name) => (name === 'unsubscribeStore' ? unsubscribeStore : none) },
+      ) as SyncClient;
     },
     announce: (text) => announced.push(text),
     sound: { play },
@@ -215,6 +221,123 @@ describe('queue', () => {
       expect(html).toContain(text);
     }
     expect(html).toContain('Start order');
+  });
+});
+
+describe('failures and endings', () => {
+  const refused = (status: number, code: string) => (url: string) =>
+    url.includes('/orders/') || url.includes('availability')
+      ? json({ error: { code } }, status)
+      : normal(url);
+  const signedOutByExpiry = (t: ReturnType<typeof setup>) => {
+    expect(t.controller.getState()).toMatchObject({ view: 'signin', session: null, expired: true });
+    expect(t.map.has('le.crew.session')).toBe(false);
+    expect(openOrders(t.controller.getState())).toHaveLength(0);
+    expect(t.announced.at(-1)).toBe("You've been signed out. Sign in again to continue.");
+  };
+
+  it('signs out when a command is answered with 401', async () => {
+    const t = setup(refused(401, 'unauthorized'));
+    await t.signIn();
+    t.live([order]);
+    await t.controller.changeStatus(order, 'in_progress');
+    signedOutByExpiry(t);
+  });
+
+  it('signs out when availability is answered with 401', async () => {
+    const t = setup(refused(401, 'unauthorized'));
+    await t.signIn();
+    t.live([order]);
+    await t.controller.setAvailable('ingredient', 'i', false, 'Rye');
+    signedOutByExpiry(t);
+  });
+
+  it('signs out when the session runs out', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-18T20:00:00Z') });
+    const t = setup((url) =>
+      url.endsWith('/sign-in')
+        ? json({ ...session, expires_at: '2026-12-18T21:00:00.000Z' })
+        : normal(url),
+    );
+    t.controller.start(true);
+    await vi.advanceTimersByTimeAsync(0);
+    t.controller.typeName('morgan');
+    t.controller.next();
+    await t.controller.signIn('1234');
+    t.live([order]);
+    await vi.advanceTimersByTimeAsync(3_600_000 - 1);
+    expect(t.controller.getState().view).toBe('app');
+    await vi.advanceTimersByTimeAsync(1);
+    signedOutByExpiry(t);
+  });
+
+  it('says the session ended when the kept token is past its time', async () => {
+    const t = setup(normal);
+    t.map.set(
+      'le.crew.session',
+      JSON.stringify({ ...session, expires_at: '2000-01-01T00:00:00.000Z' }),
+    );
+    t.controller.start(true);
+    await vi.waitFor(() => expect(t.controller.getState().view).toBe('signin'));
+    expect(t.controller.getState().expired).toBe(true);
+    expect(t.map.has('le.crew.session')).toBe(false);
+  });
+
+  it('confirms a sold-out change', async () => {
+    const t = setup((url) => (url.includes('availability') ? json({}) : normal(url)));
+    await t.signIn();
+    t.live([order]);
+    await t.controller.setAvailable('ingredient', 'i', false, 'Rye');
+    expect(t.calls.at(-1)).toContain('availability');
+    expect(t.controller.getState().notices).toMatchObject([{ tone: 'success' }]);
+    expect(t.controller.getState().notices[0]!.title).toContain('Rye');
+    expect(t.controller.getState().savingTargets).toEqual({});
+  });
+
+  it('says a sold-out change failed', async () => {
+    const t = setup(refused(500, 'internal'));
+    await t.signIn();
+    t.live([order]);
+    await t.controller.setAvailable('item', 'x', false, 'Sandwich');
+    expect(t.controller.getState().targetProblems).toEqual({ 'item:x': 'error' });
+    expect(t.controller.getState().savingTargets).toEqual({});
+    expect(t.controller.getState().notices).toHaveLength(0);
+  });
+
+  it('says a sold-out change with no reply is not confirmed', async () => {
+    const t = setup((url) => (url.includes('availability') ? new Promise(() => {}) : normal(url)));
+    await t.signIn();
+    t.live([order]);
+    vi.useFakeTimers();
+    const sent = t.controller.setAvailable('item', 'x', false, 'Sandwich');
+    expect(t.controller.getState().savingTargets).toEqual({ 'item:x': true });
+    await vi.advanceTimersByTimeAsync(10_000);
+    await sent;
+    expect(t.controller.getState().targetProblems).toEqual({ 'item:x': 'unsure' });
+    expect(t.controller.getState().savingTargets).toEqual({});
+  });
+});
+
+describe('return to the tab', () => {
+  it('shows and announces nothing unless the resync takes long', async () => {
+    const t = setup(normal);
+    await t.signIn();
+    t.live([order]);
+    vi.useFakeTimers();
+    const said = t.announced.length;
+    t.controller.resync();
+    t.live([order], 'reconnecting');
+    expect(t.controller.getState().sync.connection).toBe('live');
+    t.live([order]);
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(t.controller.getState().stalled).toBe(false);
+    expect(t.announced).toHaveLength(said);
+    t.controller.resync();
+    t.live([order], 'reconnecting');
+    await vi.advanceTimersByTimeAsync(RESYNC_GRACE_MS);
+    expect(t.controller.getState().sync.connection).toBe('reconnecting');
+    t.live([order]);
+    expect(t.announced).toHaveLength(said + 1);
   });
 });
 

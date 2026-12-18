@@ -20,11 +20,17 @@ Node 22 (`.nvmrc`). `pnpm install --frozen-lockfile`, then `pnpm dev`: phone app
 
 Both apps use `createSyncClient` from `@level-eat/shared` (ADR 0003), with offline, online and page-visible signals.
 
+## Behaviour to know (review 09 fixes)
+
+- **More than one phone tab** (ADR 0005 Decision 8, R-ATT-2): storage is the truth. The phone controller re-reads cart, orders and attempt before every change and write, and on the `storage` event (`refresh`). Kept orders are read, changed and saved, never overwritten from a tab's own copy. A tab that finds another tab's attempt shows the unconfirmed order and asks for the card. Pay does nothing if the stored cart is not the one that was on screen. A cart line is found again by item and options, not position.
+- **Card details** (R-CARDMEM): in memory only while being typed on payment, or while an attempt is in flight or unresolved. Cleared after every reply that ends an attempt and on Back from payment. Name and number are kept.
+- **Return to the tab** (both apps, R-CON-1): a resync from a live connection is shown and announced only if it takes longer than `RESYNC_GRACE_MS` (1 second). Until then the screen counts as live, so send actions stay on; the server checks each send.
+
 ## Test results
 
-- Unit: design system 15, phone 11, tablet 12, all pass. Typecheck, lint and build pass.
+- Unit (18 Dec, after the review 09 fixes): design system 15, shared 19, API 93, tablet 20, phone 27, scripts 31, all pass. Typecheck, lint and build pass. The six two-tab tests fail against the earlier controller.
 - There is no DOM library, so unit tests use server rendering and the controllers. Keyboard and focus behaviour is only covered by the end-to-end suite, and only in part.
-- End to end, suite unchanged: **6 passed, 28 failed** (`e2e/runs/2026-12-18_0835_6ee6cd0/`, run with `--timeout=15000`, so marked partial). 23 stop at fault 1 below and 5 at fault 2.
+- End to end, first build (the suite has since been corrected; not rerun after the review 09 fixes): **6 passed, 28 failed** (`e2e/runs/2026-12-18_0835_6ee6cd0/`, run with `--timeout=15000`, so marked partial). 23 stop at fault 1 below and 5 at fault 2.
 - A scratch copy with only those two faults corrected passed 34 of 34.
 
 ## Suspected test faults (Test Author)
@@ -41,9 +47,22 @@ Both apps use `createSyncClient` from `@level-eat/shared` (ADR 0003), with offli
 
 ## Open
 
-- UX: R-CARDMEM allows card details only while an attempt is in flight or unresolved; the phone flow keeps them on "Back from payment". The build follows the flow and empties them on decline, success and discard.
+- UX: `flow/02-phone-flow.md` line 47 still says card fields are kept on "Back from payment". The build follows R-CARDMEM (Chief of Staff decision); UX is to correct the flow.
 - UX: after a reload, a pending order whose item has left the menu shows a blank name on P-UNSURE and P-CART (the cart stores IDs only).
 - UX: signed-out tablet screens show the offline banner but cannot show "Reconnecting": there is no socket before sign-in.
 - Backend Build: `SocketLike` in `packages/shared` does not accept the browser's `WebSocket` type; both apps cast it.
 - Owner: `@types/react` and `@types/react-dom` were added for type checking. A DOM test library (jsdom or happy-dom) would let components be tested for keyboard and focus.
 - Not checked: real phone and tablet, PWA install, the new-order sound by ear, an automated accessibility scan, screen readers, 200% text.
+
+## Accepted advisories (build time only)
+
+`pnpm audit` on 18 Dec: 4 moderate, all under `apps/customer > vite-plugin-pwa 1.3.0 > workbox-build 7.4.1 > glob 11.1.0 (> minimatch 10.2.6)`. `pnpm audit --prod` was clean at review; none of this ships to the apps.
+
+| Advisory | Package |
+| --- | --- |
+| GHSA-g3hv-75wg-m249 | minimatch |
+| GHSA-c859-jr93-m5j4 | minimatch |
+| GHSA-3g3m-2fjr-6pw4 | glob |
+| GHSA-c6wh-w8c3-cv3g | glob |
+
+Accepted until a fixed release allows an update. The newest `workbox-build` (7.4.1) asks for `glob ^11`, and `vite-plugin-pwa` 2.0.0 still uses that `workbox-build`.

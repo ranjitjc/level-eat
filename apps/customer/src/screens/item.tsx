@@ -19,6 +19,7 @@ import {
   type MenuItem,
 } from '@level-eat/shared';
 import { useEffect, useRef, useState } from 'react';
+import { lineKey } from '../controller.ts';
 import { groupHint, missingText } from '../menu-data.ts';
 import { t } from '../strings.ts';
 import { Frame, UnsureAlert, type ScreenProps } from './frame.tsx';
@@ -35,8 +36,11 @@ export function ItemScreen({
     ? { label: t('p.act.backToOrder'), onClick: () => controller.navigate('/cart') }
     : { label: t('p.act.backToMenu'), onClick: () => controller.navigate('/') };
   const item = state.menu ? findItem(state.menu, itemId) : undefined;
+  // The line being edited is followed by what it is: another tab can change the order.
+  const [original] = useState(() => (index === null ? undefined : state.cart[index]));
+  const at = original ? state.cart.findIndex((l) => lineKey(l) === lineKey(original)) : -1;
   // An edit of a line that is no longer there goes back to the order.
-  const lost = editing && state.cart[index]?.item_id !== itemId;
+  const lost = editing && (at < 0 || original?.item_id !== itemId);
   useEffect(() => {
     if (lost) controller.navigate('/cart', true);
   }, [lost, controller]);
@@ -64,7 +68,15 @@ export function ItemScreen({
     );
   }
   if (lost) return null;
-  return <Builder state={state} controller={controller} item={item} index={index} back={back} />;
+  return (
+    <Builder
+      state={state}
+      controller={controller}
+      item={item}
+      index={editing ? at : null}
+      back={back}
+    />
+  );
 }
 
 function Builder({
