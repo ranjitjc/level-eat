@@ -30,6 +30,10 @@ export default tseslint.config(
     },
   },
   {
+    files: ['scripts/*.mjs'],
+    languageOptions: { globals: { ...globals.node } },
+  },
+  {
     // The agent dashboard's page is plain JavaScript that runs as is in the browser.
     files: ['scripts/agent-dashboard/public/**/*.js'],
     languageOptions: { globals: { ...globals.browser } },

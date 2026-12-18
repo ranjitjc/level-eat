@@ -1,0 +1,21 @@
+# Local PostgreSQL only (ADR 0001). Published on localhost; the password comes from .env
+# (run `pnpm setup:env` to generate one).
+name: level-eat
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: leveleat
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run pnpm setup:env first}
+      POSTGRES_DB: leveleat
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U leveleat -d leveleat']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  db-data:

@@ -89,3 +89,18 @@ Shared keys (`w.`) are in `../contract/03-wording.md`. Menu, item and option nam
 | `p.order.gone` | We can't show this order any more. Ask at the counter if you need help. | |
 
 Screen reader status changes use "Order {number}: {status}." (`p.menu.orderBanner` wording), except Ready.
+
+## Page titles (`document.title`)
+
+**NEW string (format only):** `p.doc.title` = "{screen} · LEVEL eat". `{screen}` is the text below; no new screen names. Set it on every screen change and when its values change. A live change to a title is not announced.
+
+| Screen | `{screen}` | Full title, example |
+| --- | --- | --- |
+| P-MENU, every state | `p.menu.title` | Menu · LEVEL eat |
+| P-ITEM, add or edit | the item's name | {item} · LEVEL eat |
+| P-ITEM, loading or not found (no name to show) | `p.menu.title` | Menu · LEVEL eat |
+| P-CART, every state | `p.cart.title` | Your order · LEVEL eat |
+| P-PAY, every state | `p.pay.title` | Payment · LEVEL eat |
+| P-UNSURE, every state | `p.unsure.title` | Your order isn't confirmed yet · LEVEL eat |
+| P-ORDER, order loaded | `p.order.title` | Order {number} · LEVEL eat |
+| P-ORDER, loading, load error, offline or not found (no number) | `p.cart.title` | Your order · LEVEL eat |

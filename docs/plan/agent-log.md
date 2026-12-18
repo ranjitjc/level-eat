@@ -54,5 +54,70 @@ The owner's messages are in [owner-messages.md](owner-messages.md).
 | 46 | 2026-12-18 | housekeeping | Finish interrupted commit of reviewed work | Done: 3b8efa8, b74a79a, 36b66e9, ae1056e, pushed | - | [brief](agent-briefs/46-housekeeping.md) |
 | 47 | 2026-12-18 | qa | QA re-check of fixed designs | Pass with fixes (4 minor) | docs/qa/phase-1-ordering/reviews/2026-12-18-demo-path-designs-recheck.md | [brief](agent-briefs/47-qa.md) |
 | 48 | 2026-12-18 | housekeeping | Commit screen designs and QA re-check | Done: 1653c1d, pushed; no separate QA commit (nothing to commit) | - | [brief](agent-briefs/48-housekeeping.md) |
-| 49 | 2026-12-18 | backend-build | Build Phase 1 backend, demo path | Running | docs/build/ | [brief](agent-briefs/49-backend-build.md) |
+| 49 | 2026-12-18 | backend-build | Build Phase 1 backend, demo path | Paused at the owner's request for a PR, no repo files written; restarted as row 56 | - | [brief](agent-briefs/49-backend-build.md) |
 | 50 | 2026-12-18 | general-purpose | Record gate 2 approval in logs | Done | docs/plan/ | [brief](agent-briefs/50-general-purpose.md) |
+| 51 | 2026-12-18 | architect | Mark ADRs 0004, 0005, 0007 Accepted | Done | docs/adr/README.md | [brief](agent-briefs/51-architect.md) |
+| 52 | 2026-12-18 | ui | Three minor UI fixes before Frontend Build | Done, not yet verified by QA | docs/reviews/design/23-ui-minor-fixes.md | [brief](agent-briefs/52-ui.md) |
+| 53 | 2026-12-18 | test-author | Demo-path end-to-end tests | 34 written; 0 passed, 34 failed (no app yet) | docs/reviews/develop/02-test-author.md | [brief](agent-briefs/53-test-author.md) |
+| 54 | 2026-12-18 | housekeeping | Commit pending work and open phase PR | Done: 6ee6cd0, pushed; PR #1 | https://github.com/ranjitjc/level-eat/pull/1 | [brief](agent-briefs/54-housekeeping.md) |
+| 55 | 2026-12-18 | general-purpose | Stop processes on ports 5432, 3000, 5173, 5174 | Done: all four freed | - | [brief](agent-briefs/55-general-purpose.md) |
+| 56 | 2026-12-18 | backend-build | Build Phase 1 backend (restart) | Done, uncommitted (19 shared, 80 API, 30 script tests) | docs/build/phase-1-ordering.md | [brief](agent-briefs/56-backend-build.md) |
+| 57 | 2026-12-18 | frontend-build | Design system and both apps | Done, not yet reviewed: 38 unit tests pass; e2e 6 passed, 28 failed (test faults) | docs/build/phase-1-ordering-frontend.md | [brief](agent-briefs/57-frontend-build.md) |
+| 58 | 2026-12-18 | code-reviewer | Review backend | Changes needed (1 blocker, 2 major, 7 minor) | docs/reviews/develop/03-code-reviewer-backend.md | [brief](agent-briefs/58-code-reviewer.md) |
+| 59 | 2026-12-18 | architect | Record backend deviations in ADRs | Done: ADRs 0008, 0009 (Proposed) | docs/reviews/develop/04-architect-deviations.md | [brief](agent-briefs/59-architect.md) |
+| 60 | 2026-12-18 | backend-build | Fix backend review findings | Done: 93 API, 19 shared, 31 script tests | docs/reviews/develop/05-backend-fixes.md | [brief](agent-briefs/60-backend-build.md) |
+| 61 | 2026-12-18 | code-reviewer | Re-review backend fixes and ADRs 0008, 0009 | Changes needed (B1 only); ADRs approved | docs/reviews/develop/06-code-reviewer-backend-recheck.md | [brief](agent-briefs/61-code-reviewer.md) |
+| 62 | 2026-12-18 | code-reviewer | Rerun API tests to close B1 | Not run (shell on Node 20); B1 open | docs/reviews/develop/06-code-reviewer-backend-recheck.md | [brief](agent-briefs/62-code-reviewer.md) |
+| 63 | 2026-12-18 | general-purpose | Handoff note and logs | Done | docs/plan/handoff.md | [brief](agent-briefs/63-general-purpose.md) |
+| 64 | 2026-12-18 | housekeeping | Commit backend, frontend, tests before restart | Done: f666f00, 7bbefcd, f546d5a, 7d041a3, pushed | - | [brief](agent-briefs/64-housekeeping.md) |
+| 65 | 2026-12-18 | general-purpose | PR rule, handoff and logs before restart | Done in the commit that adds this row | docs/plan/handoff.md | [brief](agent-briefs/65-general-purpose.md) |
+| 66 | 2026-12-18 | general-purpose | Record PR pattern from Phase 2 | Done in the commit that adds this row | docs/plan/handoff.md | [brief](agent-briefs/66-general-purpose.md) |
+| 67 | 2026-12-18 | general-purpose | Add PR rule to Chief of Staff agent | Done in the commit that adds this row; `pnpm test` passed | .claude/agents/chief-of-staff.md | [brief](agent-briefs/67-general-purpose.md) |
+| 68 | 2026-12-18 | general-purpose | Add record, commit and PR rules to Chief of Staff agent | Done in the commit that adds this row; `pnpm test` passed (181 tests, Node 22) | .claude/agents/chief-of-staff.md | [brief](agent-briefs/68-general-purpose.md) |
+| 69 | 2026-12-18 | code-reviewer | B1 rerun: API tests | APPROVED; API tests 93/93 | docs/reviews/develop/07-code-reviewer-b1.md | [brief](agent-briefs/69-code-reviewer.md) |
+| 70 | 2026-12-18 | test-author | e2e fixes: two test faults | Done; 34/34 | docs/reviews/develop/08-test-author-fixes.md | [brief](agent-briefs/70-test-author.md) |
+| 71 | 2026-12-18 | code-reviewer | Frontend and test review | Changes needed (fixed in rows 75 to 79) | docs/reviews/develop/09-code-reviewer-frontend.md | [brief](agent-briefs/71-code-reviewer.md) |
+| 72 | 2026-12-18 | fork | Records (plan files) | Wrote nothing; no edit tools | - | - |
+| 73 | 2026-12-18 | general-purpose | Records run: agent log, briefs, owner messages, tasks, handoff | Done | docs/plan/ | - |
+| 74 | 2026-12-18 | housekeeping | Commit and push two tasks | Stopped: work in progress in the tree; no commit | - | [brief](agent-briefs/74-housekeeping.md) |
+| 75 | 2026-12-18 | frontend-build | Fix frontend review findings | Done | docs/build/phase-1-ordering-frontend.md | [brief](agent-briefs/75-frontend-build.md) |
+| 76 | 2026-12-18 | housekeeping | Finish commits and push | Done: 07442e4, pushed (later run; row 74 had stopped) | - | [brief](agent-briefs/76-housekeeping.md) |
+| 77 | 2026-12-18 | ux | Align phone flow card rule | Done: ux flow line fixed | docs/ux/ | [brief](agent-briefs/77-ux.md) |
+| 78 | 2026-12-18 | test-author | Fix flaky phone-number test | Done: 34/34 passed twice | e2e/ | [brief](agent-briefs/78-test-author.md) |
+| 79 | 2026-12-18 | housekeeping | Commit frontend review fixes | Done: c2b8825 | - | [brief](agent-briefs/79-housekeeping.md) |
+| 80 | 2026-12-18 | housekeeping | Commit flaky test fix | Stopped to ask first; no commit | - | [brief](agent-briefs/80-housekeeping.md) |
+| 81 | 2026-12-18 | frontend-build | Add jsdom test dependency | Done: jsdom added; @types/react and @types/react-dom kept (owner approved 18 Dec) | packages/design-system, apps/ | [brief](agent-briefs/81-frontend-build.md) |
+| 82 | 2026-12-18 | housekeeping | Finish test fix commit | Done: de1bad9 | - | [brief](agent-briefs/82-housekeeping.md) |
+| 83 | 2026-12-18 | housekeeping | Commit jsdom tests | Done: 13145dc | - | [brief](agent-briefs/83-housekeeping.md) |
+| 84 | 2026-12-18 | code-reviewer | Re-review frontend fixes | APPROVED | docs/reviews/develop/10-code-reviewer-frontend-recheck.md | [brief](agent-briefs/84-code-reviewer.md) |
+| 85 | 2026-12-18 | qa | QA the built Phase 1 product | Cut off by usage limit; rerun (row 89) | docs/qa/phase-1-ordering/ | [brief](agent-briefs/85-qa.md) |
+| 86 | 2026-12-18 | general-purpose | Catch up plan records | Done, see row 87 | docs/plan/ | [brief](agent-briefs/86-general-purpose.md) |
+| 87 | 2026-12-18 | general-purpose | Records writer: briefs for rows 74 to 86, owner message 24, tasks and handoff | Done in this run (see report) | docs/plan/ | - |
+| 88 | 2026-12-18 | housekeeping | Commit re-review and records | Not recorded in this run; redone at row 90 | - | [brief](agent-briefs/88-housekeeping.md) |
+| 89 | 2026-12-18 | qa | Resume QA of built product | Pass with fixes (5 major, 3 minor); first run cut off by usage limit | docs/qa/phase-1-ordering/ | [brief](agent-briefs/89-qa.md) |
+| 90 | 2026-12-18 | housekeeping | Redo re-review and records commit | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/90-housekeeping.md) |
+| 91 | 2026-12-18 | ux | UX answers for QA findings | Done | docs/ux/ | [brief](agent-briefs/91-ux.md) |
+| 92 | 2026-12-18 | design-systems | Design system answers for QA | Done | docs/design-system/ | [brief](agent-briefs/92-design-systems.md) |
+| 93 | 2026-12-18 | housekeeping | Commit QA and design system | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/93-housekeeping.md) |
+| 94 | 2026-12-18 | frontend-build | Fix QA and review findings | Done: all 10 fixed, cfd88c1 | docs/build/phase-1-ordering-frontend.md | [brief](agent-briefs/94-frontend-build.md) |
+| 95 | 2026-12-18 | housekeeping | Commit UX edits, inspect scripts | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/95-housekeeping.md) |
+| 96 | 2026-12-18 | housekeeping | Commit QA fix round | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/96-housekeeping.md) |
+| 97 | 2026-12-18 | code-reviewer | Re-review QA fix round | APPROVED, with 4 minors | docs/reviews/develop/11-code-reviewer-qa-fixes.md | [brief](agent-briefs/97-code-reviewer.md) |
+| 98 | 2026-12-18 | housekeeping | Finish QA fix commit | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/98-housekeeping.md) |
+| 99 | 2026-12-18 | ux | Align flow with dialog rule | Done | docs/ux/ | [brief](agent-briefs/99-ux.md) |
+| 100 | 2026-12-18 | design-systems | Align PinPad focus rule | Done | docs/design-system/ | [brief](agent-briefs/100-design-systems.md) |
+| 101 | 2026-12-18 | housekeeping | Commit doc alignments | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/101-housekeeping.md) |
+| 102 | 2026-12-18 | qa | QA re-check of fixes | Final PASS | docs/qa/phase-1-ordering/ | [brief](agent-briefs/102-qa.md) |
+| 103 | 2026-12-18 | housekeeping | Commit code re-review | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/103-housekeeping.md) |
+| 104 | 2026-12-18 | general-purpose | Catch up plan records | Done | docs/plan/ | [brief](agent-briefs/104-general-purpose.md) |
+| 105 | 2026-12-18 | housekeeping | Commit plan records | Result not recorded in this run (see handoff.md) | - | [brief](agent-briefs/105-housekeeping.md) |
+| 106 | 2026-12-18 | housekeeping | Open dashboard pull request | Done: PR #2 opened, base main, commit dae6fd2 | - | [brief](agent-briefs/106-housekeeping.md) |
+| 107 | 2026-12-18 | release | Prepare v0.1.0 release | Done: v0.1.0 prepared | docs/releases/ | [brief](agent-briefs/107-release.md) |
+| 108 | 2026-12-18 | housekeeping | Check state of PR #1 | Done: PR #1 already merged at 6ee6cd0 (2026-12-18T13:23:38Z) | - | [brief](agent-briefs/108-housekeeping.md) |
+| 109 | 2026-12-18 | backend-build | Fix chance-failing PIN test | Done; approved in review 13 | apps/api/test/ | [brief](agent-briefs/109-backend-build.md) |
+| 110 | 2026-12-18 | frontend-build | Align design-system package version | Done: design system 0.1.2; approved in review 13 | packages/design-system/ | [brief](agent-briefs/110-frontend-build.md) |
+| 111 | 2026-12-18 | code-reviewer | Review last two release fixes | APPROVED | docs/reviews/develop/13-code-reviewer-release-fixes.md | [brief](agent-briefs/111-code-reviewer.md) |
+| 112 | 2026-12-18 | release-reviewer | Gate the v0.1.0 release | NO-GO: 5 text failures | docs/reviews/release/ | [brief](agent-briefs/112-release-reviewer.md) |
+| 113 | 2026-12-18 | release | Fix release NO-GO findings | Done: fixed | docs/releases/ | [brief](agent-briefs/113-release.md) |
+| 114 | 2026-12-18 | release-reviewer | Re-gate the v0.1.0 release | GO | docs/reviews/release/03-release-reviewer-recheck-0.1.0.md | [brief](agent-briefs/114-release-reviewer.md) |
+| 115 | 2026-12-18 | general-purpose | Final plan records before release | Done in this run (see report) | docs/plan/ | [brief](agent-briefs/115-general-purpose.md) |

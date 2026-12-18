@@ -3,3 +3,6 @@ packages:
   - apps/*
 allowBuilds:
   esbuild: true
+overrides:
+  # GHSA-67mh-4wv8-2f99: drizzle-kit's config loader (dev only) pins an old esbuild.
+  '@esbuild-kit/core-utils>esbuild': ^0.25.0

@@ -17,5 +17,8 @@ definePageChecks({
     error: ["We couldn't load your order.", 'Try again'],
     'offline-empty': ["You're offline. Connect to see your order.", 'Try again'],
     gone: ["We can't show this order any more. Ask at the counter if you need help."],
+    // UX flow/04 "Always shows"; 18 Dec design minor fix (docs/reviews/design/23, issue 2).
+    offline: ["You're offline. What you see may be out of date.", 'Order 17', 'In progress', "We're making your order.", 'Received', 'Ready', 'Picked up', 'Build your own sandwich', 'Total', '$13.07', keep, 'Back to menu'],
+    reconnecting: ['Reconnecting. What you see may be out of date.', 'Order 17', "We're making your order.", 'Received', 'Ready', 'Picked up', 'Build your own sandwich', 'Total', '$13.07', keep, 'Back to menu'],
   },
 });

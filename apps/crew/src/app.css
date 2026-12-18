@@ -1,0 +1,63 @@
+/* Tablet layout (foundations/layout.md). */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+main.column {
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-7);
+}
+main.column > .rs-alert,
+main.column > form {
+  width: 100%;
+  max-width: var(--field-max);
+}
+main.column > form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.lead {
+  font: var(--text-body-lg);
+}
+.queue {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--order-card-min), 1fr));
+  gap: var(--space-5);
+  align-items: stretch;
+}
+.queue__cell {
+  display: grid;
+  min-width: 0;
+}
+.below {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.section {
+  display: grid;
+  gap: var(--space-3);
+}
+.rotate {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: var(--space-6);
+  background: var(--surface);
+}
+/* A modal dialog sits above everything, so it steps aside for the rotate message. */
+@media (orientation: portrait) {
+  .le-dialog {
+    visibility: hidden;
+  }
+  .le-dialog::backdrop {
+    background: transparent;
+  }
+}

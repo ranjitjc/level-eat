@@ -1,15 +1,27 @@
 {
-  "name": "agent-sdlc-template",
+  "name": "level-eat",
   "private": true,
-  "description": "A new project run by a team of Claude Code agents across the whole life cycle. Rename this package for your project.",
+  "description": "LEVEL eat: build-your-own fast food ordering, a customer phone app and a crew counter tablet kept in step.",
   "license": "Apache-2.0",
   "type": "module",
   "packageManager": "pnpm@12.26.0",
   "engines": {
-    "node": ">=22.13 <23"
+    "node": ">=22.18 <23"
   },
   "scripts": {
-    "test": "pnpm -r --workspace-concurrency=1 --if-present test && pnpm test:scripts",
+    "dev": "node scripts/check-node.mjs && node scripts/dev.ts",
+    "setup:env": "node scripts/check-node.mjs && node scripts/setup-env.ts",
+    "db:up": "node scripts/check-node.mjs && node scripts/db-up.ts",
+    "db:migrate": "pnpm --filter @level-eat/api db:migrate",
+    "db:seed": "pnpm --filter @level-eat/api db:seed",
+    "setup-code": "pnpm --filter @level-eat/api setup-code",
+    "reset-manager": "pnpm --filter @level-eat/api reset-manager",
+    "store:hours": "pnpm --filter @level-eat/api store:hours",
+    "purge": "pnpm --filter @level-eat/api purge",
+    "e2e:serve": "node scripts/check-node.mjs && node scripts/e2e-app.ts serve",
+    "e2e:setup-code": "node scripts/check-node.mjs && node scripts/e2e-app.ts setup-code",
+    "e2e:reset-manager": "node scripts/check-node.mjs && node scripts/e2e-app.ts reset-manager",
+    "test": "node scripts/check-node.mjs && pnpm -r --workspace-concurrency=1 --if-present test && pnpm test:scripts",
     "test:scripts": "tsx --test scripts/*.test.ts",
     "agents:dashboard": "tsx scripts/agent-dashboard/server.ts",
     "build": "pnpm -r --if-present build",
@@ -30,5 +42,12 @@
     "tsx": "^4.23.15",
     "typescript": "~6.0.0",
     "typescript-eslint": "^8.74.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "22.24.0",
+      "onFail": "download"
+    }
   }
 }

@@ -19,6 +19,8 @@ New, composed of Buttons and one password Input (step 6: no existing part takes 
 - Checking: keys unavailable, field `readonly`, `t.signin.checking`.
 - Wrong PIN, or no reply: Alert above, field cleared, keys on.
 - Locked, or no PIN: Alert above, keys except Back unavailable, field `readonly`.
+- Too many tries (rate limit): `warning` Alert above with `t.signin.wait`, written once to the live region and linked to the pad's group with `aria-describedby`; field cleared and `readonly`; keys except Back unavailable (`aria-disabled`, still focusable). Back works as usual. No countdown or spinner.
+  - When the keys return, and what happens to the message, is set by UX: [T-SIGNIN, "Too many tries"](../../ux/phase-1-ordering/flow/05-tablet-states.md). The pad does not time it; the app clears `locked`. The pad is then in Entry: field empty and editable, all keys on, and focus goes to the PIN field.
 - Offline: keys except Back unavailable, field `readonly`, reason shown.
 
 **Accessibility:** keys are `<button type="button">`. The PIN field is named by the prompt (`aria-labelledby`) and takes focus when the step opens; a screen reader reads its contents as hidden characters. Hardware digits and Backspace work from the field and from the keys. Digits are never shown, announced or logged. Paste and autofill are the assisting mechanism for WCAG 3.3.8.

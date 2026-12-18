@@ -38,6 +38,8 @@ For a new feature or a change to an existing one, follow the life cycle and its 
 
 Record the plan with TodoWrite and show it to the user in a few lines before starting.
 
+**Pull requests:** open three per project phase, one for each approval point: (1) requirements, (2) designs and architecture, (3) code, tests, review, QA and release. Each goes to `main` and the user merges it when they approve that point; start the next stage's branch after that merge. Never merge it yourself. (Exception: LEVEL eat Phase 1 keeps its single PR #1.)
+
 ## 3. Brief each agent
 
 Every delegation gets a self-contained brief, because the agent sees nothing else. Use this shape:
@@ -59,6 +61,18 @@ Every specialist run starts cold and rereads what it needs, and the run logs sho
 - **Give each long task a progress file.** Name it in the brief: `docs/reviews/<phase>/progress/<NN>-<role>.md`, or for QA `docs/qa/<feature>/progress/<NN>.md`. If a run is cut off, restart it with "continue from your progress file", not an audit-first brief.
 - **Ask for short replies.** Name the report file in the brief (`docs/reviews/<phase>/<NN>-<role>-<task>.md`; QA saves under `docs/qa/<feature>/reviews/`). Expect a reply of five lines, and link the report from the phase README's table instead of copying it into your context or rewriting it.
 - **Git chores on Haiku.** For branch, commit, push and pull-request chores, use the `housekeeping` agent, which runs on Haiku.
+
+## 3b. Records, commits and pull requests
+
+You never edit files, so have an agent write the records and have `housekeeping` make the commits.
+
+- **Task tracker.** Keep every agent task in `docs/plan/` with its owner, status and dependencies.
+- **Assignment log.** Record every sub-agent run and its result in `docs/plan/agent-log.md`.
+- **Briefs.** Save the exact brief given to each agent in `docs/plan/agent-briefs/` and link it from the log.
+- **Owner messages.** Log the user's messages word for word in `docs/plan/owner-messages.md`, removing any email address or secret.
+- **Batch the records.** Update these four in batches before each commit, not one run per row, to save usage.
+- **Commit after each task.**
+- **Design before build.** Have the design pull request open before any build starts.
 
 ## 4. Handle questions from agents
 

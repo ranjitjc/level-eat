@@ -8,7 +8,7 @@ Phase 1 is a one-store ordering pilot in New York. Two React apps share one API.
 | --- | --- | --- | --- |
 | Customer app (`apps/customer`) | React 18 PWA for the phone (iOS Safari, Android Chrome) | Developer's machine (Vite dev server, or a static build) | ADR 0001 |
 | Crew app (`apps/crew`) | React 18 full-screen tablet app (landscape iPad or Android tablet) | Developer's machine | ADR 0001 |
-| API (`apps/api`) | Node 22, Fastify 5, TypeScript. HTTP commands and reads, WebSocket `/ws` | Developer's machine, and CI for tests | ADR 0001, 0003 |
+| API (`apps/api`) | Node 22.18+, Fastify 5, TypeScript run directly (no build). HTTP commands and reads, WebSocket `/ws` | Developer's machine, and CI for tests | ADR 0001, 0003, 0009 |
 | Shared code (`packages/shared`) | Types, rules, wording, API contract | Built into each app and the API | ADR 0001 |
 | Design system (`packages/design-system`) | Tokens and components | Built into both apps | ADR 0001 |
 | Database | PostgreSQL 17 (owner decision) with Drizzle; every record has a `store_id` | Docker Compose on the developer's machine | ADR 0001 |

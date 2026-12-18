@@ -48,7 +48,7 @@ async function isolate(page: Page, id: string, theme: Theme) {
   );
 }
 
-async function measure(page: Page) {
+export async function measure(page: Page) {
   return page.evaluate(() => {
     const desc = (el: Element) => {
       const cls = el.classList.length ? '.' + [...el.classList].join('.') : '';
@@ -57,7 +57,7 @@ async function measure(page: Page) {
     const vw = document.documentElement.clientWidth;
     const all = [...document.body.querySelectorAll<HTMLElement>('*')].filter((el) => {
       const r = el.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && !el.closest('.vh') && getComputedStyle(el).visibility !== 'hidden';
+      return r.width > 0 && r.height > 0 && !el.closest('.vh, .le-vh') && getComputedStyle(el).visibility !== 'hidden';
     });
     const overflow: string[] = [];
     if (document.documentElement.scrollWidth - vw > 0) overflow.push(`page scrolls sideways by ${document.documentElement.scrollWidth - vw}px`);
@@ -138,6 +138,10 @@ async function measure(page: Page) {
     for (const el of document.querySelectorAll('.le-steps li')) add('step marker', parse(getComputedStyle(el, '::before').borderTopColor), bgOf(el), 3, desc(el));
     for (const el of document.querySelectorAll('.le-pinpad .dots i')) add('pin dot', parse(getComputedStyle(el).borderTopColor), bgOf(el.parentElement), 3, desc(el));
     for (const el of document.querySelectorAll('.tab[aria-current]')) add('tab underline', parse(getComputedStyle(el).borderBottomColor), bgOf(el), 3, desc(el));
+    // Class names of the built apps (packages/design-system/src/styles.css), where they differ from the designs.
+    for (const el of document.querySelectorAll('.rs-alert > .le-icon')) add('icon', parse(getComputedStyle(el).color), bgOf(el.parentElement), 3, desc(el.parentElement!));
+    for (const el of document.querySelectorAll('.le-pinfield__dots i')) add('pin dot', parse(getComputedStyle(el).borderTopColor), bgOf(el.parentElement), 3, desc(el));
+    for (const el of document.querySelectorAll('.le-tab[aria-current]')) add('tab underline', parse(getComputedStyle(el).borderBottomColor), bgOf(el), 3, desc(el));
 
     const headings = [...document.querySelectorAll('h1,h2,h3,h4')].filter((h) => !h.closest('[inert]')).map((h) => Number(h.tagName[1]));
     const dialog = document.querySelector('.le-dialog');

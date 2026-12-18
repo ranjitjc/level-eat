@@ -2,6 +2,8 @@
 
 Text is in [7](07-tablet-copy.md) (`t.`) and the contract (`w.`). Every screen has **reconnecting** and **offline** banners (R-CON): data stays; anything that sends is off. Touch targets at least 44 px. Held in portrait: show `t.rotate` over the screen, keeping state.
 
+**Busy states are announced** once, when they start, with the copy already on screen: `t.saving` ("Saving": order buttons, T-PICKUP, T-CANCEL, sold-out buttons), `t.signin.checking` ("Signing in") and `t.setup.saving` ("Saving your PIN"). A button label or line of text changing is not enough: write the string to the live region, including while a dialog is open.
+
 ## T-SETUP (first run)
 
 | State | Trigger | User sees | Copy | Action |
@@ -19,6 +21,16 @@ Text is in [7](07-tablet-copy.md) (`t.`) and the contract (`w.`). Every screen h
 | No reply | 10 s | message | `t.setup.unsure` | Save again |
 | Offline | no connection | Save off | `w.con.offline` | wait |
 | Success | saved (the reply signs the manager in, ADR 0004) | queue, signed in, with a notice; no separate success screen and no second sign-in | `t.setup.success`; PENDING variant B adds `t.setup.success.name` | carry on in the queue |
+
+**Setup messages are announced** every time they appear, including the same one again, with the copy shown:
+
+| Message | Focus |
+| --- | --- |
+| `t.setup.err.code.empty`, `t.setup.err.code`, `t.setup.err.code.expired` | setup code field |
+| `t.setup.err.pin` | the PIN field it belongs to |
+| `t.setup.err.match` | first PIN field (both emptied) |
+| `t.signin.wait`, `t.setup.unsure` | stays on "Save PIN" |
+| `t.setup.done` | "Go to sign in" (`t.act.goSignin`) in that message, as the form is gone |
 
 In variant B the notice stays until the manager leaves the queue, because they need the sign-in name next time.
 
@@ -43,11 +55,19 @@ In variant B the notice stays until the manager leaves the queue, because they n
 | A: Wrong PIN | `invalid_credentials` | message, digits cleared | `t.signin.wrong` | retry or Back |
 | B: Wrong name or PIN | `invalid_credentials` (the reply does not say which) | message on the PIN step, digits cleared | `t.signin.wrong.type` | retry PIN, or Back to fix the name |
 | Locked | sign-in replies `account_locked` (5th wrong or already locked); its `role` picks the wording | message | `t.signin.locked.crew` / `.manager` | Back |
-| Too many tries | rate limit | message | `t.signin.wait` | wait |
+| Too many tries | rate limit | message (announced), digits cleared, keys except Back off; see below | `t.signin.wait` | wait, or Back |
 | No reply | 10 s | message, digits cleared, keypad on | `t.signin.unsure` | enter again |
 | Offline | no connection | keypad off | `w.con.offline` | wait |
 | Expired | 12 h or ended by server | notice on the first step | `t.signin.expired` | sign in |
 | Signed out | Sign out | first step, name field empty in B, no order data | none | sign in |
+
+**Too many tries: when the keys come back.**
+
+- They come back by themselves when the reply's retry time (`retry_after_seconds`) has passed; if a reply has none, after 60 seconds. No countdown.
+- Then: the message goes, the keys are on, the PIN field is empty and takes focus, and the prompt `t.signin.pin` ("Enter your PIN, {name}") is announced. That announcement is how a screen reader user learns they can try again.
+- If the tablet slept or the app was in the background and the time has passed, the keys are on when it returns.
+- Offline at that moment: the offline state applies; the keys come on when the connection is back.
+- "Back" works throughout. It leaves the message and the timer behind; if the limit still applies, the next try shows this state again.
 
 ## T-QUEUE
 
@@ -77,7 +97,7 @@ Each order shows: number, time placed, status, first name, full mobile number, e
 | State | Trigger | User sees | Copy | Action |
 | --- | --- | --- | --- | --- |
 | Open | Mark picked up | number, first name, warning | `t.pickup.*` | confirm or keep |
-| Saving | confirm | buttons locked | `t.saving` | wait |
+| Saving | confirm | buttons locked; Escape and Back do nothing, however often pressed | `t.saving` | wait |
 | Success | accepted | closes, order leaves | `t.queue.done.picked` | |
 | Stale | order changed | closes | `t.queue.stale` | |
 | Failure or not confirmed | | stays open | `t.action.error` / `t.action.unsure` | retry or keep |
@@ -89,11 +109,13 @@ Each order shows: number, time placed, status, first name, full mobile number, e
 | --- | --- | --- | --- | --- |
 | Open | Cancel order | number, name, five reasons, none chosen | `t.cancel.*` | choose, confirm or keep |
 | No reason | confirm without one | message | `t.cancel.err` | choose |
-| Saving | confirm | locked | `t.saving` | wait |
+| Saving | confirm | locked; Escape and Back do nothing, however often pressed | `t.saving` | wait |
 | Success | accepted | closes, order leaves | `t.queue.done.cancelled` | |
 | Stale | order moved or ended | closes | `t.queue.stale` | reopen if still open |
 | Failure or not confirmed | | stays open, reason kept | `t.action.error` / `t.action.unsure` | retry or keep |
 | Offline | R-CON | confirm off | `w.con.*` | keep order |
+
+**If the browser or device closes a confirm while it is saving anyway** (T-PICKUP or T-CANCEL), it reopens, with focus on the confirm button, and the save carries on. The result then shows as in that confirm's table above: on a failure or no reply it stays open (`t.action.error` / `t.action.unsure`), and Escape, Back and the dismiss button work as usual again.
 
 ## T-SOLDOUT
 

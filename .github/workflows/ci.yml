@@ -46,6 +46,13 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      # The API's tests and the app run against PostgreSQL 17 from docker-compose.yml.
+      # The secrets are random and live only for this job.
+      - name: Start PostgreSQL
+        run: |
+          pnpm setup:env
+          pnpm db:up
+
       - name: Unit and component tests
         run: pnpm test
 

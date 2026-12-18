@@ -100,3 +100,93 @@ approve
 ~~~text
 approve the designs and architecture, start the backend
 ~~~
+
+## 13. 2026-12-18 08:01
+
+~~~text
+can you create a PR before staring the backend build
+~~~
+
+## 14. 2026-12-18 08:04
+
+~~~text
+kill all the ports
+~~~
+
+## 15. 2026-12-18 08:40
+
+~~~text
+2
+~~~
+
+## 16. 2026-12-18 08:42
+
+~~~text
+done, node 22 is default and the database is running
+~~~
+
+## 17. 2026-12-18 08:45
+
+~~~text
+Remember to create a PR for every SDLC cycle
+~~~
+
+## 18. 2026-12-18 08:49
+
+~~~text
+I would like to have 1 PR per SDLC Phase, What is the draw back on this approach?
+~~~
+
+## 19. 2026-12-18 08:50
+
+~~~text
+yes, three PRs from Phase 2, keep PR #1
+~~~
+
+## 20. 2026-12-18 08:56
+
+~~~text
+Could you update the PR Rule in the agent or hooks
+~~~
+
+## 21. 2026-12-18 08:59
+
+~~~text
+Could you also update the Chief of Staff agent with my all previous requests, list all and confirm before you add them
+~~~
+
+## 22. 2026-12-18 09:02
+
+~~~text
+yes, add all six rules to the Chief of Staff agent
+~~~
+
+## 23. 2026-12-18 09:14
+
+~~~text
+Resume from docs/plan/handoff.md
+~~~
+
+## 24. 2026-12-18
+
+~~~text
+Yes, keep @types/react and @types/react-dom, and add jsdom
+~~~
+
+## 25. 2026-12-18
+
+~~~text
+yes, the dashboard work is mine, keep it out of PR #1
+~~~
+
+## 26. 2026-12-18
+
+~~~text
+Create a seperate PR #2 followed by PR#1
+~~~
+
+## 27. 2026-12-18
+
+~~~text
+yes, open the new PR after the release reviewer says GO
+~~~
