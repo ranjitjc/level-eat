@@ -1,6 +1,6 @@
 # LEVEL eat design system
 
-Version 0.1.1 (17 Dec 2026). Scope: the Phase 1 demo path, phone PWA and landscape tablet, WCAG 2.2 AA. Built on **Roast** (`docs/briefs/brand/roast/`, owned by Ranjit). Where this folder differs from Roast, this folder wins for the apps.
+Version 0.1.2 (18 Dec 2026). Scope: the Phase 1 demo path, phone PWA and landscape tablet, WCAG 2.2 AA. Built on **Roast** (`docs/briefs/brand/roast/`, owned by Ranjit). Where this folder differs from Roast, this folder wins for the apps.
 
 ## Use it
 
