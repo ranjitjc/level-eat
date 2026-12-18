@@ -1,7 +1,7 @@
 import { LiveRegion } from '@level-eat/design-system';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
-import type { Controller } from './controller.ts';
+import { openOrders, type Controller, type State } from './controller.ts';
 import type { Sound } from './sound.ts';
 import { QueueScreen } from './screens/queue.tsx';
 import { Shell } from './screens/shell.tsx';
@@ -21,6 +21,25 @@ function usePortrait(): boolean {
   return portrait;
 }
 
+/** `document.title` (flow/07, "Page titles"). */
+function pageTitle(state: State): string {
+  let screen: string;
+  if (state.view === 'setup') screen = t('t.setup.title');
+  else if (state.view === 'signin') {
+    screen =
+      state.signInName === null
+        ? t('t.signin.title')
+        : t('t.signin.pin', { name: state.signInName });
+  } else if (state.view !== 'app') return 'LEVEL eat';
+  else if (state.path === '/soldout') screen = t('t.sold.title');
+  else {
+    screen = state.sync.store
+      ? t('t.queue.title', { count: openOrders(state).length })
+      : t('t.nav.orders').replace(' ({count})', '');
+  }
+  return t('t.doc.title', { screen });
+}
+
 export function App({ controller, sound }: { controller: Controller; sound?: Sound }) {
   const state = useSyncExternalStore(
     controller.subscribe,
@@ -32,6 +51,10 @@ export function App({ controller, sound }: { controller: Controller; sound?: Sou
   useEffect(() => {
     under.current?.toggleAttribute('inert', portrait);
   }, [portrait]);
+  const title = pageTitle(state);
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
   const props = { state, controller };
 
   return (

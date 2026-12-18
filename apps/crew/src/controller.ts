@@ -27,6 +27,8 @@ import { t } from './strings.ts';
 export const REPLY_TIMEOUT_MS = 10_000;
 /** A resync on return to the tab is not mentioned unless it takes longer than this (R-CON-1). */
 export const RESYNC_GRACE_MS = 1000;
+/** How long the PIN keys stay off after a rate limit whose reply gives no time (flow/05). */
+export const RETRY_AFTER_DEFAULT_S = 60;
 const SESSION_KEY = 'le.crew.session';
 const DEVICE_KEY = 'le.crew.device';
 
@@ -78,6 +80,8 @@ export interface State {
   expired: boolean;
   checking: boolean;
   pinMessage: PinMessage | null;
+  /** Counts the times the PIN keys came back by themselves, so the field takes focus. */
+  pinFocus: number;
   /** Orders as the replies to this tablet's commands gave them. */
   replies: Record<string, StaffOrder>;
   savingOrders: Record<string, boolean>;
@@ -129,6 +133,9 @@ export function createController(deps: Deps) {
   const listeners = new Set<() => void>();
   let stallTimer: ReturnType<typeof setTimeout> | undefined;
   let expiryTimer: ReturnType<typeof setTimeout> | undefined;
+  let holdTimer: ReturnType<typeof setTimeout> | undefined;
+  /** When the PIN keys come back; null while they are not held. */
+  let heldUntil: number | null = null;
   let known: Set<string> | null = null;
   let noticeId = 0;
   let grace: ReturnType<typeof setTimeout> | undefined;
@@ -195,6 +202,7 @@ export function createController(deps: Deps) {
     view: 'loading',
     online: true,
     expired: false,
+    pinFocus: 0,
     sync: { connection: 'idle', catalog: null, store: null, orders: {} },
     stalled: false,
   };
@@ -316,8 +324,33 @@ export function createController(deps: Deps) {
     }
   }
 
+  /** Too many tries: the keys stay off until the time given has passed. */
+  function holdPad(seconds: number) {
+    clearHold();
+    const ms = Math.min(seconds * 1000, 2 ** 31 - 1);
+    heldUntil = now() + ms;
+    holdTimer = setTimeout(() => {
+      heldUntil = 0;
+      releasePad();
+    }, ms);
+  }
+
+  function clearHold() {
+    clearTimeout(holdTimer);
+    heldUntil = null;
+  }
+
+  /** Also run on return to the tablet and on reconnecting, as a sleeping timer runs late. */
+  function releasePad() {
+    if (heldUntil === null || now() < heldUntil || !state.online) return;
+    clearHold();
+    set({ pinMessage: null, pinFocus: state.pinFocus + 1 });
+    announce(t('t.signin.pin', { name: state.signInName ?? '' }));
+  }
+
   function begin(session: Session, notices: Notice[] = []) {
     known = null;
+    clearHold();
     set({ ...signedOut, view: 'app', session, expired: false, notices });
     clearTimeout(expiryTimer);
     // A longer wait than a timer can hold would fire at once.
@@ -332,6 +365,7 @@ export function createController(deps: Deps) {
     if (!state.session) return;
     write(SESSION_KEY, null);
     clearTimeout(expiryTimer);
+    clearHold();
     known = null;
     set({ ...signedOut, view: 'signin', expired });
     sync.unsubscribeStore();
@@ -364,7 +398,11 @@ export function createController(deps: Deps) {
   /** True when the PIN fields should be emptied. */
   async function savePin(code: string, pin: string, again: string): Promise<boolean> {
     if (state.saving || !state.online) return false;
-    const fail = (setupError: SetupError) => set({ setupError });
+    // Said every time, the same one again included (flow/05, T-SETUP).
+    const fail = (setupError: SetupError) => {
+      set({ setupError });
+      announce(setupError.text);
+    };
     if (!code.trim()) {
       fail({ at: 'code', text: t('t.setup.err.code.empty') });
       return false;
@@ -378,6 +416,7 @@ export function createController(deps: Deps) {
       return true;
     }
     set({ saving: true, setupError: null });
+    announce(t('t.setup.saving'));
     const reply = await call(
       PATHS.staffSetup,
       { store_id: storeId, setup_code: code.trim(), pin, device_id: deviceId() },
@@ -393,8 +432,10 @@ export function createController(deps: Deps) {
     }
     set({ saving: false });
     const error = reply.kind === 'refused' ? reply.error?.code : undefined;
-    if (error === 'setup_done') set({ setupDone: true });
-    else if (error === 'setup_code_invalid') fail({ at: 'code', text: t('t.setup.err.code') });
+    if (error === 'setup_done') {
+      set({ setupDone: true });
+      announce(t('t.setup.done'));
+    } else if (error === 'setup_code_invalid') fail({ at: 'code', text: t('t.setup.err.code') });
     else if (error === 'setup_code_expired') {
       fail({ at: 'code', text: t('t.setup.err.code.expired') });
     } else if (error === 'invalid_field') fail({ at: 'pin', text: t('t.setup.err.pin') });
@@ -408,6 +449,7 @@ export function createController(deps: Deps) {
     const name = state.signInName;
     if (!name || state.checking || !state.online) return;
     set({ checking: true, pinMessage: null, expired: false });
+    announce(t('t.signin.checking'));
     const reply = await call(
       PATHS.signIn,
       { store_id: storeId, sign_in_name: name, pin, device_id: deviceId() },
@@ -434,7 +476,8 @@ export function createController(deps: Deps) {
           true,
         );
       case 'rate_limited':
-        return say(t('t.signin.wait'), 'warning', true);
+        say(t('t.signin.wait'), 'warning', true);
+        return holdPad(error.retry_after_seconds ?? RETRY_AFTER_DEFAULT_S);
       default:
         return say(t('t.signin.unsure'), 'warning', false);
     }
@@ -471,6 +514,7 @@ export function createController(deps: Deps) {
       notices: lasting(),
       confirm: confirming ? { ...state.confirm!, saving: true, problem: null } : state.confirm,
     });
+    announce(t('t.saving'));
     const reply = await call(
       PATHS.orderStatus(id),
       { from: order.status, to, ...(reason ? { reason } : {}) },
@@ -507,7 +551,8 @@ export function createController(deps: Deps) {
       return;
     }
     const problem: Problem = reply.kind === 'silent' ? 'unsure' : 'error';
-    announce(t(problem === 'unsure' ? 't.action.unsure' : 't.action.error'));
+    // A failure is a danger Alert, which speaks for itself; "not confirmed" is not.
+    if (problem === 'unsure') announce(t('t.action.unsure'));
     if (state.confirm?.order.order_id === id) {
       set({ confirm: { ...state.confirm, saving: false, problem } });
     } else set({ orderProblems: { ...state.orderProblems, [id]: problem } });
@@ -526,6 +571,7 @@ export function createController(deps: Deps) {
       targetProblems: without(state.targetProblems, key),
       notices: [],
     });
+    announce(t('t.saving'));
     const reply = await call(PATHS.availability, { target_type, target_id, available }, (j) => j);
     if (!state.session) return;
     set({ savingTargets: without(state.savingTargets, key) });
@@ -535,7 +581,7 @@ export function createController(deps: Deps) {
       set({ notices: [...state.notices, notice('success', title)] });
     } else {
       const problem: Problem = reply.kind === 'silent' ? 'unsure' : 'error';
-      announce(t(problem === 'unsure' ? 't.action.unsure' : 't.action.error'));
+      if (problem === 'unsure') announce(t('t.action.unsure'));
       set({ targetProblems: { ...state.targetProblems, [key]: problem } });
     }
   }
@@ -563,11 +609,13 @@ export function createController(deps: Deps) {
       clearTimeout(stallTimer);
       clearTimeout(expiryTimer);
       clearTimeout(grace);
+      clearHold();
       sync.stop();
     },
     setOnline(online: boolean) {
       set({ online });
       sync.setOnline(online);
+      releasePad();
     },
     /** On return to the tab or unlock. Quiet unless it takes longer than a moment. */
     resync() {
@@ -579,6 +627,7 @@ export function createController(deps: Deps) {
         }, RESYNC_GRACE_MS);
       }
       sync.resync();
+      releasePad();
     },
     navigate(path: string) {
       const next = path === '/soldout' ? '/soldout' : '/';
@@ -587,6 +636,7 @@ export function createController(deps: Deps) {
     checkStore,
     savePin,
     goToSignIn() {
+      clearHold();
       set({ view: 'signin', signInName: null, setupError: null, pinMessage: null });
     },
     typeName(typedName: string) {
@@ -600,6 +650,7 @@ export function createController(deps: Deps) {
       return true;
     },
     back() {
+      clearHold();
       set({ signInName: null, pinMessage: null });
     },
     signIn,

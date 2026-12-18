@@ -18,6 +18,8 @@ export function connectionKey(state: State) {
   return null;
 }
 
+export const BANNER_ID = 'connection-banner';
+
 export function Frame({
   state,
   back,
@@ -49,7 +51,13 @@ export function Frame({
         )}
       </TopBar>
       <main>
-        {key && <Alert tone={key === 'w.con.offline' ? 'warning' : 'info'} title={WORDING[key]} />}
+        {key && (
+          <Alert
+            id={BANNER_ID}
+            tone={key === 'w.con.offline' ? 'warning' : 'info'}
+            title={WORDING[key]}
+          />
+        )}
         {children}
       </main>
       {action && <ActionBar>{action}</ActionBar>}

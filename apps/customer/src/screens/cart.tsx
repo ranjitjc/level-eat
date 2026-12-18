@@ -11,7 +11,7 @@ import {
   ScreenTitle,
   SummaryRow,
 } from '@level-eat/design-system';
-import { formatCents, MAX_QUANTITY, MIN_QUANTITY } from '@level-eat/shared';
+import { cartLineKey, formatCents, MAX_QUANTITY, MIN_QUANTITY } from '@level-eat/shared';
 import { useEffect, useRef } from 'react';
 import { priceCart, type PricedLine } from '../menu-data.ts';
 import { t } from '../strings.ts';
@@ -40,6 +40,19 @@ export function CartScreen({ state, controller }: ScreenProps) {
   useEffect(() => {
     if (state.cartNotice) notice.current?.focus();
   }, [state.cartNotice, state.focusSeq, Boolean(priced)]);
+
+  // Focus never drops to the page after "Remove" (flow/04, P-CART).
+  const removed = useRef<number | null>(null);
+  const names = useRef<(HTMLSpanElement | null)[]>([]);
+  const browse = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const at = removed.current;
+    if (at === null) return;
+    removed.current = null;
+    if (!state.cart.length) browse.current?.focus();
+    // The next line is now in its place; at the bottom, the line above.
+    else names.current[Math.min(at, state.cart.length - 1)]?.focus();
+  }, [state.cart]);
 
   const placing = state.phase === 'placing';
   const reason = placing ? t('p.pay.placing') : priced?.soldOut ? t('p.cart.blocked') : null;
@@ -70,7 +83,11 @@ export function CartScreen({ state, controller }: ScreenProps) {
       <ScreenTitle>{t('p.cart.title')}</ScreenTitle>
       {!state.cart.length ? (
         <Empty
-          action={<Button onClick={() => controller.navigate('/')}>{t('p.act.browse')}</Button>}
+          action={
+            <Button buttonRef={browse} onClick={() => controller.navigate('/')}>
+              {t('p.act.browse')}
+            </Button>
+          }
         >
           {t('p.cart.empty')}
         </Empty>
@@ -101,7 +118,10 @@ export function CartScreen({ state, controller }: ScreenProps) {
               const { line, index, check, name, options } = priced;
               return (
                 <ActionRow
-                  key={`${line.item_id}|${line.option_ids.join()}`}
+                  key={cartLineKey(line)}
+                  titleRef={(node) => {
+                    names.current[index] = node;
+                  }}
                   title={name}
                   meta={options.join(', ') || undefined}
                   flag={flagText(priced)}
@@ -141,7 +161,10 @@ export function CartScreen({ state, controller }: ScreenProps) {
                     variant="quiet"
                     aria-label={`${t('p.cart.remove')} ${name}`}
                     unavailable={placing}
-                    onClick={() => controller.removeLine(index)}
+                    onClick={() => {
+                      removed.current = index;
+                      if (!controller.removeLine(index)) removed.current = null;
+                    }}
                   >
                     {t('p.cart.remove')}
                   </Button>

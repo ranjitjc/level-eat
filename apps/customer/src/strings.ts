@@ -1,5 +1,6 @@
 /** The phone copy deck (docs/ux/phase-1-ordering/flow/06-phone-copy.md), word for word. */
 export const COPY = {
+  'p.doc.title': '{screen} · LEVEL eat',
   'p.act.retry': 'Try again',
   'p.act.backToMenu': 'Back to menu',
   'p.act.browse': 'Browse the menu',

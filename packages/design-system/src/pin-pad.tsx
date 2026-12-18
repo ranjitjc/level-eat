@@ -18,6 +18,7 @@ export function PinPad({
   deleteLabel,
   checking,
   locked,
+  focusKey = 0,
 }: {
   labelledBy: string;
   describedBy?: string | undefined;
@@ -32,10 +33,12 @@ export function PinPad({
   checking?: boolean;
   /** Every key but Back off. */
   locked?: boolean;
+  /** The field takes focus when the pad opens, and again each time this changes. */
+  focusKey?: number;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const off = checking || locked;
-  useEffect(() => input.current?.focus(), []);
+  useEffect(() => input.current?.focus(), [focusKey]);
 
   function set(next: string) {
     if (off) return;

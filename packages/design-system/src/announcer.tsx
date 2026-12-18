@@ -1,13 +1,21 @@
-/** The one visually hidden live region each app has (patterns/states-and-messages.md). */
-import { useSyncExternalStore } from 'react';
+/**
+ * The visually hidden live region (patterns/states-and-messages.md). Each app has one, and an open
+ * modal dialog has its own, because the app's is inert then. Only one of them ever holds text.
+ */
+import { useEffect, useSyncExternalStore } from 'react';
 
 let message = '';
+/** Open dialogs, and whether the current message was written to a dialog's region. */
+let dialogs = 0;
+let inDialogRegion = false;
 let queue: string[] = [];
 let timer: ReturnType<typeof setTimeout> | undefined;
 const listeners = new Set<() => void>();
 
 function set(next: string) {
   message = next;
+  // Chosen when the message is written, not when it was announced.
+  inDialogRegion = dialogs > 0;
   for (const listener of listeners) listener();
 }
 
@@ -28,14 +36,24 @@ export function announce(text: string): void {
 
 export const announced = (): string => message;
 
-export function LiveRegion() {
+export function LiveRegion({ inDialog = false }: { inDialog?: boolean }) {
+  useEffect(() => {
+    if (!inDialog) return;
+    dialogs += 1;
+    return () => {
+      dialogs -= 1;
+      // Gone with its region, so the next dialog starts empty.
+      if (inDialogRegion) set('');
+    };
+  }, [inDialog]);
+  const here = () => (inDialogRegion === inDialog ? message : '');
   const text = useSyncExternalStore(
     (listener) => {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    announced,
-    announced,
+    here,
+    here,
   );
   return (
     <div className="le-vh" role="status" aria-live="polite">

@@ -1,5 +1,6 @@
 /** The tablet copy deck (docs/ux/phase-1-ordering/flow/07-tablet-copy.md), sign-in set B. */
 export const COPY = {
+  't.doc.title': '{screen} · LEVEL eat',
   't.rotate': 'Turn the tablet sideways.',
   't.loading': 'Loading',
   't.saving': 'Saving',

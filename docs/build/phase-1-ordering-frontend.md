@@ -26,17 +26,33 @@ Both apps use `createSyncClient` from `@level-eat/shared` (ADR 0003), with offli
 - **Card details** (R-CARDMEM): in memory only while being typed on payment, or while an attempt is in flight or unresolved. Cleared after every reply that ends an attempt and on Back from payment. Name and number are kept.
 - **Return to the tab** (both apps, R-CON-1): a resync from a live connection is shown and announced only if it takes longer than `RESYNC_GRACE_MS` (1 second). Until then the screen counts as live, so send actions stay on; the server checks each send.
 
+## Behaviour added by the QA fix round (18 Dec)
+
+| Item | How it works | Code |
+| --- | --- | --- |
+| QA 1: confirm while saving | `Dialog` takes `saving`. Escape `keydown` and `cancel` are refused; if the browser closes it anyway (`close`), it is opened again with focus on confirm | `design-system/src/dialog.tsx` |
+| QA 2: live region and modal | The dialog renders `<LiveRegion inDialog />`; the announcer picks the region when the text is written. `danger` failures are left to their `role="alert"` | `announcer.tsx`, `crew/src/controller.ts` |
+| QA 3: busy states | "Placing your order", "Checking your order", "Saving", "Signing in", "Saving your PIN" are announced when they start | both controllers |
+| QA 4: setup messages | Announced every time; form messages keep focus on "Save PIN"; "already set up" moves it to "Go to sign in" | `crew/src/controller.ts`, `screens/setup.tsx` |
+| QA 5: page titles | `p.doc.title` and `t.doc.title`, set on each screen change | `app.tsx` in both apps |
+| QA 6: focus after Remove | Next line's name, else the line above, else "Browse the menu" | `customer/src/screens/cart.tsx`, `list.tsx` (`titleRef`) |
+| QA 7: "Try again" reason | Points at the banner while reconnecting | `screens/unsure.tsx` |
+| QA 8: too many tries | Keys return after `retry_after_seconds`, or 60 s; also checked on return to the tab and on reconnecting. The PIN field takes focus and the prompt is announced | `crew/src/controller.ts`, `pin-pad.tsx` (`focusKey`) |
+| Review 10 N1 | `cartLineKey` from `@level-eat/shared`; the local `lineKey` is gone | phone app |
+
+Real Chromium double Escape: the cancelled `keydown` stops the close. A probe also tapped the scrim, pressed Escape four times and then called `close()` three times during a save; the dialog stayed open each time, and the failure then showed in it. Android Back was not tried on a device.
+
 ## Test results
 
-- Unit (18 Dec, after the review 09 fixes): design system 15, shared 19, API 93, tablet 21, phone 30, scripts 31, all pass (counts include the jsdom tests added later that day). Typecheck, lint and build pass. The six two-tab tests fail against the earlier controller.
-- Unit tests use server rendering and the controllers, except `test/main.test.ts` in each app, which runs `main.tsx` in jsdom (`storage` event, tab-return resync). Keyboard and focus behaviour is still only covered by the end-to-end suite, and only in part.
-- End to end, first build (the suite has since been corrected; not rerun after the review 09 fixes): **6 passed, 28 failed** (`e2e/runs/2026-12-18_0835_6ee6cd0/`, run with `--timeout=15000`, so marked partial). 23 stop at fault 1 below and 5 at fault 2.
-- A scratch copy with only those two faults corrected passed 34 of 34.
+- Unit (18 Dec, after the QA fixes): design system 15, shared 19, API 93, tablet 40, phone 36, scripts 36, all pass. Typecheck and build pass. ESLint passes; `pnpm lint` stops at Prettier on an untracked tool file in `.playwright-mcp/`, and passes without that folder.
+- Component tests in jsdom cover the dialog and its live region, focus after Remove, setup focus, the PIN pad timing and page titles (`crew/test/dialog.test.tsx`, `crew/test/fixes.test.tsx`, `customer/test/fixes.test.tsx`). The rest use server rendering and the controllers.
+- End to end (18 Dec, after the QA fixes): **34 passed** (`e2e/runs/2026-12-18_1248_0a0e97e/`).
+- QA's app checks (`docs/qa/phase-1-ordering/runs/2026-12-18_124555/`): 50 passed, 2 failed. Both failures are in how the check looks, not in the app (below).
 
-## Suspected test faults (Test Author)
+## QA checks that need a change (QA)
 
-1. `e2e/support/phone.ts`, `chooseRequired`: the Bread hint "Choose 1" matches `/Choose (\d+)/`, so it waits for a checkbox in a radio group. Skip groups with no checkbox.
-2. `getByText` over the whole page finds announced strings twice: the visible notice and the one hidden live region the design system requires (`patterns/states-and-messages.md`). The live region is outside `#root`, so `page.locator('#root').getByText(...)` fixes it.
+1. `t-app.spec.ts`, "setup, with errors": `getByText('Enter the setup code.')` now finds the field error and the live region, which the UX requires. Scope it to `#root`.
+2. `t-app.spec.ts`, "a new order that arrives while a confirm is open": `listen` in `app.ts` reads only `body > .le-vh`. While a dialog is open the text is in the dialog's region (`dialog.md`). The probe above read "New order 29." there.
 
 ## Choices to check
 
@@ -47,11 +63,12 @@ Both apps use `createSyncClient` from `@level-eat/shared` (ADR 0003), with offli
 
 ## Open
 
-- UX: `flow/02-phone-flow.md` line 47 still says card fields are kept on "Back from payment". The build follows R-CARDMEM (Chief of Staff decision); UX is to correct the flow.
+- UX and Design Systems: `flow/05` says that if the browser closes a confirm while saving anyway, the app treats it as closed; `dialog.md` says the dialog opens it again. The build follows `dialog.md`. A failure still shows on the order if the confirm is not up.
+- Design Systems: `pin-pad.md` says focus is not moved when the keys return; `flow/05` says the PIN field takes focus. The build follows the UX.
 - UX: after a reload, a pending order whose item has left the menu shows a blank name on P-UNSURE and P-CART (the cart stores IDs only).
 - UX: signed-out tablet screens show the offline banner but cannot show "Reconnecting": there is no socket before sign-in.
 - Backend Build: `SocketLike` in `packages/shared` does not accept the browser's `WebSocket` type; both apps cast it.
-- Component tests for keyboard and focus are not written yet (jsdom is now available).
+- Component tests do not yet cover all keyboard and focus behaviour (for example the PIN pad's hardware keys).
 - Approved by the owner (18 Dec): `@types/react` and `@types/react-dom` stay, and jsdom is a test-only dev dependency of both apps.
 - Not checked: real phone and tablet, PWA install, the new-order sound by ear, an automated accessibility scan, screen readers, 200% text.
 

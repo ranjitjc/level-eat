@@ -4,6 +4,7 @@
  */
 import {
   addToCart,
+  cartLineKey,
   checkCardNumber,
   checkExpiry,
   checkFirstName,
@@ -125,8 +126,6 @@ export interface Deps {
   storeId?: string;
 }
 
-/** What makes two cart lines the same item (R-QTY). */
-export const lineKey = (line: CartLine): string => `${line.item_id}|${line.option_ids.join()}`;
 const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
 
 export function createController(deps: Deps) {
@@ -542,6 +541,7 @@ export function createController(deps: Deps) {
     storage.saveAttempt(attempt);
     held = attempt;
     set({ phase: 'placing', restored: false, payNotice: null, added: null });
+    announce(t('p.pay.placing'));
     watchExpiry();
     await send(attempt, false);
   }
@@ -557,6 +557,7 @@ export function createController(deps: Deps) {
     }
     if (expired() || !validate(CARD_FIELDS)) return;
     set({ phase: 'placing', stillUnknown: false });
+    announce(t('p.unsure.checking'));
     await send(attempt, true);
   }
 
@@ -565,7 +566,7 @@ export function createController(deps: Deps) {
     const line = state.cart[index];
     refresh();
     if (state.phase !== 'idle' || !line) return -1;
-    return state.cart.findIndex((l) => lineKey(l) === lineKey(line));
+    return state.cart.findIndex((l) => cartLineKey(l) === cartLineKey(line));
   }
 
   return {
@@ -676,12 +677,14 @@ export function createController(deps: Deps) {
       set({ cart: next });
       announce(String(quantity));
     },
-    removeLine(index: number) {
+    /** False when nothing was removed. */
+    removeLine(index: number): boolean {
       const at = freshIndex(index);
-      if (at < 0) return;
+      if (at < 0) return false;
       const next = state.cart.filter((_, i) => i !== at);
       storage.saveCart(next);
       set({ cart: next, cartNotice: null });
+      return true;
     },
     edit(field: Field, value: string) {
       refresh();

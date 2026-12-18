@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import type { MouseEvent, ReactNode, Ref } from 'react';
 
 export function List({ children, label }: { children: ReactNode; label?: string }) {
   return (
@@ -14,13 +14,17 @@ interface RowProps {
   /** A line naming a problem (flagged or gone). */
   flag?: ReactNode;
   trailing?: ReactNode;
+  /** Lets a script focus the title, for example after the row above is removed. */
+  titleRef?: Ref<HTMLSpanElement> | undefined;
 }
 
-function RowContent({ title, meta, flag, trailing }: RowProps) {
+function RowContent({ title, meta, flag, trailing, titleRef }: RowProps) {
   return (
     <>
       <span className="rs-list__text">
-        <span className="rs-list__title">{title}</span>
+        <span className="rs-list__title" ref={titleRef} tabIndex={titleRef ? -1 : undefined}>
+          {title}
+        </span>
         {meta && <span className="rs-list__meta">{meta}</span>}
         {flag && <span className="rs-list__meta rs-list__meta--flag">{flag}</span>}
       </span>

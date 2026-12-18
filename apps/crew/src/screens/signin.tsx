@@ -83,6 +83,7 @@ function PinStep({ state, controller, name }: ScreenProps & { name: string }) {
         deleteLabel={t('t.signin.delete')}
         checking={state.checking}
         locked={!state.online || Boolean(message?.locks)}
+        focusKey={state.pinFocus}
       />
     </>
   );

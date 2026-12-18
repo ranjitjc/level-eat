@@ -254,6 +254,7 @@ function ConfirmDialog({
       title={t(cancel ? 't.cancel.title' : 't.pickup.title', { number: order.order_number })}
       body={t(cancel ? 't.cancel.body' : 't.pickup.body', { name: order.first_name })}
       onDismiss={controller.closeConfirm}
+      saving={saving}
       initialFocus={cancel ? first : keep}
       fallbackFocus={fallback}
       buttons={

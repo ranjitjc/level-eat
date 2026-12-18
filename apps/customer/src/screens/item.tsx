@@ -8,6 +8,7 @@ import {
   ScreenTitle,
 } from '@level-eat/design-system';
 import {
+  cartLineKey,
   checkSelection,
   chosenOptions,
   emptiedGroups,
@@ -19,7 +20,6 @@ import {
   type MenuItem,
 } from '@level-eat/shared';
 import { useEffect, useRef, useState } from 'react';
-import { lineKey } from '../controller.ts';
 import { groupHint, missingText } from '../menu-data.ts';
 import { t } from '../strings.ts';
 import { Frame, UnsureAlert, type ScreenProps } from './frame.tsx';
@@ -38,7 +38,7 @@ export function ItemScreen({
   const item = state.menu ? findItem(state.menu, itemId) : undefined;
   // The line being edited is followed by what it is: another tab can change the order.
   const [original] = useState(() => (index === null ? undefined : state.cart[index]));
-  const at = original ? state.cart.findIndex((l) => lineKey(l) === lineKey(original)) : -1;
+  const at = original ? state.cart.findIndex((l) => cartLineKey(l) === cartLineKey(original)) : -1;
   // An edit of a line that is no longer there goes back to the order.
   const lost = editing && (at < 0 || original?.item_id !== itemId);
   useEffect(() => {

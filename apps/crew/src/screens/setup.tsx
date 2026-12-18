@@ -11,12 +11,19 @@ export function SetupScreen({ state, controller }: ScreenProps) {
   const pinRef = useRef<HTMLInputElement>(null);
   const againRef = useRef<HTMLInputElement>(null);
   const error = state.setupError;
+  const save = useRef<HTMLButtonElement>(null);
+  const goAfterDone = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (error?.at === 'code') codeRef.current?.focus();
     else if (error?.at === 'pin') pinRef.current?.focus();
     else if (error?.at === 'pin2') pinRef.current?.focus();
+    else if (error?.at === 'form') save.current?.focus();
   }, [error]);
+  // The form has gone, so focus goes to the way on.
+  useEffect(() => {
+    if (state.setupDone) goAfterDone.current?.focus();
+  }, [state.setupDone]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -38,7 +45,11 @@ export function SetupScreen({ state, controller }: ScreenProps) {
       {state.setupDone ? (
         <Alert
           title={t('t.setup.done')}
-          action={<Button onClick={controller.goToSignIn}>{t('t.act.goSignin')}</Button>}
+          action={
+            <Button buttonRef={goAfterDone} onClick={controller.goToSignIn}>
+              {t('t.act.goSignin')}
+            </Button>
+          }
         />
       ) : (
         <form noValidate onSubmit={(e) => void submit(e)}>
@@ -84,6 +95,7 @@ export function SetupScreen({ state, controller }: ScreenProps) {
             size="lg"
             block
             type="submit"
+            buttonRef={save}
             busy={state.saving}
             unavailable={!state.online}
             aria-describedby={state.online ? undefined : BANNER_ID}

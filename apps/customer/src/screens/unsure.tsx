@@ -3,7 +3,7 @@ import { checkCartLine, chosenOptions, findItem } from '@level-eat/shared';
 import { useEffect, type FormEvent } from 'react';
 import { t } from '../strings.ts';
 import { focusFirstError, FormField } from './card-fields.tsx';
-import { Frame, type ScreenProps } from './frame.tsx';
+import { BANNER_ID, Frame, type ScreenProps } from './frame.tsx';
 import { OrderSummary } from './lines.tsx';
 
 const when = (iso: string): string =>
@@ -78,7 +78,7 @@ export function UnsureScreen({ state, controller }: ScreenProps) {
             form="unsure-form"
             busy={checking}
             unavailable={disconnected}
-            aria-describedby={offline ? 'retry-reason' : undefined}
+            aria-describedby={offline ? 'retry-reason' : disconnected ? BANNER_ID : undefined}
           >
             {checking ? t('p.unsure.checking') : t('p.act.retry')}
           </Button>
