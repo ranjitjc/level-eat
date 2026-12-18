@@ -166,3 +166,9 @@ yes, add all six rules to the Chief of Staff agent
 ~~~text
 Resume from docs/plan/handoff.md
 ~~~
+
+## 24. 2026-12-18
+
+~~~text
+Yes, keep @types/react and @types/react-dom, and add jsdom
+~~~

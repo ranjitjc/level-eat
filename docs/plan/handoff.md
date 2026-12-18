@@ -5,11 +5,13 @@
 - Gates 1 (requirements) and 2 (designs and architecture) are approved.
 - PR #1: https://github.com/ranjitjc/level-eat/pull/1. **Do not merge until the phase is done.**
 - Demo 23 Dec 2026. Release v0.1.0.
-- Branch `phase-1/kickoff`. Latest work commits, all pushed: `f666f00` (backend), `7bbefcd` (design system and apps), `f546d5a` (end-to-end tests), `7d041a3` (reviews, ADRs 0008 and 0009, handoff).
+- Branch `phase-1/kickoff`. Earlier commits, all pushed: `f666f00` (backend), `7bbefcd` (design system and apps), `f546d5a` (end-to-end tests), `7d041a3` (reviews, ADRs 0008 and 0009, handoff). Frontend review commits since: `07442e4` (pushed), `c2b8825`, `de1bad9`, `13145dc` (push state not recorded here).
 - `e2e/runs/` and one QA run summary (`docs/qa/phase-1-ordering/runs/2026-12-18_005507/summary.md`) are left uncommitted on purpose.
 - CI's end-to-end step is expected to fail until the two test faults are fixed.
 - Backend: built and fixed (93 API, 19 shared, 31 script tests, by Build's account). Review: **APPROVED**. B1 is closed: the API tests were rerun on Node 22 and passed 93/93 (`docs/reviews/develop/07-code-reviewer-b1.md`). Backend changes are uncommitted.
-- Frontend: built and committed in `7bbefcd`. Typecheck, lint, build and 38 unit tests pass. End to end: the two test faults are fixed (uncommitted, in `e2e/`); the suite passes 34/34 (`docs/reviews/develop/08-test-author-fixes.md`). **Frontend and test review is running** (`docs/reviews/develop/09-code-reviewer-frontend.md`, not yet written).
+- Frontend: built in `7bbefcd`. The frontend review (`docs/reviews/develop/09-code-reviewer-frontend.md`) said CHANGES NEEDED; the findings were fixed (`c2b8825`), the flaky phone-number test was fixed (`de1bad9`), and jsdom was added (`13145dc`). The end-to-end suite passes 34/34, twice.
+- Re-check by the Code Reviewer: **APPROVED** (`docs/reviews/develop/10-code-reviewer-frontend-recheck.md`). The owner approved `@types/react`, `@types/react-dom` and jsdom on 18 Dec (`owner-messages.md`, message 24).
+- **QA is running** on the built product (brief 85).
 
 ## Owner's rules
 
@@ -20,16 +22,11 @@
 
 ## Next, in order
 
-Done: B1 closed (backend APPROVED); the two e2e test faults fixed (34/34).
+Done: B1 closed (backend APPROVED); the frontend review's changes are made and re-checked (APPROVED); the owner's approvals are given. Nothing is open for the owner in this file.
 
-1. code-reviewer finishes the frontend and test review (brief 71, running).
-2. qa checks the built product, including the design minor fixes (`docs/reviews/design/23-ui-minor-fixes.md`, not yet verified).
-3. release, then release-reviewer, then the owner's go/no-go.
-4. Owner approval of `@types/react`, `@types/react-dom` and jsdom is still open (see below).
-
-## Open for the owner
-
-- Approve `@types/react` and `@types/react-dom` (already added by Frontend Build), and jsdom as a DOM test library (recommended).
+1. QA runs on the built product (brief 85, running). Its findings N1 and N2 go to Frontend Build.
+2. QA also checks the design minor fixes (`docs/reviews/design/23-ui-minor-fixes.md`, not yet verified).
+3. release (changelog, v0.1.0), then release-reviewer, then the owner's go/no-go.
 
 ## Open small items
 

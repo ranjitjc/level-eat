@@ -76,6 +76,20 @@ The owner's messages are in [owner-messages.md](owner-messages.md).
 | 68 | 2026-12-18 | general-purpose | Add record, commit and PR rules to Chief of Staff agent | Done in the commit that adds this row; `pnpm test` passed (181 tests, Node 22) | .claude/agents/chief-of-staff.md | [brief](agent-briefs/68-general-purpose.md) |
 | 69 | 2026-12-18 | code-reviewer | B1 rerun: API tests | APPROVED; API tests 93/93 | docs/reviews/develop/07-code-reviewer-b1.md | [brief](agent-briefs/69-code-reviewer.md) |
 | 70 | 2026-12-18 | test-author | e2e fixes: two test faults | Done; 34/34 | docs/reviews/develop/08-test-author-fixes.md | [brief](agent-briefs/70-test-author.md) |
-| 71 | 2026-12-18 | code-reviewer | Frontend and test review | Running | docs/reviews/develop/09-code-reviewer-frontend.md (pending) | [brief](agent-briefs/71-code-reviewer.md) |
+| 71 | 2026-12-18 | code-reviewer | Frontend and test review | Changes needed (fixed in rows 75 to 79) | docs/reviews/develop/09-code-reviewer-frontend.md | [brief](agent-briefs/71-code-reviewer.md) |
 | 72 | 2026-12-18 | fork | Records (plan files) | Wrote nothing; no edit tools | - | - |
 | 73 | 2026-12-18 | general-purpose | Records run: agent log, briefs, owner messages, tasks, handoff | Done | docs/plan/ | - |
+| 74 | 2026-12-18 | housekeeping | Commit and push two tasks | Stopped: work in progress in the tree; no commit | - | [brief](agent-briefs/74-housekeeping.md) |
+| 75 | 2026-12-18 | frontend-build | Fix frontend review findings | Done | docs/build/phase-1-ordering-frontend.md | [brief](agent-briefs/75-frontend-build.md) |
+| 76 | 2026-12-18 | housekeeping | Finish commits and push | Done: 07442e4, pushed (later run; row 74 had stopped) | - | [brief](agent-briefs/76-housekeeping.md) |
+| 77 | 2026-12-18 | ux | Align phone flow card rule | Done: ux flow line fixed | docs/ux/ | [brief](agent-briefs/77-ux.md) |
+| 78 | 2026-12-18 | test-author | Fix flaky phone-number test | Done: 34/34 passed twice | e2e/ | [brief](agent-briefs/78-test-author.md) |
+| 79 | 2026-12-18 | housekeeping | Commit frontend review fixes | Done: c2b8825 | - | [brief](agent-briefs/79-housekeeping.md) |
+| 80 | 2026-12-18 | housekeeping | Commit flaky test fix | Stopped to ask first; no commit | - | [brief](agent-briefs/80-housekeeping.md) |
+| 81 | 2026-12-18 | frontend-build | Add jsdom test dependency | Done: jsdom added; @types/react and @types/react-dom kept (owner approved 18 Dec) | packages/design-system, apps/ | [brief](agent-briefs/81-frontend-build.md) |
+| 82 | 2026-12-18 | housekeeping | Finish test fix commit | Done: de1bad9 | - | [brief](agent-briefs/82-housekeeping.md) |
+| 83 | 2026-12-18 | housekeeping | Commit jsdom tests | Done: 13145dc | - | [brief](agent-briefs/83-housekeeping.md) |
+| 84 | 2026-12-18 | code-reviewer | Re-review frontend fixes | APPROVED | docs/reviews/develop/10-code-reviewer-frontend-recheck.md | [brief](agent-briefs/84-code-reviewer.md) |
+| 85 | 2026-12-18 | qa | QA the built Phase 1 product | Running | docs/qa/phase-1-ordering/ | [brief](agent-briefs/85-qa.md) |
+| 86 | 2026-12-18 | general-purpose | Catch up plan records | Running, as part of this records run (row 87) | docs/plan/ | [brief](agent-briefs/86-general-purpose.md) |
+| 87 | 2026-12-18 | general-purpose | Records writer: briefs for rows 74 to 86, owner message 24, tasks and handoff | Done in this run (see report) | docs/plan/ | - |

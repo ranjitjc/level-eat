@@ -25,10 +25,10 @@
 | P1-13 | Check UX, design system and UI | qa | Done (demo path only; other screens are a second round) | P1-08, P1-09, P1-12 | docs/qa/phase-1-ordering/reviews/2026-12-17-demo-path-designs.md, docs/qa/phase-1-ordering/reviews/2026-12-18-demo-path-designs-recheck.md (pass with fixes, 4 minor) |
 | P1-14 | Approval gate 2: designs and architecture | user | Done (demo path only; other screens are a second round) | P1-11, P1-13 | Approved 18 Dec 2026 (see the decisions log) |
 | P1-15 | Backend Build: API, shared package, database and Docker, workspace rename to level-eat, CI | backend-build | Built and reviewed: APPROVED (B1 closed, API tests 93/93); uncommitted | P1-04, P1-14, staff-auth ADR Accepted before any staff sign-in or store subscription code, P1-26 done before checkout is built | docs/build/phase-1-ordering.md; docs/reviews/develop/05, 06 |
-| P1-16 | Frontend Build: design system in code, both apps, PWA | frontend-build | Built (7bbefcd); code review running (brief 71); uncommitted changes in e2e/ | P1-15 | docs/build/phase-1-ordering-frontend.md |
-| P1-17 | End-to-end acceptance tests, side by side with P1-16 | test-author | Test faults fixed; 34/34 passed (brief 70; uncommitted) | P1-14 (runs alongside P1-16) | e2e/; docs/reviews/develop/02-test-author.md; e2e/runs/2026-12-18_0835_6ee6cd0/ |
-| P1-18 | Code review of backend and frontend changes | code-reviewer | In progress (backend APPROVED; frontend and test review running, brief 71) | P1-16, P1-17 | docs/reviews/develop/03, 06, 07-code-reviewer-b1.md; 09-code-reviewer-frontend.md (pending) |
-| P1-19 | QA of the built product | qa | Not started | P1-18 | docs/qa/ |
+| P1-16 | Frontend Build: design system in code, both apps, PWA | frontend-build | Built (7bbefcd); review fixes in c2b8825; jsdom in 13145dc; review APPROVED (briefs 71, 75, 84) | P1-15 | docs/build/phase-1-ordering-frontend.md |
+| P1-17 | End-to-end acceptance tests, side by side with P1-16 | test-author | Test faults fixed; 34/34 passed twice (briefs 70, 78); flaky phone test fixed in de1bad9 | P1-14 (runs alongside P1-16) | e2e/; docs/reviews/develop/02-test-author.md; e2e/runs/2026-12-18_0835_6ee6cd0/ |
+| P1-18 | Code review of backend and frontend changes | code-reviewer | Done: backend APPROVED; frontend and test review CHANGES NEEDED (brief 71), fixed, re-check APPROVED (brief 84) | P1-16, P1-17 | docs/reviews/develop/03, 06, 07-code-reviewer-b1.md; 09-code-reviewer-frontend.md (pending) |
+| P1-19 | QA of the built product | qa | Running (brief 85); QA findings N1 and N2 go to Frontend Build | P1-18 | docs/qa/ |
 | P1-20 | Changelog, release notes and version bumps to v0.1.0 | release | Not started | P1-19 | docs/releases/ |
 | P1-21 | Release gate: GO or NO-GO | release-reviewer | Not started | P1-20 | docs/releases/ |
 | P1-22 | Approval gate 3: release go/no-go, then user tags and merges | user | Not started | P1-21 | none |
