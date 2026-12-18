@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P-CART: your order (LEVEL eat preview)</title>
+<link rel="stylesheet" href="../../design-system/tokens.css"><link rel="stylesheet" href="preview.css"><script src="theme.js"></script></head>
+<body><div class="doc">
+<header>
+<p><a href="index.html">All screens</a></p>
+<h1>P-CART: your order</h1>
+<p>Phase 1 ordering, phone. From <code>flow/04-phone-states.md</code> and <code>06-phone-copy.md</code>. Design system 0.1.1. Sample data is made up.</p>
+<p>Buttons read "Change" and "Remove"; their accessible names add the item name.</p>
+<div class="themes" role="group" aria-label="Preview theme"></div>
+</header>
+<div class="frames">
+
+<figure id="filled"><figcaption>Filled (several lines, one long name)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Your order</h1>
+<ul class="rs-list">
+<li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken, Pickled onion</span></span><span class="rs-list__trailing">$12.00</span>
+<div class="rs-list__actions"><div class="le-stepper" role="group" aria-label="Quantity, Build your own sandwich"><button type="button" class="rs-btn" aria-label="Remove one Build your own sandwich" aria-disabled="true">&minus;</button><output>1</output><button type="button" class="rs-btn" aria-label="Add one Build your own sandwich">+</button></div><button type="button" class="rs-btn rs-btn--quiet" aria-label="Change Build your own sandwich">Change</button><button type="button" class="rs-btn rs-btn--quiet" aria-label="Remove Build your own sandwich">Remove</button></div></li>
+<li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Side salad</span></span><span class="rs-list__trailing">$9.50</span>
+<div class="rs-list__actions"><div class="le-stepper" role="group" aria-label="Quantity, Side salad"><button type="button" class="rs-btn" aria-label="Remove one Side salad">&minus;</button><output>2</output><button type="button" class="rs-btn" aria-label="Add one Side salad">+</button></div><button type="button" class="rs-btn rs-btn--quiet" aria-label="Change Side salad">Change</button><button type="button" class="rs-btn rs-btn--quiet" aria-label="Remove Side salad">Remove</button></div></li>
+<li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Lemonade</span></span><span class="rs-list__trailing">$3.00</span>
+<div class="rs-list__actions"><div class="le-stepper" role="group" aria-label="Quantity, Lemonade"><button type="button" class="rs-btn" aria-label="Remove one Lemonade" aria-disabled="true">&minus;</button><output>1</output><button type="button" class="rs-btn" aria-label="Add one Lemonade">+</button></div><button type="button" class="rs-btn rs-btn--quiet" aria-label="Change Lemonade">Change</button><button type="button" class="rs-btn rs-btn--quiet" aria-label="Remove Lemonade">Remove</button></div></li>
+</ul>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text">Subtotal</span><span class="rs-list__trailing">$24.50</span></li><li class="rs-list__row"><span class="rs-list__text">Sales tax (8.875%)</span><span class="rs-list__trailing">$2.17</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$26.67</span></li></ul>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Go to payment</button></div></div></div></figure>
+
+<figure id="max"><figcaption>Quantity at 10 (Espresso)</figcaption><div class="ph" data-theme="dark"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Your order</h1>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Lemonade</span></span><span class="rs-list__trailing">$30.00</span>
+<div class="rs-list__actions"><div class="le-stepper" role="group" aria-label="Quantity, Lemonade"><button type="button" class="rs-btn" aria-label="Remove one Lemonade">&minus;</button><output>10</output><button type="button" class="rs-btn" aria-label="Add one Lemonade" aria-disabled="true" aria-describedby="max10">+</button></div><button type="button" class="rs-btn rs-btn--quiet" aria-label="Change Lemonade">Change</button><button type="button" class="rs-btn rs-btn--quiet" aria-label="Remove Lemonade">Remove</button><span class="hint" id="max10">10 is the most you can order of one item.</span></div></li></ul>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text">Subtotal</span><span class="rs-list__trailing">$30.00</span></li><li class="rs-list__row"><span class="rs-list__text">Sales tax (8.875%)</span><span class="rs-list__trailing">$2.66</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$32.66</span></li></ul>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Go to payment</button></div></div></div></figure>
+
+<figure id="flagged"><figcaption>Flagged lines (ingredient, item): checkout blocked</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Your order</h1>
+<ul class="rs-list">
+<li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken</span><span class="rs-list__meta flag">Sold out: Roast chicken. Change or remove this item.</span></span><span class="rs-list__trailing">$12.00</span>
+<div class="rs-list__actions"><button type="button" class="rs-btn rs-btn--quiet" aria-label="Change Build your own sandwich">Change</button><button type="button" class="rs-btn rs-btn--quiet" aria-label="Remove Build your own sandwich">Remove</button></div></li>
+<li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Rosemary fries</span><span class="rs-list__meta flag">Rosemary fries is sold out. Remove it to continue.</span></span><span class="rs-list__trailing">$4.25</span>
+<div class="rs-list__actions"><button type="button" class="rs-btn rs-btn--quiet" aria-label="Remove Rosemary fries">Remove</button></div></li>
+</ul>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text">Subtotal</span><span class="rs-list__trailing">$16.25</span></li><li class="rs-list__row"><span class="rs-list__text">Sales tax (8.875%)</span><span class="rs-list__trailing">$1.44</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$17.69</span></li></ul>
+</main><div class="bar"><div><p class="reason" id="r-b">Fix the sold-out items to continue.</p><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-b">Go to payment</button></div></div></div></figure>
+
+<figure id="rejected"><figcaption>Rejected at payment (focus moves to the notice)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Your order</h1>
+<div class="rs-alert rs-alert--warning" tabindex="-1"><i></i><div><p>Something sold out before we got your order: Roast chicken. You haven't been charged.</p></div></div>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken</span><span class="rs-list__meta flag">Sold out: Roast chicken. Change or remove this item.</span></span><span class="rs-list__trailing">$12.00</span>
+<div class="rs-list__actions"><button type="button" class="rs-btn rs-btn--quiet" aria-label="Change Build your own sandwich">Change</button><button type="button" class="rs-btn rs-btn--quiet" aria-label="Remove Build your own sandwich">Remove</button></div></li></ul>
+</main><div class="bar"><div><p class="reason" id="r-j">Fix the sold-out items to continue.</p><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-j">Go to payment</button></div></div></div></figure>
+
+<figure id="invalid"><figcaption>Order doesn't match the menu (menu reloaded, cart kept; focus moves to the notice, which stays until a line is removed or the cart is left)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Your order</h1>
+<div class="rs-alert rs-alert--warning" tabindex="-1"><i></i><div><p>We couldn't place your order because something in it doesn't match our menu. You haven't been charged. Remove your items and add them again.</p></div></div>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken</span></span><span class="rs-list__trailing">$12.00</span><div class="rs-list__actions"><div class="le-stepper" role="group" aria-label="Quantity, Build your own sandwich"><button type="button" class="rs-btn" aria-label="Remove one Build your own sandwich" aria-disabled="true">&minus;</button><output>1</output><button type="button" class="rs-btn" aria-label="Add one Build your own sandwich">+</button></div><button type="button" class="rs-btn rs-btn--quiet" aria-label="Change Build your own sandwich">Change</button><button type="button" class="rs-btn rs-btn--quiet" aria-label="Remove Build your own sandwich">Remove</button></div></li></ul>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text">Subtotal</span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row"><span class="rs-list__text">Sales tax (8.875%)</span><span class="rs-list__trailing">$1.07</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Go to payment</button></div></div></div></figure>
+
+<figure id="line-gone"><figcaption>Line no longer on the menu: no price, left out of totals, payment off (the notice is the reason)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Your order</h1>
+<div class="rs-alert rs-alert--warning" id="r-inv"><i></i><div><p>We couldn't place your order because something in it doesn't match our menu. You haven't been charged. Remove your items and add them again.</p></div></div>
+<ul class="rs-list">
+<li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Slow-roasted brisket and pickled red cabbage melt</span><span class="rs-list__meta flag">That item isn't on the menu.</span></span>
+<div class="rs-list__actions"><button type="button" class="rs-btn rs-btn--quiet" aria-label="Remove Slow-roasted brisket and pickled red cabbage melt">Remove</button></div></li>
+<li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Lemonade</span></span><span class="rs-list__trailing">$3.00</span><div class="rs-list__actions"><div class="le-stepper" role="group" aria-label="Quantity, Lemonade"><button type="button" class="rs-btn" aria-label="Remove one Lemonade" aria-disabled="true">&minus;</button><output>1</output><button type="button" class="rs-btn" aria-label="Add one Lemonade">+</button></div><button type="button" class="rs-btn rs-btn--quiet" aria-label="Change Lemonade">Change</button><button type="button" class="rs-btn rs-btn--quiet" aria-label="Remove Lemonade">Remove</button></div></li>
+</ul>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text">Subtotal</span><span class="rs-list__trailing">$3.00</span></li><li class="rs-list__row"><span class="rs-list__text">Sales tax (8.875%)</span><span class="rs-list__trailing">$0.27</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$3.27</span></li></ul>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-inv">Go to payment</button></div></div></div></figure>
+
+<figure id="cleared"><figcaption>Flag clears (back on the menu): flag gone, button on</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Your order</h1>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken</span></span><span class="rs-list__trailing">$12.00</span><div class="rs-list__actions"><div class="le-stepper" role="group" aria-label="Quantity, Build your own sandwich"><button type="button" class="rs-btn" aria-label="Remove one Build your own sandwich" aria-disabled="true">&minus;</button><output>1</output><button type="button" class="rs-btn" aria-label="Add one Build your own sandwich">+</button></div><button type="button" class="rs-btn rs-btn--quiet" aria-label="Change Build your own sandwich">Change</button><button type="button" class="rs-btn rs-btn--quiet" aria-label="Remove Build your own sandwich">Remove</button></div></li></ul>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text">Subtotal</span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row"><span class="rs-list__text">Sales tax (8.875%)</span><span class="rs-list__trailing">$1.07</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Go to payment</button></div></div></div></figure>
+
+<figure id="empty"><figcaption>Empty</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><h1>Your order</h1><div class="center"><h3>Your order is empty.</h3><button type="button" class="rs-btn">Browse the menu</button></div></main></div></figure>
+
+<figure id="restoring"><figcaption>Restoring (pay off; no prices yet)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><h1>Your order</h1><p class="center muted">Loading your order</p></main><div class="bar"><div><p class="reason" id="r-l">Loading your order</p><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-l">Go to payment</button></div></div></div></figure>
+
+<figure id="error"><figcaption>Load error: lines not priced</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><h1>Your order</h1><div class="rs-alert rs-alert--danger"><i></i><div><p>We couldn't load the menu.</p><button type="button" class="rs-btn">Try again</button></div></div><ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken</span></span></li></ul></main></div></figure>
+
+<figure id="reconnecting"><figcaption>Reconnecting (edits still work; line controls and totals stay as in Filled)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><div class="rs-alert"><i></i><div><p>Reconnecting. What you see may be out of date.</p></div></div><h1>Your order</h1><ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Lemonade</span></span><span class="rs-list__trailing">$3.00</span></li></ul></main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Go to payment</button></div></div></div></figure>
+
+<figure id="offline"><figcaption>Offline (payment screen blocks Pay, not this button; line controls and totals stay as in Filled)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><div class="rs-alert rs-alert--warning"><i></i><div><p>You're offline. What you see may be out of date.</p></div></div><h1>Your order</h1><ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Lemonade</span></span><span class="rs-list__trailing">$3.00</span></li></ul></main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Go to payment</button></div></div></div></figure>
+
+</div></div></body></html>

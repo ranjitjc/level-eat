@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P-MENU: menu (LEVEL eat preview)</title>
+<link rel="stylesheet" href="../../design-system/tokens.css"><link rel="stylesheet" href="preview.css"><script src="theme.js"></script></head>
+<body><div class="doc">
+<header>
+<p><a href="index.html">All screens</a></p>
+<h1>P-MENU: menu</h1>
+<p>Phase 1 ordering, phone. From <code>docs/ux/phase-1-ordering/flow/04-phone-states.md</code> and <code>06-phone-copy.md</code>. Design system 0.1.1.</p>
+<p>Sample menu names and prices are made up (there is no seed data yet).</p>
+<p>Themes follow the device (Oat when unknown). The app self-hosts its fonts; these previews may show fallback fonts.</p>
+<div class="themes" role="group" aria-label="Preview theme"></div>
+</header>
+<div class="frames">
+
+<figure id="loading"><figcaption>First load</figcaption><div class="ph"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main><p class="center muted">Loading the menu</p></main></div></figure>
+
+<figure id="loaded"><figcaption>Loaded, cart empty (no cart button)</figcaption><div class="ph"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main>
+<h1>Menu</h1>
+<h2>Build your own</h2>
+<ul class="rs-list">
+<li><a class="rs-list__row" href="p-item.html"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span></span><span class="rs-list__trailing">$9.00</span></a></li>
+<li><a class="rs-list__row" href="p-item.html"><span class="rs-list__text"><span class="rs-list__title">Build your own bowl</span></span><span class="rs-list__trailing">$10.50</span></a></li>
+<li><a class="rs-list__row" href="p-item.html"><span class="rs-list__text"><span class="rs-list__title">Slow-roasted brisket and pickled red cabbage melt</span></span><span class="rs-list__trailing">$13.75</span></a></li>
+</ul>
+<h2>Sides</h2>
+<ul class="rs-list">
+<li><a class="rs-list__row" href="p-item.html#whole"><span class="rs-list__text"><span class="rs-list__title">Rosemary fries</span></span><span class="rs-list__trailing"><span class="rs-badge">Sold out</span> $4.25</span></a></li>
+<li><a class="rs-list__row" href="p-item.html"><span class="rs-list__text"><span class="rs-list__title">Side salad</span></span><span class="rs-list__trailing">$4.75</span></a></li>
+</ul>
+<h2>Drinks</h2>
+<ul class="rs-list">
+<li><a class="rs-list__row" href="p-item.html"><span class="rs-list__text"><span class="rs-list__title">Lemonade</span></span><span class="rs-list__trailing">$3.00</span></a></li>
+</ul>
+</main></div></figure>
+
+<figure id="added"><figcaption>Just added, cart has items (Espresso)</figcaption><div class="ph" data-theme="dark"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main>
+<h1>Menu</h1>
+<div class="rs-alert rs-alert--success"><i></i><div><p>Build your own sandwich added to your order.</p></div></div>
+<h2>Build your own</h2>
+<ul class="rs-list">
+<li><a class="rs-list__row" href="p-item.html"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span></span><span class="rs-list__trailing">$9.00</span></a></li>
+<li><a class="rs-list__row" href="p-item.html"><span class="rs-list__text"><span class="rs-list__title">Build your own bowl</span></span><span class="rs-list__trailing">$10.50</span></a></li>
+</ul>
+<h2>Sides</h2>
+<ul class="rs-list"><li><a class="rs-list__row" href="p-item.html#whole"><span class="rs-list__text"><span class="rs-list__title">Rosemary fries</span></span><span class="rs-list__trailing"><span class="rs-badge">Sold out</span> $4.25</span></a></li></ul>
+</main><div class="bar"><div><a class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" href="p-cart.html">View your order (1) · $12.00</a></div></div></div></figure>
+
+<figure id="open-order"><figcaption>Open orders (one banner per order, newest first)</figcaption><div class="ph"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main>
+<ul class="rs-list"><li><a class="rs-list__row" href="p-order.html"><span class="rs-list__text"><span class="rs-list__title">Order 17: Received</span></span></a></li></ul>
+<ul class="rs-list"><li><a class="rs-list__row" href="p-order.html#cancelled"><span class="rs-list__text"><span class="rs-list__title">Order 14: Cancelled</span></span></a></li></ul>
+<h1>Menu</h1>
+<h2>Build your own</h2>
+<ul class="rs-list"><li><a class="rs-list__row" href="p-item.html"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span></span><span class="rs-list__trailing">$9.00</span></a></li></ul>
+</main></div></figure>
+
+<figure id="placing"><figcaption>Placing (attempt in flight; adding is off on the item screen)</figcaption><div class="ph"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main>
+<div class="rs-alert"><i></i><div><p>Placing your order</p></div></div>
+<h1>Menu</h1>
+<h2>Build your own</h2>
+<ul class="rs-list"><li><a class="rs-list__row" href="p-item.html#placing"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span></span><span class="rs-list__trailing">$9.00</span></a></li></ul>
+</main><div class="bar"><div><a class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" href="p-cart.html">View your order (1) · $12.00</a></div></div></div></figure>
+
+<figure id="unresolved"><figcaption>Unresolved attempt</figcaption><div class="ph"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main>
+<div class="rs-alert rs-alert--warning"><i></i><div><p>Your last order isn't confirmed yet. Check it before you order again.</p><a class="rs-btn" href="p-unsure.html">Check your order</a></div></div>
+<h1>Menu</h1>
+<h2>Build your own</h2>
+<ul class="rs-list"><li><a class="rs-list__row" href="p-item.html#unsure"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span></span><span class="rs-list__trailing">$9.00</span></a></li></ul>
+</main></div></figure>
+
+<figure id="empty"><figcaption>Empty menu</figcaption><div class="ph"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main><h1>Menu</h1><div class="center"><h3>The menu isn't ready yet. Try again in a moment.</h3><button type="button" class="rs-btn">Try again</button></div></main></div></figure>
+
+<figure id="error"><figcaption>Load error</figcaption><div class="ph"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main><h1>Menu</h1><div class="rs-alert rs-alert--danger"><i></i><div><p>We couldn't load the menu.</p><button type="button" class="rs-btn">Try again</button></div></div></main></div></figure>
+
+<figure id="offline-first"><figcaption>Offline, nothing loaded</figcaption><div class="ph"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main><h1>Menu</h1><div class="rs-alert rs-alert--warning"><i></i><div><p>You're offline. Connect to see the menu.</p><button type="button" class="rs-btn">Try again</button></div></div></main></div></figure>
+
+<figure id="reconnecting"><figcaption>Reconnecting / refreshing (menu stays)</figcaption><div class="ph"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main>
+<div class="rs-alert"><i></i><div><p>Reconnecting. What you see may be out of date.</p></div></div>
+<h1>Menu</h1><h2>Build your own</h2>
+<ul class="rs-list"><li><a class="rs-list__row" href="p-item.html"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span></span><span class="rs-list__trailing">$9.00</span></a></li></ul>
+</main></div></figure>
+
+<figure id="offline"><figcaption>Offline, menu loaded</figcaption><div class="ph"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main>
+<div class="rs-alert rs-alert--warning"><i></i><div><p>You're offline. What you see may be out of date.</p></div></div>
+<h1>Menu</h1><h2>Build your own</h2>
+<ul class="rs-list"><li><a class="rs-list__row" href="p-item.html"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span></span><span class="rs-list__trailing">$9.00</span></a></li></ul>
+</main></div></figure>
+
+<figure class="full" id="wide"><figcaption>Desktop width (1280): the same 560px column, centred. Every phone screen behaves this way</figcaption><div class="ph wide"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main>
+<h1>Menu</h1><h2>Build your own</h2>
+<ul class="rs-list">
+<li><a class="rs-list__row" href="p-item.html"><span class="rs-list__text"><span class="rs-list__title">Build your own sandwich</span></span><span class="rs-list__trailing">$9.00</span></a></li>
+<li><a class="rs-list__row" href="p-item.html"><span class="rs-list__text"><span class="rs-list__title">Build your own bowl</span></span><span class="rs-list__trailing">$10.50</span></a></li>
+</ul>
+</main><div class="bar"><div><a class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" href="p-cart.html">View your order (4) · $24.50</a></div></div></div></figure>
+
+</div></div></body></html>

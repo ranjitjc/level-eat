@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P-ITEM: build an item (LEVEL eat preview)</title>
+<link rel="stylesheet" href="../../design-system/tokens.css"><link rel="stylesheet" href="preview.css"><script src="theme.js"></script></head>
+<body><div class="doc">
+<header>
+<p><a href="index.html">All screens</a></p>
+<h1>P-ITEM: build an item, and edit a line</h1>
+<p>Phase 1 ordering, phone. From <code>flow/04-phone-states.md</code> and <code>06-phone-copy.md</code>. Design system 0.1.1. Names, options and prices are made up.</p>
+<p>Item name is the screen's <code>h1</code>. One price only, on the add or save button. Long frames show the whole scroll; on a phone the bottom bar stays in view.</p>
+<div class="themes" role="group" aria-label="Preview theme"></div>
+</header>
+<div class="frames">
+
+<figure id="default"><figcaption>Default: nothing preselected, base price</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Build your own sandwich</h1><fieldset class="le-choice" aria-describedby="h-a1"><legend>Bread</legend><p class="hint" id="h-a1">Choose 1</p>
+<label><input type="radio" name="a1"><span>Sourdough</span></label>
+<label><input type="radio" name="a1"><span>Seeded roll</span></label>
+<label><input type="radio" name="a1"><span>Ciabatta</span><span class="num">+$0.50</span></label></fieldset>
+<fieldset class="le-choice" aria-describedby="h-a2"><legend>Protein</legend><p class="hint" id="h-a2">Optional, up to 2</p>
+<label><input type="checkbox"><span>Roast chicken</span><span class="num">+$3.00</span></label>
+<label><input type="checkbox"><span>Braised beef</span><span class="num">+$3.50</span></label>
+<label><input type="checkbox" disabled><span>Falafel</span><span class="rs-badge">Sold out</span></label></fieldset>
+<fieldset class="le-choice" aria-describedby="h-a3"><legend>Toppings</legend><p class="hint" id="h-a3">Choose 1 to 3</p>
+<label><input type="checkbox"><span>Tomato</span></label>
+<label><input type="checkbox"><span>Pickled onion</span></label>
+<label><input type="checkbox"><span>Crisp lettuce</span></label>
+<label><input type="checkbox"><span>Aged cheddar</span><span class="num">+$1.00</span></label></fieldset>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Add to order · $9.00</button></div></div></div></figure>
+
+<figure id="chosen"><figcaption>Choices made, price updated, group full, ingredient already sold out (Espresso)</figcaption><div class="ph" data-theme="dark"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Build your own sandwich</h1><fieldset class="le-choice"><legend>Bread</legend><p class="hint">Choose 1</p>
+<label><input type="radio" name="b1" checked><span>Sourdough</span></label>
+<label><input type="radio" name="b1"><span>Seeded roll</span></label></fieldset>
+<fieldset class="le-choice"><legend>Protein</legend><p class="hint">Optional, up to 2</p>
+<label><input type="checkbox" checked><span>Roast chicken</span><span class="num">+$3.00</span></label>
+<label><input type="checkbox"><span>Braised beef</span><span class="num">+$3.50</span></label>
+<label><input type="checkbox" disabled><span>Falafel</span><span class="rs-badge">Sold out</span></label></fieldset>
+<fieldset class="le-choice" aria-describedby="full-b"><legend>Toppings</legend><p class="hint">Choose 1 to 3</p><p class="hint" id="full-b">You've chosen 3. Remove one to choose another.</p>
+<label><input type="checkbox" checked><span>Tomato</span></label>
+<label><input type="checkbox" checked><span>Pickled onion</span></label>
+<label><input type="checkbox" checked><span>Crisp lettuce</span></label>
+<label><input type="checkbox" disabled><span>Aged cheddar</span><span class="num">+$1.00</span></label></fieldset>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Add to order · $12.00</button></div></div></div></figure>
+
+<figure id="missing"><figcaption>Missing choice (focus moves to the first failing group)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Build your own sandwich</h1><fieldset class="le-choice" aria-describedby="e-c1"><legend>Bread</legend><p class="hint">Choose 1</p><p class="err" id="e-c1">Choose a bread.</p>
+<label><input type="radio" name="c1"><span>Sourdough</span></label><label><input type="radio" name="c1"><span>Seeded roll</span></label></fieldset>
+<fieldset class="le-choice" aria-describedby="e-c2"><legend>Toppings</legend><p class="hint">Choose 1 to 3</p><p class="err" id="e-c2">Choose at least 1 from toppings.</p>
+<label><input type="checkbox"><span>Tomato</span></label><label><input type="checkbox"><span>Pickled onion</span></label></fieldset>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Add to order · $9.00</button></div></div></div></figure>
+
+<figure id="removed"><figcaption>A chosen ingredient sells out while open: unselected, price drops</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Build your own sandwich</h1><div class="rs-alert rs-alert--warning"><i></i><div><p>Roast chicken just sold out, so we took it off.</p></div></div>
+<fieldset class="le-choice"><legend>Bread</legend><p class="hint">Choose 1</p><label><input type="radio" name="d1" checked><span>Sourdough</span></label></fieldset>
+<fieldset class="le-choice"><legend>Protein</legend><p class="hint">Optional, up to 2</p>
+<label><input type="checkbox" disabled><span>Roast chicken</span><span class="rs-badge">Sold out</span></label>
+<label><input type="checkbox"><span>Braised beef</span><span class="num">+$3.50</span></label></fieldset>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Add to order · $9.00</button></div></div></div></figure>
+
+<figure id="edit"><figcaption>Edit mode (from "Change" in the cart): back returns to the cart</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to your order</button></header><main>
+<h1>Build your own sandwich</h1><fieldset class="le-choice"><legend>Bread</legend><p class="hint">Choose 1</p><label><input type="radio" name="e1" checked><span>Sourdough</span></label><label><input type="radio" name="e1"><span>Seeded roll</span></label></fieldset>
+<fieldset class="le-choice"><legend>Protein</legend><p class="hint">Optional, up to 2</p><label><input type="checkbox" checked><span>Roast chicken</span><span class="num">+$3.00</span></label><label><input type="checkbox"><span>Braised beef</span><span class="num">+$3.50</span></label></fieldset>
+<fieldset class="le-choice"><legend>Toppings</legend><p class="hint">Choose 1 to 3</p><label><input type="checkbox" checked><span>Pickled onion</span></label><label><input type="checkbox"><span>Tomato</span></label></fieldset>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Save changes · $12.00</button></div></div></div></figure>
+
+<figure id="limit"><figcaption>Identical line already at 10 (stays at 10)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Lemonade</h1><div class="rs-alert rs-alert--warning"><i></i><div><p>10 is the most you can order of one item.</p></div></div>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Add to order · $3.00</button></div></div></div></figure>
+
+<figure id="success"><figcaption>Success: returns to menu or cart with the confirmation</figcaption><div class="ph"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main><div class="rs-alert rs-alert--success"><i></i><div><p>Build your own sandwich added to your order.</p></div></div><h1>Menu</h1></main></div></figure>
+
+<figure id="whole"><figcaption>Whole item sold out</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Rosemary fries</h1><div class="rs-alert rs-alert--warning"><i></i><div><p>Rosemary fries is sold out.</p><button type="button" class="rs-btn">Back to menu</button></div></div>
+</main><div class="bar"><div><p class="reason" id="r-w">Rosemary fries is sold out.</p><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-w">Add to order · $4.25</button></div></div></div></figure>
+
+<figure id="nobread"><figcaption>No bread left</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Build your own sandwich</h1><div class="rs-alert rs-alert--warning"><i></i><div><p>We're out of bread for this one, so it can't be ordered right now.</p><button type="button" class="rs-btn">Back to menu</button></div></div>
+<fieldset class="le-choice"><legend>Bread</legend><p class="hint">Choose 1</p>
+<label><input type="radio" name="f1" disabled><span>Sourdough</span><span class="rs-badge">Sold out</span></label>
+<label><input type="radio" name="f1" disabled><span>Seeded roll</span><span class="rs-badge">Sold out</span></label></fieldset>
+</main><div class="bar"><div><p class="reason" id="r-n">We're out of bread for this one, so it can't be ordered right now.</p><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-n">Add to order · $9.00</button></div></div></div></figure>
+
+<figure id="unsure"><figcaption>Attempt unresolved: add is off (option groups stay, as in Default)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Build your own sandwich</h1><div class="rs-alert rs-alert--warning"><i></i><div><p id="r-u">Your last order isn't confirmed yet. Check it before you order again.</p><a class="rs-btn" href="p-unsure.html">Check your order</a></div></div></main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-u">Add to order · $9.00</button></div></div></div></figure>
+
+<figure id="placing"><figcaption>Order being placed: add is off (option groups stay, as in Default)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><h1>Build your own sandwich</h1></main><div class="bar"><div><p class="reason" id="r-p">Placing your order</p><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-p">Add to order · $9.00</button></div></div></div></figure>
+
+<figure id="loading"><figcaption>Loading (opened before the menu is in)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><p class="center muted">Loading the menu</p></main></div></figure>
+
+<figure id="gone"><figcaption>Not found</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><div class="rs-alert"><i></i><div><p>That item isn't on the menu.</p><button type="button" class="rs-btn">Back to menu</button></div></div></main></div></figure>
+
+<figure id="reconnecting"><figcaption>Reconnecting (option groups stay, as in Default)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><div class="rs-alert"><i></i><div><p>Reconnecting. What you see may be out of date.</p></div></div><h1>Build your own sandwich</h1></main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Add to order · $9.00</button></div></div></div></figure>
+
+<figure id="offline"><figcaption>Offline (adding still works; option groups stay, as in Default)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><div class="rs-alert rs-alert--warning"><i></i><div><p>You're offline. What you see may be out of date.</p></div></div><h1>Build your own sandwich</h1></main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Add to order · $9.00</button></div></div></div></figure>
+
+</div></div></body></html>

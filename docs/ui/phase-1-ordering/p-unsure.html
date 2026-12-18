@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P-UNSURE: order not confirmed (LEVEL eat preview)</title>
+<link rel="stylesheet" href="../../design-system/tokens.css"><link rel="stylesheet" href="preview.css"><script src="theme.js"></script></head>
+<body><div class="doc">
+<header>
+<p><a href="index.html">All screens</a></p>
+<h1>P-UNSURE: order not confirmed</h1>
+<p>Phone. From <code>flow/04-phone-states.md</code> and <code>06-phone-copy.md</code>. Design system 0.1.1. Sample data is made up.</p>
+<p>"Back to menu" is on in every state except discarded (and resolved, which leaves this screen). "Try again" is the only action on the order.</p>
+<div class="themes" role="group" aria-label="Preview theme"></div>
+</header>
+<div class="frames">
+
+<figure id="unknown"><figcaption>Unknown, same visit</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Your order isn't confirmed yet</h1>
+<div class="rs-alert rs-alert--warning"><i></i><div><span>We didn't hear back from the store. Tap Try again. If your order went through, we'll show it. If it didn't, we'll place it then. You won't be charged twice.</span></div></div>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">1 x Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken, Pickled onion</span></span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Try again</button></div></div></div></figure>
+
+<figure id="reload"><figcaption>Unknown, after reload: card fields only (Espresso)</figcaption><div class="ph" data-theme="dark"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Your order isn't confirmed yet</h1>
+<div class="rs-alert rs-alert--warning"><i></i><div><span>We didn't hear back from the store. Tap Try again. If your order went through, we'll show it. If it didn't, we'll place it then. You won't be charged twice.</span></div></div>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">1 x Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken, Pickled onion</span></span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+<p>Enter your card again to try again. We don't save card details.</p>
+<div class="rs-field"><label for="a-c">Card number</label><input class="rs-input" id="a-c" inputmode="numeric" autocomplete="cc-number"></div>
+<div class="rs-field"><label for="a-e">Expiry date (MM/YY)</label><input class="rs-input" id="a-e" inputmode="numeric" autocomplete="cc-exp"></div>
+<div class="rs-field"><label for="a-v">Security code</label><input class="rs-input" id="a-v" inputmode="numeric" autocomplete="cc-csc" aria-describedby="a-vh"><p class="hint" id="a-vh">3 digits on the back of your card</p></div>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Try again</button></div></div></div></figure>
+
+<figure id="card-errors"><figcaption>Card field errors (nothing sent)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Your order isn't confirmed yet</h1>
+<div class="rs-alert rs-alert--warning"><i></i><div><span>We didn't hear back from the store. Tap Try again. If your order went through, we'll show it. If it didn't, we'll place it then. You won't be charged twice.</span></div></div>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">1 x Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken, Pickled onion</span></span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+<p>Enter your card again to try again. We don't save card details.</p>
+<div class="rs-field"><label for="b-c">Card number</label><input class="rs-input" id="b-c" aria-invalid="true" aria-describedby="b-ce"><p class="err" id="b-ce">Enter a card number with 16 digits.</p></div>
+<div class="rs-field"><label for="b-e">Expiry date (MM/YY)</label><input class="rs-input" id="b-e" aria-invalid="true" aria-describedby="b-ee"><p class="err" id="b-ee">Enter the expiry date as MM/YY, like 08/29.</p></div>
+<div class="rs-field"><label for="b-v">Security code</label><input class="rs-input" id="b-v" aria-invalid="true" aria-describedby="b-ve"><p class="err" id="b-ve">Enter the 3-digit security code.</p></div>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Try again</button></div></div></div></figure>
+
+<figure id="offline"><figcaption>Offline: retry off with reason</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<div class="rs-alert rs-alert--warning"><i></i><div><p>You're offline. What you see may be out of date.</p></div></div>
+<h1>Your order isn't confirmed yet</h1>
+<div class="rs-alert rs-alert--warning"><i></i><div><span>We didn't hear back from the store. Tap Try again. If your order went through, we'll show it. If it didn't, we'll place it then. You won't be charged twice.</span></div></div>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">1 x Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken, Pickled onion</span></span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+</main><div class="bar"><div><p class="reason" id="r-o">You're offline. Try again once you're connected.</p><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-o">Try again</button></div></div></div></figure>
+
+<figure id="reconnecting"><figcaption>Reconnecting: retry off (the reason is the banner)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<div class="rs-alert" id="r-rc"><i></i><div><p>Reconnecting. What you see may be out of date.</p></div></div>
+<h1>Your order isn't confirmed yet</h1>
+<div class="rs-alert rs-alert--warning"><i></i><div><span>We didn't hear back from the store. Tap Try again. If your order went through, we'll show it. If it didn't, we'll place it then. You won't be charged twice.</span></div></div>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">1 x Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken, Pickled onion</span></span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-rc">Try again</button></div></div></div></figure>
+
+<figure id="checking"><figcaption>Checking: button locked, back still works</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Your order isn't confirmed yet</h1>
+<div class="rs-alert rs-alert--warning"><i></i><div><span>We didn't hear back from the store. Tap Try again. If your order went through, we'll show it. If it didn't, we'll place it then. You won't be charged twice.</span></div></div>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">1 x Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken, Pickled onion</span></span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-busy="true">Checking your order</button></div></div></div></figure>
+
+<figure id="still"><figcaption>Still unknown</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1>Your order isn't confirmed yet</h1>
+<div class="rs-alert rs-alert--warning"><i></i><div><p>Still no answer. Try again shortly, or ask at the counter.</p></div></div>
+<div class="rs-alert rs-alert--warning"><i></i><div><span>We didn't hear back from the store. Tap Try again. If your order went through, we'll show it. If it didn't, we'll place it then. You won't be charged twice.</span></div></div>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">1 x Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken, Pickled onion</span></span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Try again</button></div></div></div></figure>
+
+<figure id="expired"><figcaption>Discarded after 24 hours or an expired attempt: cart emptied</figcaption><div class="ph"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main><h1>Your order isn't confirmed yet</h1><div class="rs-alert rs-alert--warning"><i></i><div><p>We couldn't confirm your order from Dec 16 at 1:42 PM. Check with the store before you order again.</p></div></div></main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Start a new order</button></div></div></div></figure>
+
+</div>
+<p>Resolved (any clear reply) goes to <a href="p-order.html">P-ORDER</a>, <a href="p-pay.html">P-PAY</a> or <a href="p-cart.html#rejected">P-CART</a> and shows that screen's state (including <a href="p-cart.html#invalid">order doesn't match the menu</a>).</p>
+</div></body></html>

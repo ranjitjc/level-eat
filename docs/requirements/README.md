@@ -22,4 +22,4 @@ One folder per feature, `docs/requirements/<feature>/`, written by the Requireme
 
 | Feature | Status |
 | --- | --- |
-| _none yet_ | |
+| [Phase 1 ordering pilot](phase-1-ordering/README.md) | Proposed, awaiting QA |
