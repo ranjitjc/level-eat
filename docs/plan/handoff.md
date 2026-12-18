@@ -11,7 +11,10 @@
 - Backend: built and fixed (93 API, 19 shared, 31 script tests, by Build's account). Review: **APPROVED**. B1 is closed: the API tests were rerun on Node 22 and passed 93/93 (`docs/reviews/develop/07-code-reviewer-b1.md`). Backend changes are uncommitted.
 - Frontend: built in `7bbefcd`. The frontend review (`docs/reviews/develop/09-code-reviewer-frontend.md`) said CHANGES NEEDED; the findings were fixed (`c2b8825`), the flaky phone-number test was fixed (`de1bad9`), and jsdom was added (`13145dc`). The end-to-end suite passes 34/34, twice.
 - Re-check by the Code Reviewer: **APPROVED** (`docs/reviews/develop/10-code-reviewer-frontend-recheck.md`). The owner approved `@types/react`, `@types/react-dom` and jsdom on 18 Dec (`owner-messages.md`, message 24).
-- **QA is running** on the built product (brief 85).
+- **QA of the built product** (briefs 85 and 89): first run cut off by the usage limit; the restarted run gave **PASS WITH FIXES (5 major, 3 minor)**. Frontend fixed all 10 (`cfd88c1`). Code re-check of the fixes: **APPROVED with 4 minors** (`docs/reviews/develop/11-code-reviewer-qa-fixes.md`, brief 97). UX and Design Systems answers are done (briefs 91, 92, 99, 100).
+- **QA re-check is running** (brief 102).
+- Commits pushed since the last handoff: `698dd70`, `046de83`, `8e15980` (design system 0.1.2), `0a0e97e` (UX), `cfd88c1` (QA fixes 1 to 8, review minors N1, N2), `6e4672d` (dialog and PinPad docs), `ea348dd` (code review of the QA fixes). Some commit runs stopped to ask before committing; the log rows for them say so.
+- **Uncommitted, outside the plan records:** `scripts/agent-dashboard*` and `docs/guides/agent-dashboard.md` (modified), `docs/qa/phase-1-ordering/progress/02.md` and the QA run folders under `docs/qa/phase-1-ordering/runs/`, and `e2e/runs/`. **Open for the owner:** whether the agent-dashboard work is yours and stays out of PR #1.
 
 ## Owner's rules
 
@@ -22,11 +25,11 @@
 
 ## Next, in order
 
-Done: B1 closed (backend APPROVED); the frontend review's changes are made and re-checked (APPROVED); the owner's approvals are given. Nothing is open for the owner in this file.
+Done: B1 closed (backend APPROVED); the frontend review's changes are made and re-checked (APPROVED); the QA fixes are made and re-checked (APPROVED with 4 minors); the owner's approvals are given. Open for the owner: the agent-dashboard question above.
 
-1. QA runs on the built product (brief 85, running). Its findings N1 and N2 go to Frontend Build.
+1. QA re-check of the fixes (brief 102, running). The 4 minors in `docs/reviews/develop/11-code-reviewer-qa-fixes.md` each name an owner; they are fixed or deferred on that review's terms.
 2. QA also checks the design minor fixes (`docs/reviews/design/23-ui-minor-fixes.md`, not yet verified).
-3. release (changelog, v0.1.0), then release-reviewer, then the owner's go/no-go.
+3. Release (changelog, v0.1.0), then release-reviewer, then the owner's go/no-go.
 
 ## Open small items
 
@@ -40,4 +43,5 @@ Done: B1 closed (backend APPROVED); the frontend review's changes are made and r
 - Node 22 is now the owner's default. Start Claude Code from a new terminal where `node -v` shows 22, or B1 cannot close.
 - Database: `pnpm db:up`, on 127.0.0.1:5433.
 - Sample store hours are 10:00 to 22:00 New York; orders are refused outside them.
+- A stray `.playwright-mcp/` folder in the repo breaks Prettier locally (`pnpm lint` or `pnpm test` may fail on it). Remove it only with the owner's OK, since deleting needs their approval.
 - At the owner's request, the local `postgresql@18` service and dev servers from other projects were stopped. `brew services start postgresql@18` restarts the service.

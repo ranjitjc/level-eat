@@ -90,6 +90,23 @@ The owner's messages are in [owner-messages.md](owner-messages.md).
 | 82 | 2026-12-18 | housekeeping | Finish test fix commit | Done: de1bad9 | - | [brief](agent-briefs/82-housekeeping.md) |
 | 83 | 2026-12-18 | housekeeping | Commit jsdom tests | Done: 13145dc | - | [brief](agent-briefs/83-housekeeping.md) |
 | 84 | 2026-12-18 | code-reviewer | Re-review frontend fixes | APPROVED | docs/reviews/develop/10-code-reviewer-frontend-recheck.md | [brief](agent-briefs/84-code-reviewer.md) |
-| 85 | 2026-12-18 | qa | QA the built Phase 1 product | Running | docs/qa/phase-1-ordering/ | [brief](agent-briefs/85-qa.md) |
-| 86 | 2026-12-18 | general-purpose | Catch up plan records | Running, as part of this records run (row 87) | docs/plan/ | [brief](agent-briefs/86-general-purpose.md) |
+| 85 | 2026-12-18 | qa | QA the built Phase 1 product | Cut off by usage limit; rerun (row 89) | docs/qa/phase-1-ordering/ | [brief](agent-briefs/85-qa.md) |
+| 86 | 2026-12-18 | general-purpose | Catch up plan records | Done, see row 87 | docs/plan/ | [brief](agent-briefs/86-general-purpose.md) |
 | 87 | 2026-12-18 | general-purpose | Records writer: briefs for rows 74 to 86, owner message 24, tasks and handoff | Done in this run (see report) | docs/plan/ | - |
+| 88 | 2026-12-18 | housekeeping | Commit re-review and records | Not recorded in this run; redone at row 90 | - | [brief](agent-briefs/88-housekeeping.md) |
+| 89 | 2026-12-18 | qa | Resume QA of built product | Pass with fixes (5 major, 3 minor); first run cut off by usage limit | docs/qa/phase-1-ordering/ | [brief](agent-briefs/89-qa.md) |
+| 90 | 2026-12-18 | housekeeping | Redo re-review and records commit | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/90-housekeeping.md) |
+| 91 | 2026-12-18 | ux | UX answers for QA findings | Done | docs/ux/ | [brief](agent-briefs/91-ux.md) |
+| 92 | 2026-12-18 | design-systems | Design system answers for QA | Done | docs/design-system/ | [brief](agent-briefs/92-design-systems.md) |
+| 93 | 2026-12-18 | housekeeping | Commit QA and design system | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/93-housekeeping.md) |
+| 94 | 2026-12-18 | frontend-build | Fix QA and review findings | Done: all 10 fixed, cfd88c1 | docs/build/phase-1-ordering-frontend.md | [brief](agent-briefs/94-frontend-build.md) |
+| 95 | 2026-12-18 | housekeeping | Commit UX edits, inspect scripts | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/95-housekeeping.md) |
+| 96 | 2026-12-18 | housekeeping | Commit QA fix round | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/96-housekeeping.md) |
+| 97 | 2026-12-18 | code-reviewer | Re-review QA fix round | APPROVED, with 4 minors | docs/reviews/develop/11-code-reviewer-qa-fixes.md | [brief](agent-briefs/97-code-reviewer.md) |
+| 98 | 2026-12-18 | housekeeping | Finish QA fix commit | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/98-housekeeping.md) |
+| 99 | 2026-12-18 | ux | Align flow with dialog rule | Done | docs/ux/ | [brief](agent-briefs/99-ux.md) |
+| 100 | 2026-12-18 | design-systems | Align PinPad focus rule | Done | docs/design-system/ | [brief](agent-briefs/100-design-systems.md) |
+| 101 | 2026-12-18 | housekeeping | Commit doc alignments | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/101-housekeeping.md) |
+| 102 | 2026-12-18 | qa | QA re-check of fixes | Running | docs/qa/phase-1-ordering/ | [brief](agent-briefs/102-qa.md) |
+| 103 | 2026-12-18 | housekeeping | Commit code re-review | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/103-housekeeping.md) |
+| 104 | 2026-12-18 | general-purpose | Catch up plan records | Running, as this records run | docs/plan/ | [brief](agent-briefs/104-general-purpose.md) |

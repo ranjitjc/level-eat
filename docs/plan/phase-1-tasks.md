@@ -25,10 +25,10 @@
 | P1-13 | Check UX, design system and UI | qa | Done (demo path only; other screens are a second round) | P1-08, P1-09, P1-12 | docs/qa/phase-1-ordering/reviews/2026-12-17-demo-path-designs.md, docs/qa/phase-1-ordering/reviews/2026-12-18-demo-path-designs-recheck.md (pass with fixes, 4 minor) |
 | P1-14 | Approval gate 2: designs and architecture | user | Done (demo path only; other screens are a second round) | P1-11, P1-13 | Approved 18 Dec 2026 (see the decisions log) |
 | P1-15 | Backend Build: API, shared package, database and Docker, workspace rename to level-eat, CI | backend-build | Built and reviewed: APPROVED (B1 closed, API tests 93/93); uncommitted | P1-04, P1-14, staff-auth ADR Accepted before any staff sign-in or store subscription code, P1-26 done before checkout is built | docs/build/phase-1-ordering.md; docs/reviews/develop/05, 06 |
-| P1-16 | Frontend Build: design system in code, both apps, PWA | frontend-build | Built (7bbefcd); review fixes in c2b8825; jsdom in 13145dc; review APPROVED (briefs 71, 75, 84) | P1-15 | docs/build/phase-1-ordering-frontend.md |
+| P1-16 | Frontend Build: design system in code, both apps, PWA | frontend-build | Built (7bbefcd); review fixes in c2b8825; jsdom in 13145dc; review APPROVED (briefs 71, 75, 84); QA fixes: all 10 in cfd88c1 (brief 94) | P1-15 | docs/build/phase-1-ordering-frontend.md |
 | P1-17 | End-to-end acceptance tests, side by side with P1-16 | test-author | Test faults fixed; 34/34 passed twice (briefs 70, 78); flaky phone test fixed in de1bad9 | P1-14 (runs alongside P1-16) | e2e/; docs/reviews/develop/02-test-author.md; e2e/runs/2026-12-18_0835_6ee6cd0/ |
-| P1-18 | Code review of backend and frontend changes | code-reviewer | Done: backend APPROVED; frontend and test review CHANGES NEEDED (brief 71), fixed, re-check APPROVED (brief 84) | P1-16, P1-17 | docs/reviews/develop/03, 06, 07-code-reviewer-b1.md; 09-code-reviewer-frontend.md (pending) |
-| P1-19 | QA of the built product | qa | Running (brief 85); QA findings N1 and N2 go to Frontend Build | P1-18 | docs/qa/ |
+| P1-18 | Code review of backend and frontend changes | code-reviewer | Done: backend APPROVED; frontend and test review CHANGES NEEDED (brief 71), fixed, re-check APPROVED (brief 84); QA-fix re-check APPROVED with 4 minors (brief 97) | P1-16, P1-17 | docs/reviews/develop/03, 06, 07-code-reviewer-b1.md; 09-code-reviewer-frontend.md; 10-code-reviewer-frontend-recheck.md; 11-code-reviewer-qa-fixes.md |
+| P1-19 | QA of the built product | qa | PASS WITH FIXES (5 major, 3 minor; brief 89; first run cut off by usage limit, brief 85); fixes in cfd88c1; re-check running (brief 102). UX and Design Systems answers done (briefs 91, 92, 99, 100) | P1-18 | docs/qa/phase-1-ordering/ |
 | P1-20 | Changelog, release notes and version bumps to v0.1.0 | release | Not started | P1-19 | docs/releases/ |
 | P1-21 | Release gate: GO or NO-GO | release-reviewer | Not started | P1-20 | docs/releases/ |
 | P1-22 | Approval gate 3: release go/no-go, then user tags and merges | user | Not started | P1-21 | none |
@@ -51,8 +51,10 @@
 - Crew sign-in: closed, typed name (see the decisions log).
 - Render Cron Job for the purge: closed, approved (from about $1/month).
 - The two @fontsource-variable packages for self-hosted fonts: closed, approved.
-- Approve `@types/react`, `@types/react-dom` (already added by Frontend Build) and jsdom as a DOM test library (recommended): open.
+- Approve `@types/react`, `@types/react-dom` and jsdom: closed, approved by the owner on 18 Dec 2026 (owner-messages.md, message 24).
 - May backend Build start before gate 2: closed, gate 2 approved and backend Build started.
+- Agent-dashboard work (`scripts/agent-dashboard*`, `docs/guides/agent-dashboard.md`) is uncommitted: open for the owner, whether it is theirs and stays out of PR #1.
+- Stray `.playwright-mcp/` folder breaks Prettier locally: open for the owner; removal needs their OK.
 
 ## Decisions log
 
