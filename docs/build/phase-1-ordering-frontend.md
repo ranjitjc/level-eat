@@ -28,8 +28,8 @@ Both apps use `createSyncClient` from `@level-eat/shared` (ADR 0003), with offli
 
 ## Test results
 
-- Unit (18 Dec, after the review 09 fixes): design system 15, shared 19, API 93, tablet 20, phone 27, scripts 31, all pass. Typecheck, lint and build pass. The six two-tab tests fail against the earlier controller.
-- There is no DOM library, so unit tests use server rendering and the controllers. Keyboard and focus behaviour is only covered by the end-to-end suite, and only in part.
+- Unit (18 Dec, after the review 09 fixes): design system 15, shared 19, API 93, tablet 21, phone 30, scripts 31, all pass (counts include the jsdom tests added later that day). Typecheck, lint and build pass. The six two-tab tests fail against the earlier controller.
+- Unit tests use server rendering and the controllers, except `test/main.test.ts` in each app, which runs `main.tsx` in jsdom (`storage` event, tab-return resync). Keyboard and focus behaviour is still only covered by the end-to-end suite, and only in part.
 - End to end, first build (the suite has since been corrected; not rerun after the review 09 fixes): **6 passed, 28 failed** (`e2e/runs/2026-12-18_0835_6ee6cd0/`, run with `--timeout=15000`, so marked partial). 23 stop at fault 1 below and 5 at fault 2.
 - A scratch copy with only those two faults corrected passed 34 of 34.
 
@@ -51,7 +51,8 @@ Both apps use `createSyncClient` from `@level-eat/shared` (ADR 0003), with offli
 - UX: after a reload, a pending order whose item has left the menu shows a blank name on P-UNSURE and P-CART (the cart stores IDs only).
 - UX: signed-out tablet screens show the offline banner but cannot show "Reconnecting": there is no socket before sign-in.
 - Backend Build: `SocketLike` in `packages/shared` does not accept the browser's `WebSocket` type; both apps cast it.
-- Owner: `@types/react` and `@types/react-dom` were added for type checking. A DOM test library (jsdom or happy-dom) would let components be tested for keyboard and focus.
+- Component tests for keyboard and focus are not written yet (jsdom is now available).
+- Approved by the owner (18 Dec): `@types/react` and `@types/react-dom` stay, and jsdom is a test-only dev dependency of both apps.
 - Not checked: real phone and tablet, PWA install, the new-order sound by ear, an automated accessibility scan, screen readers, 200% text.
 
 ## Accepted advisories (build time only)
