@@ -10,21 +10,21 @@
 
 | ID | Task | Owner (agent role) | Status | Depends on | Report or output |
 | --- | --- | --- | --- | --- | --- |
-| P1-01 | Stack decided, ADR 0001 (stack), ADR 0002 (hosting), ADR 0003 (real-time sync), architecture overview and deploy checklist | architect | Done, awaiting review | none | docs/reviews/design/01-architect-adr-0001.md |
-| P1-02 | Review ADRs 0001 to 0003 and the architecture overview | code-reviewer | In progress | P1-01 | docs/reviews/design/02-code-reviewer-adrs.md |
-| P1-03 | Owner decisions: host (Render recommended, or Fly.io), confirm apps/api folder, approve libraries (Vitest, PWA plugin, zod, scrypt for PIN hashing), PostgreSQL 17 vs 18 | user | Waiting on user | P1-01 | none |
-| P1-04 | Save .claude/hooks/layout.json with the frontend and backend folders | user | Waiting on user | P1-03 | none |
-| P1-05 | Write FRs, NFRs and user stories, with the sync targets (2 s, 5 s), 90-day retention, phone masking, and the backup-retention question | requirements | Not started | P1-02, P1-03 | docs/requirements/ |
-| P1-06 | Check requirements | qa | Not started | P1-05 | docs/qa/ |
+| P1-01 | Stack decided, ADR 0001 (stack), ADR 0002 (hosting), ADR 0003 (real-time sync), architecture overview and deploy checklist | architect | Done | none | docs/reviews/design/01-architect-adr-0001.md, docs/reviews/design/03, 05, 06 |
+| P1-02 | Review ADRs 0001 to 0003 and the architecture overview | code-reviewer | Done | P1-01 | docs/reviews/design/02-code-reviewer-adrs.md, docs/reviews/design/07-code-reviewer-recheck.md, docs/reviews/design/09-code-reviewer-third-check.md, docs/reviews/design/11-code-reviewer-final.md |
+| P1-03 | Owner decisions: host (Render recommended, or Fly.io), confirm apps/api folder, approve libraries (Vitest, PWA plugin, zod, scrypt for PIN hashing), PostgreSQL 17 vs 18 | user | Done (Render; apps/api; vite-plugin-pwa, zod, Vitest, scrypt, pg, @fastify/websocket; PostgreSQL 17; 90-day event log; Cloudflare Tunnel with Access, 2-hour limit) | P1-01 | none |
+| P1-04 | Save .claude/hooks/layout.json with the frontend and backend folders | user (saved by an agent on the user's instruction) | Done | P1-03 | none |
+| P1-05 | Write FRs, NFRs and user stories, with the sync targets (2 s, 5 s), 90-day retention, phone masking, and the backup-retention question | requirements | In progress (QA: pass with fixes) | P1-02, P1-03 | docs/requirements/ |
+| P1-06 | Check requirements | qa | Done | P1-05 | docs/qa/phase-1-ordering/reviews/2026-12-17-requirements.md |
 | P1-07 | Approval gate 1: requirements | user | Not started | P1-06 | none |
 | P1-08 | UX flows, state inventories and copy decks | ux | Not started | P1-07 | docs/ux/ |
 | P1-09 | Design system foundations and components for the Roast tokens | design-systems | Not started | P1-07 | docs/design-system/ |
-| P1-10 | Feature ADRs for requirements not covered by ADR 0001 to 0003 | architect | Not started | P1-07 | docs/adr/ |
+| P1-10 | Feature ADRs for requirements not covered by ADR 0001 to 0003, including the staff-auth ADR | architect | Not started | P1-07 | docs/adr/ |
 | P1-11 | Review feature ADRs | code-reviewer | Not started | P1-10 | docs/reviews/design/ |
 | P1-12 | HTML screen designs for both apps | ui | Not started | P1-08, P1-09 | docs/ui/ |
 | P1-13 | Check UX, design system and UI | qa | Not started | P1-08, P1-09, P1-12 | docs/qa/ |
 | P1-14 | Approval gate 2: designs and architecture | user | Not started | P1-11, P1-13 | none |
-| P1-15 | Backend Build: API, shared package, database and Docker, workspace rename to level-eat, CI | backend-build | Not started | P1-04, P1-14 | docs/build/ |
+| P1-15 | Backend Build: API, shared package, database and Docker, workspace rename to level-eat, CI | backend-build | Not started | P1-04, P1-14, staff-auth ADR Accepted before any staff sign-in or store subscription code, P1-26 done before checkout is built | docs/build/ |
 | P1-16 | Frontend Build: design system in code, both apps, PWA | frontend-build | Not started | P1-15 | docs/build/ |
 | P1-17 | End-to-end acceptance tests, side by side with P1-16 | test-author | Not started | P1-14 (runs alongside P1-16) | e2e/ |
 | P1-18 | Code review of backend and frontend changes | code-reviewer | Not started | P1-16, P1-17 | docs/reviews/develop/ |
@@ -35,6 +35,7 @@
 | P1-23 | Open the phase PR from phase-1/kickoff to main | housekeeping | Not started | P1-22 | none |
 | P1-24 | Phase playbook, docs/architecture/playbook.md | architect | Not started | P1-22 | docs/architecture/playbook.md |
 | P1-25 | Demo for 23 Dec 2026 | user | Not started | none | none |
+| P1-26 | Decide how a lost place-order response is handled (request key, no duplicate order) | architect (UX wording, requirements) | Not started | P1-05 | docs/adr/ |
 
 ## Approval gates
 
@@ -45,8 +46,8 @@
 ## Open questions
 
 - Release go/no-go date for v0.1.0: user to confirm.
-- Panera menu item list and prices: user to provide, or use sample data for now.
 - Backup retention: requirements agent needs an answer (see P1-05).
+- Cloudflare account and domain needed before the first real-phone test.
 
 ## Decisions log
 
@@ -57,3 +58,22 @@
 | 17 Dec 2026 | 23 Dec 2026 is a demo, not the release go/no-go | User |
 | 17 Dec 2026 | Store hours and holidays are configurable through a holiday table; the menu and ingredients are stored in tables with sample data | User |
 | 17 Dec 2026 | Staff PIN is 4 digits, locked after 5 wrong tries, one seeded manager account | User, taking the default |
+| 17 Dec 2026 | Host is Render | User |
+| 17 Dec 2026 | The API lives in apps/api | User |
+| 17 Dec 2026 | Libraries approved: vite-plugin-pwa, zod, Vitest, scrypt, pg, @fastify/websocket | User |
+| 17 Dec 2026 | PostgreSQL 17 | User |
+| 17 Dec 2026 | The event log is kept for 90 days | User |
+| 17 Dec 2026 | Cloudflare Tunnel with Access, with a 2-hour limit | User |
+| 17 Dec 2026 | Root config files in .claude/hooks/layout.json are given to backend | User |
+| 17 Dec 2026 | Two web apps: phone PWA (iOS Safari, Android Chrome) and landscape tablet (iPad or Android); Oat and Espresso themes; PNG wordmark for now | User |
+| 17 Dec 2026 | Menu starts from Panera Bread's menu as a model; menu item and ingredient tables with sample data for now | User |
+| 17 Dec 2026 | Guest checkout with first name and mobile number; no accounts | User |
+| 17 Dec 2026 | Pickup ASAP only; fixed store hours, later: configurable with a maintained holiday table; NYC sales tax 8.875%; no tips | User |
+| 17 Dec 2026 | Statuses Received, In progress, Ready, Picked up; crew can cancel with a reason; customer can't cancel after placing | User |
+| 17 Dec 2026 | Crew can mark items or single options unavailable and back; cart flagged before checkout | User |
+| 17 Dec 2026 | Mock card: one always succeeds, one always declines, behind PaymentProvider; no Apple Pay or Google Pay | User |
+| 17 Dec 2026 | Order status on screen only; no SMS or push | User |
+| 17 Dec 2026 | Staff accounts with PIN, each assigned to a store | User |
+| 17 Dec 2026 | Targets: seen on the other app within 2 s; resync within 5 s; WCAG 2.2 AA; English and USD; orders kept 90 days; phone masked on tablet after pickup | User |
+| 17 Dec 2026 | Phase 1 runs locally and in CI; user deploys | User |
+| 17 Dec 2026 | Approvals at requirements, designs/architecture, release; a commit per task; one PR per phase; at most two agents at once; release v0.1.0; Architect keeps playbook.md; root package renamed level-eat | User |
