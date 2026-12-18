@@ -24,6 +24,14 @@ No test asserted an announcement explicitly, so none was changed or removed.
 
 None.
 
+## Later the same day: review 09 finding 1 (US-10.2 flaky)
+
+**Fixed.** Cause: `customer()` chose from 100 numbers (0100 to 0199), so another open order could have the picked-up order's number, which the tablet rightly receives in full. Now `customer()` gives only 0100 to 0198, and `pickupCustomer()` (`e2e/support/data.ts`), used only by US-10.2, gives 0199. No assertion or timeout changed.
+
+- **Two consecutive full runs on the real app: 34 passed, 0 failed, 0 skipped, 0 flaky, both times.** `e2e/runs/2026-12-18_0930_c2b8825/` and `e2e/runs/2026-12-18_0931_c2b8825/`. No test changed result. `pnpm typecheck` and `pnpm lint` pass. Node 22.24.0.
+- The guarantee relies on the fresh database `pnpm e2e:serve` makes for each run. With `E2E_EXTERNAL_APP=1` on a reused database, a US-10.2 run that failed before pickup would leave an open 0199 order.
+- **Same fault elsewhere:** no other test asserts that a generated phone number is absent. Customer names carry a random tag, so a clash there is very unlikely. One related case, unchanged: US-06.2 asserts that phone storage does not contain `4242`, which a random ID or token could contain by chance. It has not been seen to fail; narrowing it would loosen the check.
+
 ## Left open (not faults in this run)
 
 - **Announcements are not checked by any acceptance test** (for example `p.order.announceReady`, `w.con.back`, `t.queue.announce`). Cover with a screen reader check by QA, or ask me to add assertions on the live region.

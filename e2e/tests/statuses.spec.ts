@@ -1,5 +1,5 @@
 /** US-07 the phone follows, US-10 the crew moves an order on. */
-import { customer } from '../support/data.ts';
+import { customer, pickupCustomer } from '../support/data.ts';
 import { expect, newTablet, test } from '../support/fixtures.ts';
 import { controlLink } from '../support/network.ts';
 import { placeOrder } from '../support/phone.ts';
@@ -58,7 +58,7 @@ test('US-10.2: a picked up order reaches the tablet with only the last 4 digits'
         .then((t) => data.push(t))
         .catch(() => {});
   });
-  const who = customer();
+  const who = pickupCustomer();
   const { number } = await placeOrder(phone, who);
   const full = new RegExp(`212\\D{0,3}555\\D?${who.last4}`);
   await tablet.reload();

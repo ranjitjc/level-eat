@@ -16,7 +16,20 @@ const FIRST = ['Testa', 'Samplio', 'Mockwell', 'Fixtura', 'Demory', 'Trialle'];
 
 /** A name no other test uses, so its order can be picked out of the queue. */
 export function customer(): Customer {
-  const n = Math.floor(Math.random() * 100);
+  // 0100 to 0198. 0199 is left out: it belongs to pickupCustomer().
+  return withNumber(Math.floor(Math.random() * 99));
+}
+
+/**
+ * A customer whose phone number customer() never gives. For US-10.2, which checks that the full
+ * number is nowhere in the tablet's data once picked up: another open order with the same number
+ * would rightly send it. Only that test may use this.
+ */
+export function pickupCustomer(): Customer {
+  return withNumber(99);
+}
+
+function withNumber(n: number): Customer {
   const last4 = `01${String(n).padStart(2, '0')}`;
   const tag = Math.random().toString(36).slice(2, 7);
   return {
