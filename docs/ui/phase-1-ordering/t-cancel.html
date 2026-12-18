@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T-CANCEL: cancel an order (LEVEL eat preview)</title>
+<link rel="stylesheet" href="../../design-system/tokens.css"><link rel="stylesheet" href="preview.css"><script src="theme.js"></script></head>
+<body><div class="doc">
+<header>
+<p><a href="index.html">All screens</a></p>
+<h1>T-CANCEL: reason and confirm</h1>
+<p>Crew tablet dialog. From <code>flow/05-tablet-states.md</code>, <code>07-tablet-copy.md</code> and <code>contract/01-statuses.md</code>. Design system 0.1.1.</p>
+<p>No reason preselected; focus starts on the first. The dialog is never taller than the screen; it scrolls inside.</p>
+<div class="themes" role="group" aria-label="Preview theme"></div>
+</header>
+<div class="frames">
+
+<figure class="full" id="open"><figcaption>Open</figcaption><div class="tb"><header class="le-topbar" inert><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main inert><h1>Orders (4)</h1></main><div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t1" aria-describedby="b1"><h3 id="t1">Cancel order 16?</h3><p id="b1">Dev will see the reason you choose. You can't undo this.</p>
+<fieldset class="le-choice"><legend>Reason</legend><label><input type="radio" name="a"><span>Out of an ingredient</span></label><label><input type="radio" name="a"><span>Customer asked</span></label><label><input type="radio" name="a"><span>Not collected</span></label><label><input type="radio" name="a"><span>Store closing</span></label><label><input type="radio" name="a"><span>Other</span></label></fieldset>
+<div class="btns"><button type="button" class="rs-btn rs-btn--lg">Keep order</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg">Cancel this order</button></div></div></div></div></figure>
+
+<figure class="full" id="no-reason"><figcaption>Confirm without a reason (Espresso)</figcaption><div class="tb" data-theme="dark"><div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t2" aria-describedby="b2"><h3 id="t2">Cancel order 16?</h3><p id="b2">Dev will see the reason you choose. You can't undo this.</p>
+<fieldset class="le-choice" aria-describedby="e2"><legend>Reason</legend><p class="err" id="e2">Choose a reason.</p><label><input type="radio" name="b"><span>Out of an ingredient</span></label><label><input type="radio" name="b"><span>Customer asked</span></label><label><input type="radio" name="b"><span>Not collected</span></label><label><input type="radio" name="b"><span>Store closing</span></label><label><input type="radio" name="b"><span>Other</span></label></fieldset>
+<div class="btns"><button type="button" class="rs-btn rs-btn--lg">Keep order</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg">Cancel this order</button></div></div></div></div></figure>
+
+<figure class="full" id="saving"><figcaption>Saving: locked</figcaption><div class="tb"><div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t3" aria-describedby="b3"><h3 id="t3">Cancel order 16?</h3><p id="b3">Dev will see the reason you choose. You can't undo this.</p>
+<fieldset class="le-choice" disabled><legend>Reason</legend><label><input type="radio" name="c" checked><span>Out of an ingredient</span></label><label><input type="radio" name="c"><span>Customer asked</span></label><label><input type="radio" name="c"><span>Not collected</span></label><label><input type="radio" name="c"><span>Store closing</span></label><label><input type="radio" name="c"><span>Other</span></label></fieldset>
+<div class="btns"><button type="button" class="rs-btn rs-btn--lg" aria-disabled="true">Keep order</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg" aria-disabled="true" aria-busy="true">Saving</button></div></div></div></div></figure>
+
+<figure class="full" id="failed"><figcaption>Failure: stays open, reason kept</figcaption><div class="tb"><div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t4" aria-describedby="b4"><h3 id="t4">Cancel order 16?</h3><p id="b4">Dev will see the reason you choose. You can't undo this.</p>
+<fieldset class="le-choice"><legend>Reason</legend><label><input type="radio" name="d" checked><span>Out of an ingredient</span></label><label><input type="radio" name="d"><span>Customer asked</span></label><label><input type="radio" name="d"><span>Not collected</span></label><label><input type="radio" name="d"><span>Store closing</span></label><label><input type="radio" name="d"><span>Other</span></label></fieldset>
+<div class="rs-alert rs-alert--danger" role="alert"><i></i><div><p>That didn't save. Try again.</p></div></div><div class="btns"><button type="button" class="rs-btn rs-btn--lg">Keep order</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg">Cancel this order</button></div></div></div></div></figure>
+
+<figure class="full" id="unsure"><figcaption>Not confirmed: stays open, reason kept</figcaption><div class="tb"><div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t5" aria-describedby="b5"><h3 id="t5">Cancel order 16?</h3><p id="b5">Dev will see the reason you choose. You can't undo this.</p>
+<fieldset class="le-choice"><legend>Reason</legend><label><input type="radio" name="e"><span>Out of an ingredient</span></label><label><input type="radio" name="e" checked><span>Customer asked</span></label><label><input type="radio" name="e"><span>Not collected</span></label><label><input type="radio" name="e"><span>Store closing</span></label><label><input type="radio" name="e"><span>Other</span></label></fieldset>
+<div class="rs-alert rs-alert--warning"><i></i><div><p>We couldn't confirm that. Check what's on screen, then try again if needed.</p></div></div><div class="btns"><button type="button" class="rs-btn rs-btn--lg">Keep order</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg">Cancel this order</button></div></div></div></div></figure>
+
+<figure class="full" id="offline"><figcaption>Offline: confirm off</figcaption><div class="tb"><div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t6" aria-describedby="b6"><h3 id="t6">Cancel order 16?</h3><p id="b6">Dev will see the reason you choose. You can't undo this.</p>
+<fieldset class="le-choice"><legend>Reason</legend><label><input type="radio" name="f" checked><span>Out of an ingredient</span></label><label><input type="radio" name="f"><span>Customer asked</span></label><label><input type="radio" name="f"><span>Not collected</span></label><label><input type="radio" name="f"><span>Store closing</span></label><label><input type="radio" name="f"><span>Other</span></label></fieldset>
+<div class="rs-alert rs-alert--warning" id="r6"><i></i><div><p>You're offline. What you see may be out of date.</p></div></div><div class="btns"><button type="button" class="rs-btn rs-btn--lg">Keep order</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg" aria-disabled="true" aria-describedby="r6">Cancel this order</button></div></div></div></div></figure>
+
+<figure class="full" id="reconnecting"><figcaption>Reconnecting: confirm off</figcaption><div class="tb"><div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t7" aria-describedby="b7"><h3 id="t7">Cancel order 16?</h3><p id="b7">Dev will see the reason you choose. You can't undo this.</p>
+<fieldset class="le-choice"><legend>Reason</legend><label><input type="radio" name="g" checked><span>Out of an ingredient</span></label><label><input type="radio" name="g"><span>Customer asked</span></label><label><input type="radio" name="g"><span>Not collected</span></label><label><input type="radio" name="g"><span>Store closing</span></label><label><input type="radio" name="g"><span>Other</span></label></fieldset>
+<div class="rs-alert" id="r7"><i></i><div><p>Reconnecting. What you see may be out of date.</p></div></div><div class="btns"><button type="button" class="rs-btn rs-btn--lg">Keep order</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg" aria-disabled="true" aria-describedby="r7">Cancel this order</button></div></div></div></div></figure>
+
+</div>
+<p>Success closes the dialog and shows <a href="t-queue.html#moved">"Order 15 cancelled."</a>; a stale order closes it and shows the stale notice.</p>
+</div></body></html>

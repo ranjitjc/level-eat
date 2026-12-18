@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T-SETUP: first run (LEVEL eat preview)</title>
+<link rel="stylesheet" href="../../design-system/tokens.css"><link rel="stylesheet" href="preview.css"><script src="theme.js"></script></head>
+<body><div class="doc">
+<header>
+<p><a href="index.html">All screens</a></p>
+<h1>T-SETUP: set up this store</h1>
+<p>Crew tablet, landscape. From <code>flow/05-tablet-states.md</code>, <code>07-tablet-copy.md</code> and ADR 0004. Design system 0.1.1.</p>
+<p>Saving the PIN signs the manager in and opens the queue. "Go to sign in" (a secondary button) is on every state once the store check has finished, and is off only while saving.</p>
+<p class="pend"><b>Pending owner decision (tap or type at sign-in):</b> the success notice's second line, "Your sign-in name is priya.", belongs to the typed version only.</p><div class="themes" role="group" aria-label="Preview theme"></div>
+</header>
+<div class="frames">
+
+<figure class="full" id="default"><figcaption>Default (1280 x 800)</figcaption><div class="tb"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col">
+<h1>Set up this store</h1>
+<form>
+<div class="rs-field"><label for="a-c">Setup code</label><input class="rs-input" id="a-c" autocomplete="off" autocapitalize="off" aria-describedby="a-h"><p class="hint" id="a-h">The one-time code from the person who installed the system.</p></div>
+<div class="rs-field"><label for="a-p">Choose a 4-digit PIN</label><input class="rs-input" id="a-p" type="password" inputmode="numeric" maxlength="4"></div>
+<div class="rs-field"><label for="a-q">Enter the PIN again</label><input class="rs-input" id="a-q" type="password" inputmode="numeric" maxlength="4"></div>
+<button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Save PIN</button>
+<button type="button" class="rs-btn rs-btn--lg rs-btn--block">Go to sign in</button>
+</form></main></div></figure>
+
+<figure class="full" id="fields"><figcaption>Empty code, PIN not 4 digits (Espresso)</figcaption><div class="tb short" data-theme="dark"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col">
+<h1>Set up this store</h1><form>
+<div class="rs-field"><label for="b-c">Setup code</label><input class="rs-input" id="b-c" aria-invalid="true" aria-describedby="b-h b-e"><p class="hint" id="b-h">The one-time code from the person who installed the system.</p><p class="err" id="b-e">Enter the setup code.</p></div>
+<div class="rs-field"><label for="b-p">Choose a 4-digit PIN</label><input class="rs-input" id="b-p" type="password" value="12" aria-invalid="true" aria-describedby="b-pe"><p class="err" id="b-pe">Enter 4 digits.</p></div>
+<div class="rs-field"><label for="b-q">Enter the PIN again</label><input class="rs-input" id="b-q" type="password"></div>
+<button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Save PIN</button>
+<button type="button" class="rs-btn rs-btn--lg rs-btn--block">Go to sign in</button></form></main></div></figure>
+
+<figure class="full" id="mismatch"><figcaption>PINs differ: PIN fields emptied</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col">
+<h1>Set up this store</h1><form>
+<div class="rs-field"><label for="c-c">Setup code</label><input class="rs-input" id="c-c" value="SAMPLE-CODE" aria-describedby="c-h"><p class="hint" id="c-h">The one-time code from the person who installed the system.</p></div>
+<div class="rs-field"><label for="c-p">Choose a 4-digit PIN</label><input class="rs-input" id="c-p" type="password" aria-invalid="true" aria-describedby="c-e"><p class="err" id="c-e">The PINs don't match. Enter them again.</p></div>
+<div class="rs-field"><label for="c-q">Enter the PIN again</label><input class="rs-input" id="c-q" type="password"></div>
+<button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Save PIN</button>
+<button type="button" class="rs-btn rs-btn--lg rs-btn--block">Go to sign in</button></form></main></div></figure>
+
+<figure class="full" id="wrong-code"><figcaption>Wrong code: code kept</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col">
+<h1>Set up this store</h1><form>
+<div class="rs-field"><label for="d-c">Setup code</label><input class="rs-input" id="d-c" value="SAMPLE-C0DE" aria-invalid="true" aria-describedby="d-h d-e"><p class="hint" id="d-h">The one-time code from the person who installed the system.</p><p class="err" id="d-e">That setup code isn't right. Check it and try again.</p></div>
+<div class="rs-field"><label for="d-p">Choose a 4-digit PIN</label><input class="rs-input" id="d-p" type="password" value="0000"></div>
+<div class="rs-field"><label for="d-q">Enter the PIN again</label><input class="rs-input" id="d-q" type="password" value="0000"></div>
+<button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Save PIN</button>
+<button type="button" class="rs-btn rs-btn--lg rs-btn--block">Go to sign in</button></form></main></div></figure>
+
+<figure class="full" id="expired-code"><figcaption>Expired code: entries kept</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col">
+<h1>Set up this store</h1><form>
+<div class="rs-field"><label for="f-c">Setup code</label><input class="rs-input" id="f-c" value="SAMPLE-CODE" aria-invalid="true" aria-describedby="f-h f-e"><p class="hint" id="f-h">The one-time code from the person who installed the system.</p><p class="err" id="f-e">That setup code has expired. Ask the person who installed the system for a new one.</p></div>
+<div class="rs-field"><label for="f-p">Choose a 4-digit PIN</label><input class="rs-input" id="f-p" type="password" value="0000"></div>
+<div class="rs-field"><label for="f-q">Enter the PIN again</label><input class="rs-input" id="f-q" type="password" value="0000"></div>
+<button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Save PIN</button>
+<button type="button" class="rs-btn rs-btn--lg rs-btn--block">Go to sign in</button></form></main></div></figure>
+
+<figure class="full" id="done"><figcaption>Already set up</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col"><h1>Set up this store</h1><div class="rs-alert"><i></i><div><p>This store is already set up. Sign in with your PIN.</p><button type="button" class="rs-btn">Go to sign in</button></div></div></main></div></figure>
+
+<figure class="full" id="rate"><figcaption>Too many tries: Save off, entries kept</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col"><h1>Set up this store</h1><div class="rs-alert rs-alert--warning"><i></i><div><p id="r-w">Too many tries. Wait a moment, then try again.</p></div></div><form>
+<div class="rs-field"><label for="g-c">Setup code</label><input class="rs-input" id="g-c" value="SAMPLE-CODE"></div>
+<div class="rs-field"><label for="g-p">Choose a 4-digit PIN</label><input class="rs-input" id="g-p" type="password" value="0000"></div>
+<div class="rs-field"><label for="g-q">Enter the PIN again</label><input class="rs-input" id="g-q" type="password" value="0000"></div>
+<button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-w">Save PIN</button>
+<button type="button" class="rs-btn rs-btn--lg rs-btn--block">Go to sign in</button></form></main></div></figure>
+
+<figure class="full" id="saving"><figcaption>Saving: everything locked</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col"><h1>Set up this store</h1><form>
+<div class="rs-field"><label for="e-c">Setup code</label><input class="rs-input" id="e-c" value="SAMPLE-CODE" readonly></div>
+<div class="rs-field"><label for="e-p">Choose a 4-digit PIN</label><input class="rs-input" id="e-p" type="password" value="0000" readonly></div>
+<div class="rs-field"><label for="e-q">Enter the PIN again</label><input class="rs-input" id="e-q" type="password" value="0000" readonly></div>
+<button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-busy="true">Saving your PIN</button>
+<button type="button" class="rs-btn rs-btn--lg rs-btn--block" aria-disabled="true">Go to sign in</button></form></main></div></figure>
+
+<figure class="full" id="unsure"><figcaption>No reply in 10 seconds: entries kept</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col"><h1>Set up this store</h1><div class="rs-alert rs-alert--warning"><i></i><div><p>We couldn't confirm that. Tap Save PIN again.</p></div></div><form>
+<div class="rs-field"><label for="h-c">Setup code</label><input class="rs-input" id="h-c" value="SAMPLE-CODE"></div>
+<div class="rs-field"><label for="h-p">Choose a 4-digit PIN</label><input class="rs-input" id="h-p" type="password" value="0000"></div>
+<div class="rs-field"><label for="h-q">Enter the PIN again</label><input class="rs-input" id="h-q" type="password" value="0000"></div>
+<button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Save PIN</button>
+<button type="button" class="rs-btn rs-btn--lg rs-btn--block">Go to sign in</button></form></main></div></figure>
+
+<figure class="full" id="offline"><figcaption>Offline: Save off (reason is the banner)</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col"><div class="rs-alert rs-alert--warning" id="r-off"><i></i><div><p>You're offline. What you see may be out of date.</p></div></div><h1>Set up this store</h1><form>
+<div class="rs-field"><label for="i-c">Setup code</label><input class="rs-input" id="i-c" value="SAMPLE-CODE"></div>
+<div class="rs-field"><label for="i-p">Choose a 4-digit PIN</label><input class="rs-input" id="i-p" type="password" value="0000"></div>
+<div class="rs-field"><label for="i-q">Enter the PIN again</label><input class="rs-input" id="i-q" type="password" value="0000"></div>
+<button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-off">Save PIN</button>
+<button type="button" class="rs-btn rs-btn--lg rs-btn--block">Go to sign in</button></form></main></div></figure>
+
+<figure class="full" id="reconnecting"><figcaption>Reconnecting: Save off</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col"><div class="rs-alert" id="r-rec"><i></i><div><p>Reconnecting. What you see may be out of date.</p></div></div><h1>Set up this store</h1><form>
+<div class="rs-field"><label for="j-c">Setup code</label><input class="rs-input" id="j-c" value="SAMPLE-CODE"></div>
+<div class="rs-field"><label for="j-p">Choose a 4-digit PIN</label><input class="rs-input" id="j-p" type="password" value="0000"></div>
+<div class="rs-field"><label for="j-q">Enter the PIN again</label><input class="rs-input" id="j-q" type="password" value="0000"></div>
+<button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-rec">Save PIN</button>
+<button type="button" class="rs-btn rs-btn--lg rs-btn--block">Go to sign in</button></form></main></div></figure>
+
+<figure class="full" id="loading"><figcaption>Loading</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col"><p class="muted">Loading</p></main></div></figure>
+
+<figure class="full" id="load-error"><figcaption>Load error</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main class="col"><div class="rs-alert rs-alert--danger"><i></i><div><p>We couldn't load this. Check the connection and try again.</p><button type="button" class="rs-btn">Try again</button></div></div></main></div></figure>
+
+<figure class="full" id="success"><figcaption>Success: the queue, signed in. With typed names (pending), the notice stays until the manager leaves the queue</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span><nav><a class="tab" href="t-queue.html" aria-current="page">Orders (0)</a><a class="tab" href="t-soldout.html">Sold out (0)</a></nav><span>Priya</span><button type="button" class="rs-btn rs-btn--quiet">Sign out</button></header><main><div class="rs-alert rs-alert--success"><i></i><div><p>Your PIN is saved.</p><span>Your sign-in name is priya.</span></div></div><h1>Orders (0)</h1><div class="center"><h3>No open orders. New orders show up here.</h3></div></main></div></figure>
+
+</div></div></body></html>

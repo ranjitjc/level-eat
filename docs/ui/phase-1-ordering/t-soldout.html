@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T-SOLDOUT: sold out (LEVEL eat preview)</title>
+<link rel="stylesheet" href="../../design-system/tokens.css"><link rel="stylesheet" href="preview.css"><script src="theme.js"></script></head>
+<body><div class="doc">
+<header>
+<p><a href="index.html">All screens</a></p>
+<h1>T-SOLDOUT: items and ingredients</h1>
+<p>Crew tablet. From <code>flow/05-tablet-states.md</code> and <code>07-tablet-copy.md</code>. Design system 0.1.1. Sample menu is made up. No confirm; the button reverses itself.</p>
+<p>Categories and option groups are <code>h3</code> under "Items" and "Ingredients". Each button's accessible name adds the row's name.</p>
+<div class="themes" role="group" aria-label="Preview theme"></div>
+</header>
+<div class="frames">
+
+<figure class="full" id="some"><figcaption>Some sold out, with the implied case</figcaption><div class="tb"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span><nav><a class="tab" href="t-queue.html">Orders (4)</a><a class="tab" href="#some" aria-current="page">Sold out (2)</a></nav><span>Priya</span><button type="button" class="rs-btn rs-btn--quiet">Sign out</button></header><main>
+<h1>Sold out</h1><p>2 sold out</p>
+<h2>Items</h2><h3>Sides</h3><ul class="rs-list">
+<li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Rosemary fries</span></span><span class="rs-list__trailing"><span class="rs-badge rs-badge--lg">Sold out</span><button type="button" class="rs-btn" aria-label="Put back on menu: Rosemary fries">Put back on menu</button></span></li>
+<li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Side salad</span></span><button type="button" class="rs-btn" aria-label="Mark sold out: Side salad">Mark sold out</button></li></ul>
+<h3>Build your own</h3><ul class="rs-list">
+<li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Slow-roasted brisket and pickled red cabbage melt</span><span class="rs-list__meta">Phones show this as sold out: no bread left.</span></span><button type="button" class="rs-btn" aria-label="Mark sold out: Slow-roasted brisket and pickled red cabbage melt">Mark sold out</button></li></ul>
+<h2>Ingredients</h2><h3>Protein</h3><ul class="rs-list">
+<li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Falafel</span><span class="rs-list__meta">In 2 items</span></span><span class="rs-list__trailing"><span class="rs-badge rs-badge--lg">Sold out</span><button type="button" class="rs-btn" aria-label="Put back on menu: Falafel">Put back on menu</button></span></li>
+<li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Braised beef</span><span class="rs-list__meta">In 1 item</span></span><button type="button" class="rs-btn" aria-label="Mark sold out: Braised beef">Mark sold out</button></li></ul>
+</main></div></figure>
+
+<figure class="full" id="none"><figcaption>Nothing sold out (default)</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span><nav><a class="tab" href="t-queue.html">Orders (4)</a><a class="tab" href="#none" aria-current="page">Sold out (0)</a></nav><span>Priya</span><button type="button" class="rs-btn rs-btn--quiet">Sign out</button></header><main><h1>Sold out</h1><p>Everything is on the menu.</p><h2>Items</h2><ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Side salad</span></span><button type="button" class="rs-btn">Mark sold out</button></li></ul><h2>Ingredients</h2><ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Falafel</span><span class="rs-list__meta">In 2 items</span></span><button type="button" class="rs-btn">Mark sold out</button></li></ul></main></div></figure>
+
+<figure class="full" id="saving"><figcaption>Saving one row; success notices; new order arrives (Espresso)</figcaption><div class="tb short" data-theme="dark"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span><nav><a class="tab" href="t-queue.html">Orders (5)</a><a class="tab" href="#saving" aria-current="page">Sold out (1)</a></nav><span>Priya</span><button type="button" class="rs-btn rs-btn--quiet">Sign out</button></header><main><h1>Sold out</h1>
+<div class="rs-alert rs-alert--success"><i></i><div><p>Side salad is now sold out.</p></div></div><div class="rs-alert rs-alert--success"><i></i><div><p>Rosemary fries is back on the menu.</p></div></div>
+<p>1 sold out</p><ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Side salad</span></span><span class="rs-list__trailing"><span class="rs-badge rs-badge--lg">Sold out</span><button type="button" class="rs-btn">Put back on menu</button></span></li><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Lemonade</span></span><button type="button" class="rs-btn" aria-disabled="true" aria-busy="true">Saving</button></li></ul></main></div></figure>
+
+<figure class="full" id="failed"><figcaption>Failure and not confirmed: row unchanged</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span><nav><a class="tab" href="t-queue.html">Orders (4)</a><a class="tab" href="#failed" aria-current="page">Sold out (0)</a></nav></header><main><h1>Sold out</h1><ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Side salad</span></span><button type="button" class="rs-btn">Mark sold out</button><div class="rs-alert rs-alert--danger" role="alert" style="width:100%"><i></i><div><p>That didn't save. Try again.</p></div></div></li><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Lemonade</span></span><button type="button" class="rs-btn">Mark sold out</button><div class="rs-alert rs-alert--warning" style="width:100%"><i></i><div><p>We couldn't confirm that. Check what's on screen, then try again if needed.</p></div></div></li></ul></main></div></figure>
+
+<figure class="full" id="offline"><figcaption>Offline: buttons off</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span><nav><a class="tab" href="t-queue.html">Orders (4)</a><a class="tab" href="#offline" aria-current="page">Sold out (0)</a></nav></header><main><div class="rs-alert rs-alert--warning" id="r-off"><i></i><div><p>You're offline. What you see may be out of date.</p></div></div><h1>Sold out</h1><ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Side salad</span></span><button type="button" class="rs-btn" aria-disabled="true" aria-describedby="r-off">Mark sold out</button></li></ul></main></div></figure>
+
+<figure class="full" id="reconnecting"><figcaption>Reconnecting: buttons off</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span><nav><a class="tab" href="t-queue.html">Orders (4)</a><a class="tab" href="#reconnecting" aria-current="page">Sold out (0)</a></nav></header><main><div class="rs-alert" id="r-rec"><i></i><div><p>Reconnecting. What you see may be out of date.</p></div></div><h1>Sold out</h1><ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">Side salad</span></span><button type="button" class="rs-btn" aria-disabled="true" aria-describedby="r-rec">Mark sold out</button></li></ul></main></div></figure>
+
+<figure class="full" id="loading"><figcaption>First load</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main><p class="center muted">Loading the menu</p></main></div></figure>
+<figure class="full" id="error"><figcaption>Load error</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main><div class="rs-alert rs-alert--danger"><i></i><div><p>We couldn't load this. Check the connection and try again.</p><button type="button" class="rs-btn">Try again</button></div></div></main></div></figure>
+<figure class="full" id="empty"><figcaption>Empty: no menu data</figcaption><div class="tb short"><header class="le-topbar"><span class="wm" role="img" aria-label="LEVEL eat"></span></header><main><h1>Sold out</h1><div class="center"><h3>There's no menu yet.</h3><button type="button" class="rs-btn">Try again</button></div></main></div></figure>
+
+</div></div></body></html>

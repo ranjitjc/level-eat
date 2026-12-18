@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P-PAY: payment (LEVEL eat preview)</title>
+<link rel="stylesheet" href="../../design-system/tokens.css"><link rel="stylesheet" href="preview.css"><script src="theme.js"></script></head>
+<body><div class="doc">
+<header>
+<p><a href="index.html">All screens</a></p>
+<h1>P-PAY: payment</h1>
+<p>Phase 1 ordering, phone. From <code>flow/04-phone-states.md</code>, <code>06-phone-copy.md</code> and <code>contract/03-wording.md</code>. Design system 0.1.1. Sample data is made up.</p>
+<p class="pend"><b>Open (UXQ2, UXQ3):</b> the test-checkout note and privacy line are shown as UX recommends.</p>
+<p>Card security hint is one string (<code>p.pay.cvc.hint</code>). Pay is tied to the form although it sits in the bottom bar.</p>
+<div class="themes" role="group" aria-label="Preview theme"></div>
+</header>
+<div class="frames">
+
+<figure id="default"><figcaption>Default</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to your order</button></header><main>
+<h1>Payment</h1>
+<ul class="rs-list"><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+<p>Pickup at the counter, as soon as it's ready.</p>
+<div class="rs-field"><label for="a-n">First name</label><input class="rs-input" id="a-n" autocomplete="given-name"></div>
+<div class="rs-field"><label for="a-p">Mobile number</label><input class="rs-input" id="a-p" type="tel" autocomplete="tel-national" aria-describedby="a-ph"><p class="hint" id="a-ph">The store uses your number for this order only. We delete it within 90 days.</p></div>
+<div class="rs-alert"><i></i><div><p>Test checkout. No money is taken. Don't enter a real card.</p></div></div>
+<div class="rs-field"><label for="a-c">Card number</label><input class="rs-input" id="a-c" inputmode="numeric" autocomplete="cc-number"></div>
+<div class="rs-field"><label for="a-e">Expiry date (MM/YY)</label><input class="rs-input" id="a-e" inputmode="numeric" autocomplete="cc-exp"></div>
+<div class="rs-field"><label for="a-v">Security code</label><input class="rs-input" id="a-v" inputmode="numeric" autocomplete="cc-csc" aria-describedby="a-vh"><p class="hint" id="a-vh">3 digits on the back of your card</p></div>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Pay $13.07</button></div></div></div></figure>
+
+<figure id="errors"><figcaption>Field errors (focus on the first; typed values kept). Espresso</figcaption><div class="ph" data-theme="dark"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to your order</button></header><main>
+<h1>Payment</h1>
+<div class="rs-field"><label for="b-n">First name</label><input class="rs-input" id="b-n" aria-invalid="true" aria-describedby="b-ne"><p class="err" id="b-ne">Enter your first name.</p></div>
+<div class="rs-field"><label for="b-p">Mobile number</label><input class="rs-input" id="b-p" value="212 555 01" aria-invalid="true" aria-describedby="b-ph b-pe"><p class="hint" id="b-ph">The store uses your number for this order only. We delete it within 90 days.</p><p class="err" id="b-pe">Enter a US mobile number with 10 digits.</p></div>
+<div class="rs-field"><label for="b-c">Card number</label><input class="rs-input" id="b-c" value="4242 4242" aria-invalid="true" aria-describedby="b-ce"><p class="err" id="b-ce">Enter a card number with 16 digits.</p></div>
+<div class="rs-field"><label for="b-e">Expiry date (MM/YY)</label><input class="rs-input" id="b-e" value="13/29" aria-invalid="true" aria-describedby="b-ee"><p class="err" id="b-ee">Enter the expiry date as MM/YY, like 08/29.</p></div>
+<div class="rs-field"><label for="b-v">Security code</label><input class="rs-input" id="b-v" value="12" aria-invalid="true" aria-describedby="b-vh b-ve"><p class="hint" id="b-vh">3 digits on the back of your card</p><p class="err" id="b-ve">Enter the 3-digit security code.</p></div>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Pay $13.07</button></div></div></div></figure>
+
+<figure id="server-field"><figcaption>Other field errors: name too long, card expired (also the server rejecting a field)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to your order</button></header><main>
+<h1>Payment</h1>
+<div class="rs-field"><label for="c-n">First name</label><input class="rs-input" id="c-n" value="Anastasia-Wilhelmina Featherstonehaugh-Smith" aria-invalid="true" aria-describedby="c-ne"><p class="err" id="c-ne">Use 40 characters or fewer.</p></div>
+<div class="rs-field"><label for="c-e">Expiry date (MM/YY)</label><input class="rs-input" id="c-e" value="01/24" aria-invalid="true" aria-describedby="c-ee"><p class="err" id="c-ee">This card has expired. Use another card.</p></div>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Pay $13.07</button></div></div></div></figure>
+
+<figure id="flag"><figcaption>A cart line gets flagged</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to your order</button></header><main><h1>Payment</h1><ul class="rs-list"><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul></main><div class="bar"><div><p class="reason" id="r-f">Fix the sold-out items to continue.</p><button type="button" class="rs-btn">Back to your order</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-f">Pay $13.07</button></div></div></div></figure>
+
+<figure id="total-changed"><figcaption>Total changes before Pay</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to your order</button></header><main><h1>Payment</h1><ul class="rs-list"><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.61</span></li></ul>
+<div class="rs-field"><label for="d-n">First name</label><input class="rs-input" id="d-n" value="Maya"></div>
+<div class="rs-alert rs-alert--warning"><i></i><div><p>Your total changed to $13.61.</p></div></div></main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Pay $13.61</button></div></div></div></figure>
+
+<figure id="offline"><figcaption>Offline: Pay off with reason</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to your order</button></header><main><div class="rs-alert rs-alert--warning"><i></i><div><p>You're offline. What you see may be out of date.</p></div></div><h1>Payment</h1><div class="rs-field"><label for="e-n">First name</label><input class="rs-input" id="e-n" value="Maya"></div></main><div class="bar"><div><p class="reason" id="r-o">You can pay once you're connected.</p><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-o">Pay $13.07</button></div></div></div></figure>
+
+<figure id="reconnecting"><figcaption>Reconnecting: Pay off with reason</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to your order</button></header><main><div class="rs-alert"><i></i><div><p>Reconnecting. What you see may be out of date.</p></div></div><h1>Payment</h1><div class="rs-field"><label for="f-n">First name</label><input class="rs-input" id="f-n" value="Maya"></div></main><div class="bar"><div><p class="reason" id="r-r">You can pay once you're connected.</p><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-describedby="r-r">Pay $13.07</button></div></div></div></figure>
+
+<figure id="placing"><figcaption>Placing: button and fields locked</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to your order</button></header><main><h1>Payment</h1>
+<div class="rs-field"><label for="g-n">First name</label><input class="rs-input" id="g-n" value="Maya" readonly></div>
+<div class="rs-field"><label for="g-p">Mobile number</label><input class="rs-input" id="g-p" value="(212) 555-0147" readonly></div>
+<div class="rs-field"><label for="g-c">Card number</label><input class="rs-input" id="g-c" value="4242 4242 4242 4242" readonly></div>
+<div class="rs-field"><label for="g-e">Expiry date (MM/YY)</label><input class="rs-input" id="g-e" value="08/29" readonly></div>
+<div class="rs-field"><label for="g-v">Security code</label><input class="rs-input" id="g-v" value="123" readonly></div>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block" aria-disabled="true" aria-busy="true">Placing your order</button></div></div></div></figure>
+
+<figure id="declined"><figcaption>Declined: card fields empty, rest kept, focus on notice</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to your order</button></header><main><h1>Payment</h1>
+<div class="rs-field"><label for="h-n">First name</label><input class="rs-input" id="h-n" value="Maya"></div>
+<div class="rs-field"><label for="h-p">Mobile number</label><input class="rs-input" id="h-p" value="(212) 555-0147"></div>
+<div class="rs-field"><label for="h-c">Card number</label><input class="rs-input" id="h-c"></div>
+<div class="rs-field"><label for="h-e">Expiry date (MM/YY)</label><input class="rs-input" id="h-e"></div>
+<div class="rs-field"><label for="h-v">Security code</label><input class="rs-input" id="h-v"></div>
+<div class="rs-alert rs-alert--danger" tabindex="-1" role="alert"><i></i><div><p>Your card was declined. You haven't been charged. Try another card.</p></div></div>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Pay $13.07</button></div></div></div></figure>
+
+<figure id="price"><figcaption>Price changed (reply)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to your order</button></header><main><h1>Payment</h1><ul class="rs-list"><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.61</span></li></ul><div class="rs-alert rs-alert--warning"><i></i><div><p>Prices changed. Your total was $13.07 and is now $13.61. You haven't been charged.</p></div></div></main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Pay $13.61</button></div></div></div></figure>
+
+<figure id="closed"><figcaption>Store closed (cart kept)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to your order</button></header><main><h1>Payment</h1><div class="rs-alert rs-alert--warning"><i></i><div><p>The store isn't taking orders right now. You haven't been charged.</p><button type="button" class="rs-btn">Back to menu</button></div></div></main></div></figure>
+
+</div>
+<p>No clear reply opens <a href="p-unsure.html">P-UNSURE</a>; an accepted order opens <a href="p-order.html">P-ORDER</a>. Neither has its own view here.</p>
+</div></body></html>

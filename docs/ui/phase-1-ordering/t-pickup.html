@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T-PICKUP: confirm pickup (LEVEL eat preview)</title>
+<link rel="stylesheet" href="../../design-system/tokens.css"><link rel="stylesheet" href="preview.css"><script src="theme.js"></script></head>
+<body><div class="doc">
+<header>
+<p><a href="index.html">All screens</a></p>
+<h1>T-PICKUP: confirm pickup</h1>
+<p>Crew tablet dialog over the queue. From <code>flow/05-tablet-states.md</code> and <code>07-tablet-copy.md</code>. Design system 0.1.1.</p>
+<p>Focus starts on "Keep as ready"; Escape keeps; a tap on the dimmed area does nothing.</p>
+<div class="themes" role="group" aria-label="Preview theme"></div>
+</header>
+<div class="frames">
+
+<figure class="full" id="open"><figcaption>Open</figcaption><div class="tb"><header class="le-topbar" inert><span class="wm" role="img" aria-label="LEVEL eat"></span><nav><a class="tab" aria-current="page">Orders (4)</a><a class="tab">Sold out (2)</a></nav><span>Priya</span></header><main inert><h1>Orders (4)</h1></main>
+<div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t1" aria-describedby="b1"><h3 id="t1">Mark order 14 picked up?</h3><p id="b1">Check the customer is Maya. You can't undo this.</p><div class="btns"><button type="button" class="rs-btn rs-btn--lg">Keep as ready</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg">Yes, picked up</button></div></div></div></div></figure>
+
+<figure class="full" id="saving"><figcaption>Saving: both locked (Espresso)</figcaption><div class="tb short" data-theme="dark"><div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t2"><h3 id="t2">Mark order 14 picked up?</h3><p>Check the customer is Maya. You can't undo this.</p><div class="btns"><button type="button" class="rs-btn rs-btn--lg" aria-disabled="true">Keep as ready</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg" aria-disabled="true" aria-busy="true">Saving</button></div></div></div></div></figure>
+
+<figure class="full" id="failed"><figcaption>Failure (stays open)</figcaption><div class="tb short"><div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t3"><h3 id="t3">Mark order 15 picked up?</h3><p>Check the customer is Anastasia-Wilhelmina Featherstonehaugh. You can't undo this.</p><div class="rs-alert rs-alert--danger" role="alert"><i></i><div><p>That didn't save. Try again.</p></div></div><div class="btns"><button type="button" class="rs-btn rs-btn--lg">Keep as ready</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg">Yes, picked up</button></div></div></div></div></figure>
+
+<figure class="full" id="unsure"><figcaption>Not confirmed (stays open)</figcaption><div class="tb short"><div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t4"><h3 id="t4">Mark order 14 picked up?</h3><p>Check the customer is Maya. You can't undo this.</p><div class="rs-alert rs-alert--warning"><i></i><div><p>We couldn't confirm that. Check what's on screen, then try again if needed.</p></div></div><div class="btns"><button type="button" class="rs-btn rs-btn--lg">Keep as ready</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg">Yes, picked up</button></div></div></div></div></figure>
+
+<figure class="full" id="offline"><figcaption>Offline (or reconnecting): confirm off, keep works</figcaption><div class="tb short"><div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t5"><h3 id="t5">Mark order 14 picked up?</h3><p>Check the customer is Maya. You can't undo this.</p><div class="rs-alert rs-alert--warning" id="r5"><i></i><div><p>You're offline. What you see may be out of date.</p></div></div><div class="btns"><button type="button" class="rs-btn rs-btn--lg">Keep as ready</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg" aria-disabled="true" aria-describedby="r5">Yes, picked up</button></div></div></div></div></figure>
+
+<figure class="full" id="reconnecting"><figcaption>Reconnecting</figcaption><div class="tb short"><div class="scrim"><div class="le-dialog" role="dialog" aria-labelledby="t6"><h3 id="t6">Mark order 14 picked up?</h3><p>Check the customer is Maya. You can't undo this.</p><div class="rs-alert" id="r6"><i></i><div><p>Reconnecting. What you see may be out of date.</p></div></div><div class="btns"><button type="button" class="rs-btn rs-btn--lg">Keep as ready</button><button type="button" class="rs-btn rs-btn--primary rs-btn--lg" aria-disabled="true" aria-describedby="r6">Yes, picked up</button></div></div></div></div></figure>
+
+</div>
+<p>Success closes the dialog and shows <a href="t-queue.html#moved">"Order 14 picked up."</a>; a stale order closes it and shows the stale notice on the queue.</p>
+</div></body></html>

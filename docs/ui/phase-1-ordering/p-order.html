@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P-ORDER: order status (LEVEL eat preview)</title>
+<link rel="stylesheet" href="../../design-system/tokens.css"><link rel="stylesheet" href="preview.css"><script src="theme.js"></script></head>
+<body><div class="doc">
+<header>
+<p><a href="index.html">All screens</a></p>
+<h1>P-ORDER: order status</h1>
+<p>Phone. From <code>flow/04-phone-states.md</code>, <code>06-phone-copy.md</code> and <code>contract/</code>. Design system 0.1.1. Sample data is made up.</p>
+<p class="pend"><b>Open (UXQ4):</b> the cancelled screen says "You won't be charged for this order." as UX recommends. No cancel button. Status changes are announced without moving focus.</p><div class="themes" role="group" aria-label="Preview theme"></div>
+</header>
+<div class="frames">
+
+<figure id="received"><figcaption>Received</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1 class="number">Order 17</h1><div><span class="rs-badge rs-badge--info">Received</span></div>
+<p class="lead">We've got your order.</p>
+<ol class="le-steps"><li aria-current="step">Received</li><li>In progress</li><li>Ready</li><li>Picked up</li></ol>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">1 x Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken, Pickled onion</span></span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+<p class="hint">This order shows only in this browser. If you lose it, give your name at the counter.</p>
+</main></div></figure>
+
+<figure id="in-progress"><figcaption>In progress</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1 class="number">Order 17</h1><div><span class="rs-badge rs-badge--warning">In progress</span></div>
+<p class="lead">We're making your order.</p>
+<ol class="le-steps"><li class="done">Received</li><li aria-current="step">In progress</li><li>Ready</li><li>Picked up</li></ol>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">1 x Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken, Pickled onion</span></span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+<p class="hint">This order shows only in this browser. If you lose it, give your name at the counter.</p>
+</main></div></figure>
+
+<figure id="ready"><figcaption>Ready (Espresso)</figcaption><div class="ph" data-theme="dark"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1 class="number">Order 17</h1><div><span class="rs-badge rs-badge--success">Ready</span></div>
+<div class="rs-alert rs-alert--success"><i></i><div><p class="serif" style="font:var(--text-h3)">Your order is ready. Pick it up at the counter.</p></div></div>
+<ol class="le-steps"><li class="done">Received</li><li class="done">In progress</li><li aria-current="step">Ready</li><li>Picked up</li></ol>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">1 x Build your own sandwich</span><span class="rs-list__meta">Sourdough, Roast chicken, Pickled onion</span></span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+<p class="hint">This order shows only in this browser. If you lose it, give your name at the counter.</p>
+</main></div></figure>
+
+<figure id="picked-up"><figcaption>Picked up (final)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1 class="number">Order 17</h1><div><span class="rs-badge">Picked up</span></div>
+<p class="lead">Picked up. Enjoy your food.</p>
+<ol class="le-steps"><li class="done">Received</li><li class="done">In progress</li><li class="done">Ready</li><li class="done" aria-current="step">Picked up</li></ol>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">1 x Build your own sandwich</span></span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Start a new order</button></div></div></div></figure>
+
+<figure id="cancelled"><figcaption>Cancelled: reason and payment line; no progress steps</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main>
+<h1 class="number">Order 14</h1><div><span class="rs-badge rs-badge--danger">Cancelled</span></div>
+<div class="rs-alert rs-alert--danger"><i></i><div><p>Your order was cancelled.</p><span>We ran out of an ingredient.</span><span>You won't be charged for this order.</span></div></div>
+<ul class="rs-list"><li class="rs-list__row"><span class="rs-list__text"><span class="rs-list__title">1 x Build your own sandwich</span></span><span class="rs-list__trailing">$12.00</span></li><li class="rs-list__row total"><span class="rs-list__text">Total</span><span class="rs-list__trailing">$13.07</span></li></ul>
+</main><div class="bar"><div><button type="button" class="rs-btn rs-btn--primary rs-btn--lg rs-btn--block">Start a new order</button></div></div></div></figure>
+
+<figure id="reasons"><figcaption>The other cancel reasons (one shows at a time)</figcaption><div class="ph"><main>
+<div class="rs-alert rs-alert--danger"><i></i><div><p>Your order was cancelled.</p><span>You asked us to cancel it.</span></div></div>
+<div class="rs-alert rs-alert--danger"><i></i><div><p>Your order was cancelled.</p><span>It was not picked up.</span></div></div>
+<div class="rs-alert rs-alert--danger"><i></i><div><p>Your order was cancelled.</p><span>The store is closing.</span></div></div>
+<div class="rs-alert rs-alert--danger"><i></i><div><p>Your order was cancelled.</p><span>Ask at the counter for details.</span></div></div>
+</main></div></figure>
+
+<figure id="loading"><figcaption>Loading</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><p class="center muted">Loading your order</p></main></div></figure>
+<figure id="error"><figcaption>Load error</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><div class="rs-alert rs-alert--danger"><i></i><div><p>We couldn't load your order.</p><button type="button" class="rs-btn">Try again</button></div></div></main></div></figure>
+<figure id="offline-empty"><figcaption>Offline, nothing loaded</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><div class="rs-alert rs-alert--warning"><i></i><div><p>You're offline. Connect to see your order.</p><button type="button" class="rs-btn">Try again</button></div></div></main></div></figure>
+<figure id="offline"><figcaption>Offline, loaded: last status stays</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><div class="rs-alert rs-alert--warning"><i></i><div><p>You're offline. What you see may be out of date.</p></div></div><h1 class="number">Order 17</h1><div><span class="rs-badge rs-badge--warning">In progress</span></div><p class="lead">We're making your order.</p></main></div></figure>
+<figure id="reconnecting"><figcaption>Reconnecting</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><div class="rs-alert"><i></i><div><p>Reconnecting. What you see may be out of date.</p></div></div><h1 class="number">Order 17</h1><div><span class="rs-badge rs-badge--warning">In progress</span></div><p class="lead">We're making your order.</p></main></div></figure>
+<figure id="gone"><figcaption>Not found (menu banner removed)</figcaption><div class="ph"><header class="le-topbar"><button type="button" class="rs-btn rs-btn--quiet">Back to menu</button></header><main><div class="rs-alert"><i></i><div><p>We can't show this order any more. Ask at the counter if you need help.</p><button type="button" class="rs-btn">Back to menu</button></div></div></main></div></figure>
+
+</div></div></body></html>
