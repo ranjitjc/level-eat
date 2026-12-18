@@ -130,3 +130,15 @@ done, node 22 is default and the database is running
 ~~~text
 Remember to create a PR for every SDLC cycle
 ~~~
+
+## 18. 2026-12-18 08:49
+
+~~~text
+I would like to have 1 PR per SDLC Phase, What is the draw back on this approach?
+~~~
+
+## 19. 2026-12-18 08:50
+
+~~~text
+yes, three PRs from Phase 2, keep PR #1
+~~~

@@ -71,3 +71,4 @@ The owner's messages are in [owner-messages.md](owner-messages.md).
 | 63 | 2026-12-18 | general-purpose | Handoff note and logs | Done | docs/plan/handoff.md | [brief](agent-briefs/63-general-purpose.md) |
 | 64 | 2026-12-18 | housekeeping | Commit backend, frontend, tests before restart | Done: f666f00, 7bbefcd, f546d5a, 7d041a3, pushed | - | [brief](agent-briefs/64-housekeeping.md) |
 | 65 | 2026-12-18 | general-purpose | PR rule, handoff and logs before restart | Done in the commit that adds this row | docs/plan/handoff.md | [brief](agent-briefs/65-general-purpose.md) |
+| 66 | 2026-12-18 | general-purpose | Record PR pattern from Phase 2 | Done in the commit that adds this row | docs/plan/handoff.md | [brief](agent-briefs/66-general-purpose.md) |

@@ -16,7 +16,7 @@
 - At most two sub-agents at a time.
 - A commit per task.
 - Log every assignment with its brief (`agent-log.md`, `agent-briefs/`), and the owner's messages (`owner-messages.md`).
-- Create a PR for every SDLC cycle (owner, 18 Dec). Current reading: one PR per project phase, so Phase 1 is PR #1 and each later phase gets its own; the owner has been asked to confirm.
+- From Phase 2, three PRs per project phase, one per approval point: (1) requirements, (2) designs and architecture, (3) code, tests, review, QA and release. Each is merged by the owner when they approve that point. Phase 1 keeps the single PR #1, unmerged until the phase is done. (owner, 18 Dec)
 
 ## Next, in order
 
