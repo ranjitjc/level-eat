@@ -11,7 +11,7 @@ import {
   openCart,
 } from '../support/phone.ts';
 import { openSoldOut } from '../support/tablet.ts';
-import { cents, dollars, tax } from '../support/ui.ts';
+import { cents, dollars, shown, tax } from '../support/ui.ts';
 
 // US-01.1, FR-MENU-01: each category shows its items with names and prices in USD.
 test('US-01.1: the menu lists categories with named, priced items', async ({ phone }) => {
@@ -53,7 +53,7 @@ test('US-01.2: the seeded menu is big enough', async ({ phone, tablet }) => {
 test('US-02.1: an item with no bread is not added', async ({ phone }) => {
   await openBreadItem(phone);
   await addButton(phone).click();
-  await expect(phone.getByText('Choose a bread.')).toBeVisible();
+  await expect(shown(phone, 'Choose a bread.')).toBeVisible();
   await backToMenu(phone);
   await expect(phone.getByText(/^View your order/)).toHaveCount(0);
 });
@@ -110,8 +110,8 @@ test('US-03.4: the cart adds up several items with 8.875% tax and no tip', async
   const first = await addBreadItem(phone);
   const second = await addBreadItem(phone, { nth: 1 });
   await openCart(phone);
-  await expect(phone.getByText(first.item)).toBeVisible();
-  await expect(phone.getByText(second.item)).toBeVisible();
+  await expect(shown(phone, first.item)).toBeVisible();
+  await expect(shown(phone, second.item)).toBeVisible();
   const subtotal = first.price + second.price;
   const main = phone.getByRole('main');
   await expect(main).toContainText(new RegExp(`Subtotal\\s*\\${dollars(subtotal)}`));

@@ -15,6 +15,7 @@ import {
   signIn,
   signInHeading,
 } from '../support/tablet.ts';
+import { shown } from '../support/ui.ts';
 
 const wrong = "That name or PIN isn't right. Try again.";
 const locked = 'This account is locked. Ask the person who installed the system to reset it.';
@@ -37,17 +38,13 @@ test('US-14.1 US-14.2: first-run setup needs the code, which works once', async 
   await expect(setupHeading(second)).toBeVisible();
 
   await fillSetup(first, code === '0000000000' ? '1111111111' : '0000000000');
-  await expect(
-    first.getByText("That setup code isn't right. Check it and try again."),
-  ).toBeVisible();
+  await expect(shown(first, "That setup code isn't right. Check it and try again.")).toBeVisible();
 
   await first.reload();
   const name = await completeSetup(first, code);
 
   await fillSetup(second, code);
-  await expect(
-    second.getByText('This store is already set up. Sign in with your PIN.'),
-  ).toBeVisible();
+  await expect(shown(second, 'This store is already set up. Sign in with your PIN.')).toBeVisible();
 
   // The new account works by typed name and PIN.
   await signOut(first);
@@ -66,7 +63,7 @@ test('US-13.2: four wrong PINs, a right one, four more: not locked', async ({ ta
     await enterName(tablet, name);
     for (let i = 0; i < 4; i++) {
       await enterPin(tablet, WRONG_PIN);
-      await expect(tablet.getByText(wrong)).toBeVisible();
+      await expect(shown(tablet, wrong)).toBeVisible();
     }
     await enterPin(tablet, PIN);
     await expect(queueHeading(tablet)).toBeVisible();
@@ -83,14 +80,14 @@ test('US-13.3: five wrong PINs in a row lock the account', async ({ browser, tab
   await enterName(other, name);
   for (let i = 0; i < 4; i++) {
     await enterPin(other, WRONG_PIN);
-    await expect(other.getByText(wrong)).toBeVisible();
+    await expect(shown(other, wrong)).toBeVisible();
   }
   await enterPin(other, WRONG_PIN);
-  await expect(other.getByText(locked)).toBeVisible();
+  await expect(shown(other, locked)).toBeVisible();
   await other.getByRole('button', { name: 'Back', exact: true }).click();
   await enterName(other, name);
   await enterPin(other, PIN);
-  await expect(other.getByText(locked)).toBeVisible();
+  await expect(shown(other, locked)).toBeVisible();
   await expect(queueHeading(other)).toHaveCount(0);
 
   // FR-AUTH-10: the manager reset command repeats first-run setup. This also restores the account.

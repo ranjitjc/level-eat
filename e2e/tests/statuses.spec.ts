@@ -4,6 +4,7 @@ import { expect, newTablet, test } from '../support/fixtures.ts';
 import { controlLink } from '../support/network.ts';
 import { placeOrder } from '../support/phone.ts';
 import { orderCard, signIn } from '../support/tablet.ts';
+import { shown } from '../support/ui.ts';
 
 // US-07.1, US-10.1, US-10.6, FR-ORDER-03, 04, FR-QUEUE-06, 12, NFR-SYNC-02: one step at a time,
 // Picked up needs a confirm, and the phone shows each status within 2 seconds.
@@ -18,12 +19,12 @@ test('US-07.1 US-10.1 US-10.6: the phone follows each step, pickup is confirmed'
 
   await expect(button('Mark ready')).toHaveCount(0);
   await button('Start order').click();
-  await expect(phone.getByText("We're making your order.")).toBeVisible({ timeout: 2000 });
+  await expect(shown(phone, "We're making your order.")).toBeVisible({ timeout: 2000 });
   await expect(card).toContainText('In progress');
 
   await expect(button('Mark picked up')).toHaveCount(0);
   await button('Mark ready').click();
-  await expect(phone.getByText('Your order is ready. Pick it up at the counter.')).toBeVisible({
+  await expect(shown(phone, 'Your order is ready. Pick it up at the counter.')).toBeVisible({
     timeout: 2000,
   });
 
@@ -34,13 +35,13 @@ test('US-07.1 US-10.1 US-10.6: the phone follows each step, pickup is confirmed'
   await dialog.getByRole('button', { name: 'Keep as ready', exact: true }).click();
   await expect(dialog).toBeHidden();
   await expect(card).toContainText('Ready');
-  await expect(phone.getByText('Your order is ready. Pick it up at the counter.')).toBeVisible();
+  await expect(shown(phone, 'Your order is ready. Pick it up at the counter.')).toBeVisible();
 
   await card.getByText('Mark picked up', { exact: true }).click();
   await dialog.getByRole('button', { name: 'Yes, picked up', exact: true }).click();
-  await expect(phone.getByText('Picked up. Enjoy your food.')).toBeVisible({ timeout: 2000 });
+  await expect(shown(phone, 'Picked up. Enjoy your food.')).toBeVisible({ timeout: 2000 });
   await expect(card).toHaveCount(0);
-  await expect(tablet.getByText(`Order ${number} picked up.`)).toBeVisible();
+  await expect(shown(tablet, `Order ${number} picked up.`)).toBeVisible();
 });
 
 // US-10.2, FR-QUEUE-09, R-MASK: after pickup the data sent to a tablet has only the last 4 digits.
@@ -70,7 +71,7 @@ test('US-10.2: a picked up order reaches the tablet with only the last 4 digits'
   await card.getByRole('button', { name: 'Mark ready', exact: true }).click();
   await card.getByText('Mark picked up', { exact: true }).click();
   await tablet.getByRole('button', { name: 'Yes, picked up', exact: true }).click();
-  await expect(tablet.getByText(`Order ${number} picked up.`)).toBeVisible();
+  await expect(shown(tablet, `Order ${number} picked up.`)).toBeVisible();
 
   data.length = 0;
   await tablet.reload();
@@ -104,7 +105,7 @@ test('US-10.3: a change from an out-of-date status is rejected', async ({
   await stale.click();
 
   await expect(
-    other.getByText(`Order ${number} is already in progress. Nothing was changed.`),
+    shown(other, `Order ${number} is already in progress. Nothing was changed.`),
   ).toBeVisible({ timeout: 2000 });
   await expect(orderCard(other, who.name)).toContainText('In progress');
   await other.context().close();

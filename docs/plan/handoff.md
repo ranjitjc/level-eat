@@ -8,8 +8,8 @@
 - Branch `phase-1/kickoff`. Latest work commits, all pushed: `f666f00` (backend), `7bbefcd` (design system and apps), `f546d5a` (end-to-end tests), `7d041a3` (reviews, ADRs 0008 and 0009, handoff).
 - `e2e/runs/` and one QA run summary (`docs/qa/phase-1-ordering/runs/2026-12-18_005507/summary.md`) are left uncommitted on purpose.
 - CI's end-to-end step is expected to fail until the two test faults are fixed.
-- Backend: built and fixed (93 API, 19 shared, 31 script tests, by Build's account). Review: CHANGES NEEDED on B1 only, because the reviewer's shell was Node 20 and the API tests did not run (`docs/reviews/develop/06-code-reviewer-backend-recheck.md`).
-- Frontend: built, **not yet reviewed**. Typecheck, lint, build and 38 unit tests pass. End to end: 6 passed, 28 failed because of two test faults; a scratch copy with them corrected passed 34 of 34 (`docs/build/phase-1-ordering-frontend.md`, `docs/reviews/develop/progress/03-frontend-build.md`).
+- Backend: built and fixed (93 API, 19 shared, 31 script tests, by Build's account). Review: **APPROVED**. B1 is closed: the API tests were rerun on Node 22 and passed 93/93 (`docs/reviews/develop/07-code-reviewer-b1.md`). Backend changes are uncommitted.
+- Frontend: built and committed in `7bbefcd`. Typecheck, lint, build and 38 unit tests pass. End to end: the two test faults are fixed (uncommitted, in `e2e/`); the suite passes 34/34 (`docs/reviews/develop/08-test-author-fixes.md`). **Frontend and test review is running** (`docs/reviews/develop/09-code-reviewer-frontend.md`, not yet written).
 
 ## Owner's rules
 
@@ -20,13 +20,12 @@
 
 ## Next, in order
 
-1. code-reviewer reruns `pnpm --filter @level-eat/api test` to close B1.
-2. test-author fixes the two faults without weakening tests, then reruns:
-   - `chooseRequired` waits for a checkbox in the Bread radio group.
-   - Page-wide `getByText` also matches the design system's hidden live region.
-3. code-reviewer reviews the frontend and test changes.
-4. qa checks the built product, including the design minor fixes (`docs/reviews/design/23-ui-minor-fixes.md`, not yet verified).
-5. release, then release-reviewer, then the owner's go/no-go.
+Done: B1 closed (backend APPROVED); the two e2e test faults fixed (34/34).
+
+1. code-reviewer finishes the frontend and test review (brief 71, running).
+2. qa checks the built product, including the design minor fixes (`docs/reviews/design/23-ui-minor-fixes.md`, not yet verified).
+3. release, then release-reviewer, then the owner's go/no-go.
+4. Owner approval of `@types/react`, `@types/react-dom` and jsdom is still open (see below).
 
 ## Open for the owner
 

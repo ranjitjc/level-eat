@@ -5,6 +5,7 @@ import { expect, test } from '../support/fixtures.ts';
 import { controlLink } from '../support/network.ts';
 import { fillCard, openMenu, orderNumber, payButton, readyToPay } from '../support/phone.ts';
 import { orderCard } from '../support/tablet.ts';
+import { shown } from '../support/ui.ts';
 
 const declined = "Your card was declined. You haven't been charged. Try another card.";
 
@@ -30,7 +31,7 @@ for (const card of [DECLINE_CARD, '1234 5678 9012 3456']) {
     const who = customer();
     await readyToPay(phone, who, { card });
     await payButton(phone).click();
-    await expect(phone.getByText(declined)).toBeVisible();
+    await expect(shown(phone, declined)).toBeVisible();
     await expect(phone.getByLabel('Card number')).toHaveValue('');
     await expect(phone.getByLabel('Security code')).toHaveValue('');
     await expect(phone.getByLabel('First name')).toHaveValue(who.name);
@@ -66,7 +67,7 @@ test('US-05.2 US-06.11: invalid fields send no order', async ({ phone }) => {
     'This card has expired. Use another card.',
     'Enter the 3-digit security code.',
   ]) {
-    await expect(phone.getByText(message)).toBeVisible();
+    await expect(shown(phone, message)).toBeVisible();
   }
   expect(posts).toBe(0);
 });
@@ -94,7 +95,7 @@ test('US-06.1: a lost reply and a retry make exactly one order', async ({ phone,
 
   // The phone follows that order.
   await orderCard(tablet, who.name).getByRole('button', { name: 'Start order' }).click();
-  await expect(phone.getByText("We're making your order.")).toBeVisible({ timeout: 2000 });
+  await expect(shown(phone, "We're making your order.")).toBeVisible({ timeout: 2000 });
 });
 
 // US-06.2, 06.6, FR-CHK-17, 20, 22: after a reload only the card is asked for; even the decline
@@ -111,7 +112,7 @@ test('US-06.2 US-06.6: a retry after reload asks only for card', async ({ phone,
 
   await phone.reload();
   await expect(
-    phone.getByText("Enter your card again to try again. We don't save card details."),
+    shown(phone, "Enter your card again to try again. We don't save card details."),
   ).toBeVisible();
   await expect(phone.getByLabel('First name')).toHaveCount(0);
   await expect(phone.getByLabel('Mobile number')).toHaveCount(0);
@@ -130,7 +131,7 @@ test('US-06.4: after 10 seconds with no reply the outcome is unknown', async ({ 
   });
   const sent = Date.now();
   await payButton(phone).click();
-  await expect(phone.getByText('Placing your order')).toBeVisible();
+  await expect(shown(phone, 'Placing your order')).toBeVisible();
   await expect(phone.getByRole('heading', { name: "Your order isn't confirmed yet" })).toBeVisible({
     timeout: 11_000,
   });
@@ -157,7 +158,7 @@ test('US-06.11 NFR-REL-02: offline nothing is sent or queued', async ({ phone })
     if (r.method() === 'POST' && r.url().includes('/api/')) posts++;
   });
   await link.goOffline();
-  await expect(phone.getByText("You can pay once you're connected.")).toBeVisible();
+  await expect(shown(phone, "You can pay once you're connected.")).toBeVisible();
   await expect(payButton(phone)).toBeDisabled();
   await link.restore();
   await expect(payButton(phone)).toBeEnabled({ timeout: 5000 });

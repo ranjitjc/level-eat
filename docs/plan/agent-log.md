@@ -74,3 +74,8 @@ The owner's messages are in [owner-messages.md](owner-messages.md).
 | 66 | 2026-12-18 | general-purpose | Record PR pattern from Phase 2 | Done in the commit that adds this row | docs/plan/handoff.md | [brief](agent-briefs/66-general-purpose.md) |
 | 67 | 2026-12-18 | general-purpose | Add PR rule to Chief of Staff agent | Done in the commit that adds this row; `pnpm test` passed | .claude/agents/chief-of-staff.md | [brief](agent-briefs/67-general-purpose.md) |
 | 68 | 2026-12-18 | general-purpose | Add record, commit and PR rules to Chief of Staff agent | Done in the commit that adds this row; `pnpm test` passed (181 tests, Node 22) | .claude/agents/chief-of-staff.md | [brief](agent-briefs/68-general-purpose.md) |
+| 69 | 2026-12-18 | code-reviewer | B1 rerun: API tests | APPROVED; API tests 93/93 | docs/reviews/develop/07-code-reviewer-b1.md | [brief](agent-briefs/69-code-reviewer.md) |
+| 70 | 2026-12-18 | test-author | e2e fixes: two test faults | Done; 34/34 | docs/reviews/develop/08-test-author-fixes.md | [brief](agent-briefs/70-test-author.md) |
+| 71 | 2026-12-18 | code-reviewer | Frontend and test review | Running | docs/reviews/develop/09-code-reviewer-frontend.md (pending) | [brief](agent-briefs/71-code-reviewer.md) |
+| 72 | 2026-12-18 | fork | Records (plan files) | Wrote nothing; no edit tools | - | - |
+| 73 | 2026-12-18 | general-purpose | Records run: agent log, briefs, owner messages, tasks, handoff | Done | docs/plan/ | - |

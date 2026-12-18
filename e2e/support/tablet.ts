@@ -2,7 +2,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { PIN } from './data.ts';
 import { newSetupCode, saveSignInName, savedSignInName } from './env.ts';
-import { control, escape } from './ui.ts';
+import { control, escape, shown } from './ui.ts';
 
 export const setupHeading = (page: Page): Locator =>
   page.getByRole('heading', { name: 'Set up this store', exact: true });
@@ -22,8 +22,8 @@ export async function fillSetup(page: Page, code: string, pin = PIN): Promise<vo
 export async function completeSetup(page: Page, code: string): Promise<string> {
   await fillSetup(page, code);
   await expect(queueHeading(page)).toBeVisible();
-  await expect(page.getByText('Your PIN is saved.')).toBeVisible();
-  const notice = page.getByText(/Your sign-in name is .+\./);
+  await expect(shown(page, 'Your PIN is saved.')).toBeVisible();
+  const notice = shown(page, /Your sign-in name is .+\./);
   const name = (await notice.innerText()).match(/Your sign-in name is (.+?)\./)?.[1];
   if (!name) throw new Error('The setup notice does not give the sign-in name.');
   saveSignInName(name);
@@ -55,7 +55,7 @@ export async function signIn(page: Page): Promise<string> {
     await enterName(page, known);
     await enterPin(page, PIN);
     // An earlier failed test may have left the account locked; reset it then.
-    const locked = page.getByText(/^This account is locked\./);
+    const locked = shown(page, /^This account is locked\./);
     await expect(queueHeading(page).or(locked)).toBeVisible();
     if (await queueHeading(page).isVisible()) return known;
     await page.goto('/');

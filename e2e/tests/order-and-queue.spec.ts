@@ -3,7 +3,7 @@ import { customer } from '../support/data.ts';
 import { expect, test } from '../support/fixtures.ts';
 import { orderHeading, orderNumber, payButton, placeOrder, readyToPay } from '../support/phone.ts';
 import { orderCard, orderCards } from '../support/tablet.ts';
-import { control, dollars, tax } from '../support/ui.ts';
+import { control, dollars, shown, tax } from '../support/ui.ts';
 
 // US-05.1, US-09.1, US-17.5, FR-CHK-01, 04, 10, 11, FR-ORDER-02, FR-QUEUE-01, 03, 08,
 // NFR-SYNC-01: guest checkout creates a Received order that the tablet shows within 2 seconds.
@@ -14,7 +14,7 @@ test('US-05.1 US-09.1 NFR-SYNC-01: a phone order reaches the tablet within 2 sec
   const who = { ...customer() };
   who.phone = `+1 ${who.phone}`;
   const added = await readyToPay(phone, who, { withIngredient: true });
-  await expect(phone.getByText("Pickup at the counter, as soon as it's ready.")).toBeVisible();
+  await expect(shown(phone, "Pickup at the counter, as soon as it's ready.")).toBeVisible();
   const total = added.price + tax(added.price);
   await expect(payButton(phone)).toHaveText(`Pay ${dollars(total)}`);
 
@@ -23,7 +23,7 @@ test('US-05.1 US-09.1 NFR-SYNC-01: a phone order reaches the tablet within 2 sec
   await expect(card).toBeVisible({ timeout: 2000 });
 
   const number = await orderNumber(phone);
-  await expect(phone.getByText("We've got your order.")).toBeVisible();
+  await expect(shown(phone, "We've got your order.")).toBeVisible();
   await expect(phone.getByRole('main')).toContainText(added.item);
   await expect(phone.getByRole('main')).toContainText(dollars(total));
 
@@ -77,7 +77,8 @@ test('US-07.5 US-08.1: no cancel or notifications, and the order survives a relo
   const order = await placeOrder(phone, customer());
   await expect(phone.getByRole('button', { name: /cancel/i })).toHaveCount(0);
   await expect(
-    phone.getByText(
+    shown(
+      phone,
       'This order shows only in this browser. If you lose it, give your name at the counter.',
     ),
   ).toBeVisible();
@@ -90,5 +91,5 @@ test('US-07.5 US-08.1: no cancel or notifications, and the order survives a relo
   const banner = control(phone, `Order ${order.number}: Received`);
   await expect(banner.or(orderHeading(phone))).toBeVisible();
   if (await banner.isVisible()) await banner.click();
-  await expect(phone.getByText("We've got your order.")).toBeVisible();
+  await expect(shown(phone, "We've got your order.")).toBeVisible();
 });

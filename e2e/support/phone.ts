@@ -4,7 +4,7 @@
  */
 import { expect, type Locator, type Page } from '@playwright/test';
 import { SUCCESS_CARD, type Customer } from './data.ts';
-import { cents, control, escape } from './ui.ts';
+import { cents, control, escape, shown } from './ui.ts';
 
 export async function openMenu(page: Page): Promise<void> {
   await page.goto('/');
@@ -60,6 +60,8 @@ export async function chooseRequired(page: Page): Promise<void> {
   const groups = page.getByRole('main').getByRole('group');
   for (let i = 0; i < (await groups.count()); i++) {
     const group = groups.nth(i);
+    // Bread is a radio group, chosen above; its "Choose 1" hint is not a checkbox minimum.
+    if ((await group.getByRole('radio').count()) > 0) continue;
     const min = (await group.innerText()).match(/Choose (\d+)/)?.[1];
     const boxes = group.getByRole('checkbox', { disabled: false });
     for (let n = 0; n < Number(min ?? 0); n++) await boxes.nth(n).check();
@@ -98,7 +100,7 @@ export async function addBreadItem(
   }
   const price = cents(await addButton(page).innerText());
   await addButton(page).click();
-  await expect(page.getByText(`${item} added to your order.`)).toBeVisible();
+  await expect(shown(page, `${item} added to your order.`)).toBeVisible();
   return { item, price, ingredient };
 }
 

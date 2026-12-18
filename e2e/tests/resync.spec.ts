@@ -4,6 +4,7 @@ import { expect, newPhone, newTablet, test } from '../support/fixtures.ts';
 import { controlLink } from '../support/network.ts';
 import { openMenu, placeOrder } from '../support/phone.ts';
 import { orderCard, signIn } from '../support/tablet.ts';
+import { shown } from '../support/ui.ts';
 
 const offline = "You're offline. What you see may be out of date.";
 const reconnecting = 'Reconnecting. What you see may be out of date.';
@@ -19,18 +20,18 @@ test('US-07.3 US-07.4: an offline phone says so, then shows the current status',
   await placeOrder(phone, who);
 
   await link.goOffline();
-  await expect(phone.getByText(offline)).toBeVisible({ timeout: 5000 });
+  await expect(shown(phone, offline)).toBeVisible({ timeout: 5000 });
   const card = orderCard(tablet, who.name);
   await card.getByRole('button', { name: 'Start order', exact: true }).click();
   await card.getByRole('button', { name: 'Mark ready', exact: true }).click();
   await expect(card).toContainText('Ready');
-  await expect(phone.getByText("We've got your order.")).toBeVisible();
+  await expect(shown(phone, "We've got your order.")).toBeVisible();
 
   await link.restore();
-  await expect(phone.getByText('Your order is ready. Pick it up at the counter.')).toBeVisible({
+  await expect(shown(phone, 'Your order is ready. Pick it up at the counter.')).toBeVisible({
     timeout: 5000,
   });
-  await expect(phone.getByText(offline)).toBeHidden();
+  await expect(shown(phone, offline)).toBeHidden();
   await phone.context().close();
 });
 
@@ -54,7 +55,7 @@ for (const [way, banner] of [
     await expect(start).toBeEnabled();
 
     await link[way]();
-    await expect(tablet.getByText(banner)).toBeVisible({ timeout: 5000 });
+    await expect(shown(tablet, banner)).toBeVisible({ timeout: 5000 });
     await expect(orderCard(tablet, before.name)).toBeVisible();
     await expect(start).toBeDisabled();
 
@@ -65,7 +66,7 @@ for (const [way, banner] of [
 
     await link.restore();
     await expect(orderCard(tablet, during.name)).toBeVisible({ timeout: 5000 });
-    await expect(tablet.getByText(banner)).toBeHidden();
+    await expect(shown(tablet, banner)).toBeHidden();
     await expect(start).toBeEnabled();
     await tablet.context().close();
   });

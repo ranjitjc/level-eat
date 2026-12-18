@@ -17,6 +17,7 @@ import {
   readyToPay,
 } from '../support/phone.ts';
 import { markSoldOut, openOrders, openSoldOut, orderCard, putBack } from '../support/tablet.ts';
+import { shown } from '../support/ui.ts';
 
 /**
  * Every test shares one store, so whatever was switched off is switched on again. This is cleanup:
@@ -49,11 +50,11 @@ test('US-12.2 US-12.3: a sold out item shows on menu and cart within 2 seconds, 
   try {
     await markSoldOut(tablet, item).click();
     await expect(row).toContainText('Sold out', { timeout: 2000 });
-    await expect(phone.getByText(`${item} is sold out. Remove it to continue.`)).toBeVisible();
-    await expect(phone.getByText('Fix the sold-out items to continue.')).toBeVisible();
+    await expect(shown(phone, `${item} is sold out. Remove it to continue.`)).toBeVisible();
+    await expect(shown(phone, 'Fix the sold-out items to continue.')).toBeVisible();
     await expect(goToPayment(phone)).toBeDisabled();
     await row.click();
-    await expect(menuPhone.getByText(`${item} is sold out.`).first()).toBeVisible();
+    await expect(shown(menuPhone, `${item} is sold out.`).first()).toBeVisible();
     await expect(addButton(menuPhone)).toBeDisabled();
 
     await putBack(tablet, item).click();
@@ -87,11 +88,11 @@ test('US-12.1 US-03.6: a sold out ingredient flags the cart line and unselects o
   await openSoldOut(tablet);
   try {
     await markSoldOut(tablet, ingredient).click();
-    await expect(
-      phone.getByText(`Sold out: ${ingredient}. Change or remove this item.`),
-    ).toBeVisible({ timeout: 2000 });
+    await expect(shown(phone, `Sold out: ${ingredient}. Change or remove this item.`)).toBeVisible({
+      timeout: 2000,
+    });
     await expect(goToPayment(phone)).toBeDisabled();
-    await expect(open.getByText(`${ingredient} just sold out, so we took it off.`)).toBeVisible();
+    await expect(shown(open, `${ingredient} just sold out, so we took it off.`)).toBeVisible();
     await expect(chosen.input).not.toBeChecked();
     await expect(chosen.input).toBeDisabled();
 
@@ -126,7 +127,8 @@ test('US-05.5: an order with something just sold out is rejected and named', asy
     await expect(putBack(tablet, ingredient)).toBeVisible();
     release();
     await expect(
-      phone.getByText(
+      shown(
+        phone,
         `Something sold out before we got your order: ${ingredient}. You haven't been charged.`,
       ),
     ).toBeVisible();
@@ -146,14 +148,14 @@ test('US-12.5: an accepted order is not changed by a sell out', async ({ phone, 
   await openSoldOut(tablet);
   try {
     await markSoldOut(tablet, ingredient).click();
-    await expect(tablet.getByText(`${ingredient} is now sold out.`)).toBeVisible();
+    await expect(shown(tablet, `${ingredient} is now sold out.`)).toBeVisible();
     await openOrders(tablet);
     await expect(orderCard(tablet, who.name)).toContainText(ingredient);
     await expect(orderCard(tablet, who.name)).toContainText('Received');
     await expect(phone.getByRole('main')).toContainText(ingredient);
     await openSoldOut(tablet);
     await putBack(tablet, ingredient).click();
-    await expect(tablet.getByText(`${ingredient} is back on the menu.`)).toBeVisible();
+    await expect(shown(tablet, `${ingredient} is back on the menu.`)).toBeVisible();
   } finally {
     await restore(tablet, ingredient);
   }

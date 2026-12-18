@@ -3,6 +3,20 @@ import type { Locator, Page } from '@playwright/test';
 
 export const escape = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/**
+ * Text on the screen itself. Each app also writes announced strings to one visually hidden live
+ * region (design system, patterns/states-and-messages.md), which Playwright counts as visible, so
+ * it is left out here: it must not satisfy, or double, a check of what the user sees.
+ */
+export const shown = (scope: Page | Locator, text: string | RegExp): Locator =>
+  scope
+    .getByText(text)
+    .and(
+      scope.locator(
+        ':not([role="status"][aria-live="polite"], [role="status"][aria-live="polite"] *)',
+      ),
+    );
+
 /** A control by accessible name; the designs use links for some and buttons for others. */
 export const control = (scope: Page | Locator, name: string | RegExp): Locator =>
   scope
