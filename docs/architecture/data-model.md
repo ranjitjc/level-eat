@@ -18,17 +18,20 @@ A starting sketch for the Phase 1 tables. Build owns the Drizzle schema and migr
 | `stores` | `id` | Holds the `event_seq` and `catalog_seq` counters and the time zone. |
 | `store_hours` | `store_id` | Configurable per store. |
 | `store_holidays` | `store_id` | Configurable per store. |
-| `staff` | `store_id` | Name, PIN hash, failed attempts, locked_until. Each staff member is assigned to one store. Never store the PIN itself. No sign-in code before the staff-auth ADR (ADR 0003, Decision 14). |
-| `staff_sessions` | `store_id` | Shape set by the staff-auth ADR. |
-| `menu_categories` | `store_id` | Menu tables are per store, seeded with sample data. |
-| `menu_items` | `store_id` | |
+| `staff` | `store_id` | Name, `sign_in_name` (unique per store, case-insensitive), role (manager or crew), `pin_hash` (null until set), `failed_attempts` (5 or more means locked), `setup_code_hash`, `setup_code_expires_at`. Never the PIN (ADR 0004). |
+| `staff_sessions` | `store_id` | staff_id, `token_hash` (unique), device_id, created_at, expires_at (12 hours), revoked_at (ADR 0004). |
+| `menu_categories` | `store_id` | Menu tables are per store, seeded with fixed IDs (ADR 0006). |
+| `menu_items` | `store_id` | Base price in cents. |
 | `ingredients` | `store_id` | Per store, not a shared list. |
-| `menu_item_ingredients` | `store_id` | |
-| `item_options` | `store_id` | |
-| `availability` | `store_id` | Target type item or option, target id, available flag, changed_by, changed_at. The crew toggles this; the phone reads it. Changes produce events. |
-| `orders` | `store_id` | Customer first name, mobile number, status, cancel reason, `event_seq` counter, `order_token_hash` (unique index), `tax_rate` (for example 0.08875), `tax_cents`, subtotal and total in cents, created_at, picked_up_at. Status values come from the contract in `packages/shared`. `order_token_hash` is a SHA-256 hash of the order token; the token is never stored, and the server looks the order up by the hash (ADR 0003). The tax rate and tax are stored per order so a receipt stays correct after a rate change. Rounding rule: pending Requirements. |
-| `order_items` | `store_id` | |
-| `order_item_options` | `store_id` | |
+| `option_groups` | `store_id` | menu_item_id, minimum, maximum. Bread is a group with 1 and 1. |
+| `item_options` | `store_id` | group_id, ingredient_id, price in cents. |
+| `availability` | `store_id` | Target type `item` or `ingredient`, target id, available flag, changed_by, changed_at. Changes produce events. |
+| `order_number_counters` | `store_id` | business_date (New York), last number. |
+| `orders` | `store_id` | `source` (`phone_app`), `business_date`, `order_number` (unique together with the store), first name, mobile number, status, cancel reason, `event_seq` counter, `attempt_key_hash` (unique per store), `currency`, subtotal, `tax_rate_per_100000` (8875), `tax_cents`, total, created_at, picked_up_at. Status values come from the contract in `packages/shared`. Tax rule: ADR 0006. |
+| `order_tokens` | `store_id` | order_id, `token_hash` (unique), created_at. At most 10 per order (ADR 0005). |
+| `order_status_changes` | `store_id` | order_id, from, to, staff_id, reason, created_at (ADR 0007). |
+| `order_items` | `store_id` | Copies of name, unit price, quantity. |
+| `order_item_options` | `store_id` | Copies of name and price. |
 | `payments` (mock) | `store_id` | order_id, provider, provider reference, outcome, amount_cents. No card numbers, brand or expiry. |
 | `store_events` | `store_id` | seq, stream (`store` / `catalog` / `order`), order_id, stream_seq, type, payload (null once purged), created_at. See below. |
 
@@ -45,9 +48,10 @@ A starting sketch for the Phase 1 tables. Build owns the Drizzle schema and migr
 
 ## Personal data
 
-- Customer first name and mobile number live on `orders` and in the payload of that order's `store_events` rows. Both go when the order is 90 days old, under the one purge rule (ADR 0003, Decision 13): the order, its items, its `payments` rows and its `order_token_hash` are deleted; its event rows stay, with the payload cleared, until the log is trimmed from its oldest end. Catalog rows hold no personal data and are only trimmed.
-- The tablet gets a masked phone number after pickup: the server masks what it sends (ADR 0003). The stored value is unmasked (open question for Requirements on column encryption).
-- Staff PIN hashes are kept while the account exists. Hashing method is decided in the staff-auth ADR.
+- Customer first name and mobile number live on `orders` and in the payload of that order's `store_events` rows. Both go before the order passes the purge age (83 days at most), under the one purge rule (ADR 0003, Decision 13): the order, its items, its `payments`, `order_tokens` and `order_status_changes` rows are deleted; its event rows stay, with the payload cleared, until the log is trimmed from its oldest end. Catalog rows hold no personal data and are only trimmed.
+- The tablet gets only the last 4 digits after pickup or cancellation: the server masks what it sends (ADR 0003). The stored value is unmasked and not encrypted at column level (NFR-SEC-11).
+- Staff PIN hashes are kept while the account exists (ADR 0004).
+- Developer and CI databases hold only made-up names and numbers. Every hosted database, test ones included, follows the 90-day limit (ADR 0002).
 
 ## Open points
 

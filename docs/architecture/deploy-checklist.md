@@ -1,6 +1,6 @@
 # Deploy checklist
 
-For the owner's go-live. Phase 1 does not deploy until the owner chooses to. Host: **Render**, decided by the owner (ADR 0002). If the owner changes the host, rewrite the host-specific steps and record a new ADR that supersedes ADR 0002.
+For the owner's go-live, and for **any hosted server, test ones included**: the 90-day data rules below apply to all of them. Only developer machines and CI are exempt. Phase 1 does not deploy until the owner chooses to. Host: **Render**, decided by the owner (ADR 0002). If the owner changes the host, rewrite the host-specific steps and record a new ADR that supersedes ADR 0002.
 
 ## Before you start
 
@@ -17,15 +17,24 @@ For the owner's go-live. Phase 1 does not deploy until the owner chooses to. Hos
 - [ ] Set the API web service to **one instance** (instance count 1, no autoscaling). Phase 1 runs one API instance (ADR 0003, Decision 10); more needs a new ADR first.
 - [ ] Set the deploy trigger to manual, from the release tag (`v0.1.0`), with automatic deploy off (ADR 0002).
 - [ ] Create two static sites: customer and crew, each with its own domain.
-- [ ] Confirm backup retention on the host is no longer than the 90-day order rule allows (ADR 0002).
+- [ ] Confirm every kind of backup, point-in-time recovery and logical exports included, is kept 7 days at most. Record the plan and the date checked: ____ (ADR 0002).
+- [ ] No export is downloaded and no `pg_dump` or other copy of hosted data is made. A spare instance left by a restore is removed.
+- [ ] Create the purge Cron Job (hourly, same database and `PURGE_AGE_DAYS`), separate from the API, with failure notification on (NFR-DATA-09; needs the owner's approval of its cost).
+- [ ] Rehearse: stop the API, age a made-up order past the purge age, confirm the job removes it.
+- [ ] Before suspending or shutting down anything: run `purge --all` first.
+- [ ] Decide on tablet enrolment or another guard against remote PIN lockout (ADR 0004).
+- [ ] Decide on a limit for the place-order endpoint (ADR 0006).
 
 ## Configuration
 
 - [ ] Set `DATABASE_URL` (host's private connection string) in the host's secret settings.
-- [ ] Set the session or token signing key (generated, at least 32 random bytes).
+- [ ] Set `PIN_PEPPER` (generated, at least 32 random bytes) in the secret settings (ADR 0004). No token signing key is needed.
+- [ ] Set `PURGE_AGE_DAYS` (default 83, at least 2) and `APP_ENV=hosted`, on the API and the purge job. Never `development` or `test` on a hosted server (ADR 0005).
+- [ ] Set the apps' API base URL and confirm CORS allows only the two app domains (ADR 0007).
+- [ ] Set the API to trust only the host proxy's forwarded client address (ADR 0004 rate limits).
 - [ ] Set the allowed origins to the two app domains only (CORS and WebSocket origin check).
 - [ ] Confirm production logs follow the redaction list (ADR 0001, "Log redaction"): place a test order and fail a PIN once, then search the logs for the number, the PIN and the token.
-- [ ] No default or test staff PIN exists in production. Staff PINs are set by the owner.
+- [ ] No default or test staff PIN exists in production. Run the setup-code command; the manager sets their PIN, then the crew's (ADR 0004).
 - [ ] `.env.example` has placeholders only. Nothing secret is in the repo.
 
 ## Database
@@ -33,7 +42,7 @@ For the owner's go-live. Phase 1 does not deploy until the owner chooses to. Hos
 - [ ] Run the migrations from the committed Drizzle files. Do not hand-edit tables in production.
 - [ ] Load the sample menu and store hours (seed). Replace sample data with the real menu before go-live, through the owner's process.
 - [ ] Set the store's time zone to America/New_York and confirm hours and holidays.
-- [ ] Turn on the 90-day purge job and confirm it runs on a test order. Confirm it removes the order, its items, its `payments` rows and its `order_token_hash`, clears the payload of its `store_events` rows, and that a replay across them shows no gap (ADR 0003, Decision 13).
+- [ ] Confirm the purge runs on a made-up test order. Confirm it removes the order, its items, its `payments`, `order_tokens` and `order_status_changes` rows, clears the payload of its `store_events` rows, and that a replay across them shows no gap (ADR 0003, Decision 13).
 
 ## Network and security
 
@@ -41,7 +50,7 @@ For the owner's go-live. Phase 1 does not deploy until the owner chooses to. Hos
 - [ ] WSS works through the host's proxy: open `/ws` from each app, send `hello`, get `replay` or `snapshot`.
 - [ ] Check the WebSocket idle timeout against the heartbeat (ADR 0003).
 - [ ] Database is not reachable from the public internet.
-- [ ] Rate limits are on for the order endpoint and the staff sign-in (PIN lock after 5 wrong tries).
+- [ ] Rate limits are on for staff sign-in and setup, and an account locks after 5 wrong PINs (ADR 0004). The order endpoint has whatever was decided above, if anything.
 
 ## Smoke test (on the live URLs, on a real phone and tablet)
 
@@ -70,6 +79,6 @@ Owner approved (ADR 0001, "Phone testing"). Use this only to test the local apps
 ## Go-live and after
 
 - [ ] Note the rollback step: redeploy the previous build, and the migration plan (forward-only, tested on a copy).
-- [ ] After any database restore or reseed, reload the tablet and any other open app (ADR 0003, Consequences).
+- [ ] After any database restore or reseed, reload the tablet and any other open app (ADR 0003, Consequences). After a restore, also revoke all staff sessions (ADR 0004); the API purges before it serves.
 - [ ] Owner has the monitoring and log access they need.
 - [ ] Record the deploy date, the host plan and the version in `docs/releases/`.

@@ -44,22 +44,27 @@ The phone never sees 1501 and does not need to. Checking the store `seq` on the 
 
 ## The phone's order token
 
-Kept in `localStorage` with the order id, removed at Picked up, when the server says the order is gone, or after 90 days. If it is lost the phone cannot show the order (ADR 0003, Decision 12).
+Kept in `localStorage` with the order id, removed at Picked up, 24 hours after cancellation, when the server says the order is gone, or after 90 days. If it is lost the phone cannot show the order (ADR 0003, Decision 12).
+
+## A lost place-order reply
+
+The phone saves an attempt (random key, cart, name, number) before sending. A retry with the same key returns the same order and a new token, with no second charge (ADR 0005).
 
 ## Purge
 
-Order data goes at 90 days: the order's rows are deleted and its event payloads cleared, so the log keeps its numbers. The log is trimmed only from its oldest end. A cleared event is replayed as `purged` and only moves the cursor (ADR 0003, Decision 13).
+Order data goes before it is 83 days old (`PURGE_AGE_DAYS`, 1 to 83; at least 2 on a hosted deployment, ADR 0005), and backups last 7 days, so no copy passes 90. The order's rows are deleted and its event payloads cleared, so the log keeps its numbers. The log is trimmed only from its oldest end. A cleared event is replayed as `purged` and only moves the cursor (ADR 0003, Decision 13).
 
 ## Staff gate
 
-No staff sign-in or `store` subscription code until the staff-auth ADR is Accepted (ADR 0003, Decision 14).
+No staff sign-in or `store` subscription code until ADR 0004 is Accepted (ADR 0003, Decision 14). A `store` socket is closed with code 4401 when its session ends.
 
-## Targets (from the product owner; NFR IDs pending)
+## Targets
 
-- A change shows on the other app within 2 seconds.
-- An app resyncs within 5 seconds of reconnecting.
+- A change shows on the other app within 2 seconds, from tap to screen (NFR-SYNC-01 to 04).
+- An app shows the current state within 5 seconds of network back, app visible or server up (NFR-SYNC-05 to 07).
+- "Not connected" shows within 5 seconds of losing the connection (NFR-REL-01).
 
-Both are tested end to end with two browser contexts (Playwright, `e2e/`). The measurement points are for Requirements to define.
+The definitions are in `docs/requirements/phase-1-ordering/non-functional.md`.
 
 ## Constraints
 

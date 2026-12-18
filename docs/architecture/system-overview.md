@@ -12,7 +12,9 @@ Phase 1 is a one-store ordering pilot in New York. Two React apps share one API.
 | Shared code (`packages/shared`) | Types, rules, wording, API contract | Built into each app and the API | ADR 0001 |
 | Design system (`packages/design-system`) | Tokens and components | Built into both apps | ADR 0001 |
 | Database | PostgreSQL 17 (owner decision) with Drizzle; every record has a `store_id` | Docker Compose on the developer's machine | ADR 0001 |
-| Payment | `PaymentProvider` interface with a mock. No real charges. | Inside the API | ADR 0001 |
+| Payment | `PaymentProvider` interface with a mock. No real charges. | Inside the API | ADR 0001, 0006 |
+| Staff sign-in | Sign-in name and PIN, 12-hour token | Inside the API | ADR 0004 |
+| Server commands | `purge`, setup code, manager reset, hours | Run by hand (and `purge` hourly on a hosted server) from the API build | ADR 0002, 0004 |
 | End-to-end tests (`e2e/`) | Playwright against the running apps | Developer's machine and CI | ADR 0001 |
 | Hosting | Render, decided by the owner. Not used in Phase 1 until go-live. | None now | ADR 0002 |
 
@@ -31,6 +33,10 @@ Outside services in Phase 1: none. No SMS, push, payment provider or analytics. 
 - Each app keeps a **sequence cursor** and resumes from it after a reconnect (see [real-time sync](real-time-sync.md) and ADR 0003).
 - The API alone talks to the database. Apps never see the database.
 - The API alone calls the payment provider.
+- In development and CI the apps call `/api` and `/ws` on their own origin, and Vite proxies to the API (ADR 0007). Ports: API 3000, customer 5173, crew 5174.
+- Place-order carries an attempt key, so a lost reply can be retried safely (ADR 0005).
+- Every order goes through one server operation that records its source (ADR 0006).
+- The apps load nothing from other origins, fonts included.
 
 ## Diagram
 
@@ -73,7 +79,7 @@ Once the apps exist, the usual path is: start PostgreSQL with Docker Compose, ru
 
 ## Where to look next
 
-- Decisions: `docs/adr/0001-phase-1-tech-stack.md`, `0002`, `0003`.
+- Decisions: `docs/adr/README.md` (0001 to 0007).
 - Sync details: `real-time-sync.md`.
 - Tables: `data-model.md`.
 - Going live: `deploy-checklist.md`.

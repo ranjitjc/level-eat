@@ -1,8 +1,8 @@
 # 0002. Phase 1 hosting
 
-- Status: Proposed (2026-12-17). Revised 2026-12-17 after the Code Reviewer's review (`docs/reviews/design/02-code-reviewer-adrs.md`) and the owner's decisions (`docs/reviews/design/05-architect-owner-decisions.md`). The owner decided the host: **Render** (2026-12-17). The owner must create the Render account and accept the monthly cost before go-live. The region and free-tier checks below stay open until the decision day. Becomes Accepted when the Code Reviewer approves it and its requirement IDs are linked (`docs/adr/README.md`).
-- Date: 2026-12-17
-- Requirements: none written yet. Serves the brief's "Goal" (a working pilot) and the owner's rule that Phase 1 runs only on the developer's machine and in CI. Relies on the NFR targets listed in ADR 0001 (WebSocket sync within 2 seconds, resync within 5 seconds, orders kept 90 days). Requirement IDs to be linked later.
+- Status: Accepted (2026-12-17). Approved by the Code Reviewer (`docs/reviews/design/15-code-reviewer-adrs-gate1.md`). **Not covered: the paid Render Cron Job still waits for the owner's approval**; a refusal needs a superseding ADR for how a stopped API is purged. History: proposed 2026-12-17. Revised 2026-12-17 after the Code Reviewer's review (`docs/reviews/design/02-code-reviewer-adrs.md`) and the owner's decisions (`docs/reviews/design/05-architect-owner-decisions.md`). The owner decided the host: **Render** (2026-12-17). The owner must create the Render account and accept the monthly cost before go-live. The region and free-tier checks below stay open until the decision day.
+- Date: 2026-12-17. Updated 2026-12-17 after Gate 1 (`docs/reviews/design/12-architect-gate1-updates.md`): backup limit, and purging while the API is stopped.
+- Requirements: NFR-SYNC-01, 02, 03, 05; NFR-SEC-09, 10, 11; NFR-DATA-01, 04, 05, 07, 09; NFR-OPS-01. Serves the brief's "Goal" and the owner's rule that Phase 1 runs only on the developer's machine and in CI.
 
 ## Context
 
@@ -18,7 +18,7 @@ What a host must do for this stack (ADR 0001):
 
 ## Decision
 
-**Host: Render, decided by the owner (2026-12-17).** Region: US East (Virginia), as recommended. Fly.io was the alternative (Options considered). Nothing is set up on the host until the owner creates the account and this ADR is Accepted.
+**Host: Render, decided by the owner (2026-12-17).** Region: US East (Virginia), as recommended. Fly.io was the alternative (Options considered). Nothing is set up on the host until the owner creates the account.
 
 The decision is:
 
@@ -27,6 +27,17 @@ The decision is:
 - The customer app and the crew app are each a Render static site, each on its own domain. The API's allowed origins list (CORS and WebSocket origin check) names both.
 - **Deploy trigger.** Deploys are started by hand, from a release tag on `main` (`v0.1.0` for Phase 1), after the Release Reviewer's go decision. Automatic deploy on every push is off. Only code merged to `main` through a pull request can be tagged. Secrets live in Render's environment settings, not in the repo.
 - **Latency.** The pilot store and the API region are both on the US East coast, so the round trip from the store to the API is short. Open check: Render's region list and measured latency are not checked yet. They are checked on the decision day (see Risks).
+
+### The 90-day limit on the host
+
+These rules apply to **every hosted server, test ones included**. Only developer machines and CI are exempt.
+
+- **Backups of every kind are kept 7 days at most** (NFR-DATA-04). Render's documentation, checked 2026-12-17 ([Recovery and backups](https://render.com/docs/postgresql-backups)): point-in-time recovery covers 3 days on a Hobby workspace and 7 days on Pro or higher, and logical exports are retained 7 days on every plan. Both fit. Check again on the deploy day. The page does not say the windows can be changed, so a longer window in future would break the rule.
+- **No other copies.** No downloaded export, no `pg_dump` to other storage, no copy of hosted data to a laptop, CI or a test server. A database instance created by a restore is a copy: after switching over, remove the other one (with the owner's say).
+- **Restore.** The API runs the purge before it starts listening (NFR-DATA-05).
+- **While the API is stopped** (NFR-DATA-09): the purge is also a command in the API build (`purge`), run **hourly by a Render Cron Job**, a service separate from the API, so stopping or suspending the API does not stop it. **Pending owner approval:** it is a paid service (Render states a minimum of $1 a month per cron job; check on the day). It uses the same `DATABASE_URL` and `PURGE_AGE_DAYS`. It is hourly because, with 7-day backups, a row purged a day late could sit in a backup past day 90.
+- **Shutting a deployment down or suspending it** (database, cron job or account): first delete all order data (`purge --all`), then stop. The cron job cannot run if the whole account or the database is suspended, so a hosted database is never left suspended with order data in it.
+- **Watching it.** A failed purge run must notify the owner (Render's failure notification).
 
 Full steps are in `docs/architecture/deploy-checklist.md`. Phase 1 needs none of this to be set up until the owner says so.
 
@@ -66,10 +77,10 @@ Revisit if: the owner changes the host to Fly.io (a new ADR would supersede this
 - **Encryption.** HTTPS and WSS for all public traffic, with host-managed certificates. The database encrypts data at rest on the host. Backups are encrypted by the host.
 - **Secrets.** Stored in the host's secret or environment settings. Never in the repo, never in logs. Rotated when a staff member with access leaves.
 - **Account security.** The owner's host account uses two-factor sign-in. Team members do not share a login.
-- **Personal data.** Customer first name and mobile number, and staff PIN hashes, are stored on the host. Retention and masking rules are in ADR 0001. Backup retention on the host must not keep personal data longer than the 90-day order retention rule allows. The owner must confirm the backup retention period against that rule before go-live (`docs/reviews/design/01-architect-adr-0001.md`, open question 6).
+- **Personal data.** Customer first name and mobile number, and staff PIN hashes, are stored on the host. Retention and masking rules are in ADR 0001; the host rules are above, "The 90-day limit on the host". The database is encrypted at rest and the number is not encrypted at column level (NFR-SEC-11).
 - **Region.** The pilot store is in New York. The chosen region (US East) keeps data in the United States. Confirm this matches the owner's data policy.
 
 ## Requirements
 
 - Serves (brief): "Goal", and the owner's deployment rule for Phase 1.
-- Requirement IDs to be linked later. Not yet linked.
+- NFR-SYNC-01, 02, 03, 05; NFR-SEC-09, 10, 11; NFR-DATA-01, 04, 05, 07, 09; NFR-OPS-01.
