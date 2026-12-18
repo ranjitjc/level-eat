@@ -4,6 +4,9 @@
 import { test, expect, type Page } from '@playwright/test';
 import { PHONE, Backend, audit, builtItem, expectSaid, focused, hush, items, keyboard, listen, makeOrder, minimumOptions, realMenu, reply, said } from './app';
 
+// The built app registers a service worker, which would bypass the in-browser answers.
+test.use({ serviceWorkers: 'block' });
+
 async function open(page: Page, setup?: (b: Backend, menu: any) => Record<string, unknown> | void) {
   const menu = await realMenu(page);
   const backend = new Backend(menu);

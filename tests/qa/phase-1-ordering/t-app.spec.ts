@@ -4,6 +4,9 @@
 import { test, expect, type Page } from '@playwright/test';
 import { TABLET, Backend, audit, expectSaid, focused, hush, items, keyboard, listen, makeOrder, realMenu, reply, said } from './app';
 
+// The built app registers a service worker, which would bypass the in-browser answers.
+test.use({ serviceWorkers: 'block' });
+
 async function open(page: Page, options: { signedIn?: boolean; orders?: number; setup?: boolean } = {}) {
   const menu = await realMenu(page);
   const backend = new Backend(menu);
@@ -29,7 +32,8 @@ test.describe('tablet screens: contrast, themes, 200% text, zoom, targets, keybo
   test('setup, with errors', async ({ page }, info) => {
     await open(page, { setup: true });
     await page.getByRole('button', { name: 'Save PIN' }).click();
-    await expect(page.getByText('Enter the setup code.')).toBeVisible();
+    // In #root: the live region on body repeats the text, as flow/05 "Setup messages are announced" asks.
+    await expect(page.locator('#root').getByText('Enter the setup code.')).toBeVisible();
     expect.soft(await focused(page), 'focus on the field in error').toContain('Setup code');
     await audit(page, info, 'setup', 'tablet');
     await keyboard(page, 'setup');

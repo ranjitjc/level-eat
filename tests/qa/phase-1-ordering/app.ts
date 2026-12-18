@@ -3,22 +3,89 @@
 // inside the browser (page.route, page.routeWebSocket) with the shapes of packages/shared, so every
 // state can be reached and nothing is written to the developer database. The menu is read, read-only,
 // from the running API. Real-stack behaviour is covered by e2e/.
+//
+// When the dev servers are not running (QA may not start them), the same checks load the built apps
+// (`pnpm build`, apps/*/dist) by answering the page requests inside the browser, and take the menu from
+// the seed data. Such a test is annotated "target: built app". Run `pnpm build` first, or the files are
+// stale.
 import { test, expect, type BrowserContext, type Page, type Route, type TestInfo, type WebSocketRoute } from '@playwright/test';
-import { findSmallTargets, expectNoAxeViolations } from '../lib/checks';
+import { existsSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { findSmallTargets, expectNoAxeViolations, repoRoot } from '../lib/checks';
 import { measure } from './shared';
 
 export const PHONE = process.env.QA_PHONE_URL ?? 'http://localhost:5173';
 export const TABLET = process.env.QA_TABLET_URL ?? 'http://localhost:5174';
 export const STORE = '10000000-0000-4000-8000-000000000001';
 
+let serverUp: boolean | undefined;
+async function devServersUp(target: Page | BrowserContext): Promise<boolean> {
+  if (serverUp === undefined) {
+    try {
+      await target.request.get(`${PHONE}/`, { timeout: 1500 });
+      await target.request.get(`${TABLET}/`, { timeout: 1500 });
+      serverUp = true;
+    } catch {
+      serverUp = false;
+    }
+  }
+  return serverUp;
+}
+
+/** The menu reply's shape (packages/shared menu.ts), from apps/api/src/seed/data.ts. */
+async function seedMenu(): Promise<any> {
+  const data: any = await import('../../../apps/api/src/seed/data');
+  const byPosition = (a: any, b: any) => a.position - b.position;
+  const ingredient = (id: string) => data.INGREDIENT_ROWS.find((i: any) => i.id === id).name;
+  return {
+    categories: [...data.CATEGORY_ROWS].sort(byPosition).map((c: any) => ({
+      id: c.id,
+      name: c.name,
+      items: data.ITEM_ROWS.filter((i: any) => i.categoryId === c.id)
+        .sort(byPosition)
+        .map((i: any) => ({
+          id: i.id,
+          name: i.name,
+          base_price_cents: i.basePriceCents,
+          groups: data.GROUP_ROWS.filter((g: any) => g.menuItemId === i.id)
+            .sort(byPosition)
+            .map((g: any) => ({
+              id: g.id,
+              name: g.name,
+              min: g.min,
+              max: g.max,
+              options: data.OPTION_ROWS.filter((o: any) => o.groupId === g.id)
+                .sort(byPosition)
+                .map((o: any) => ({ id: o.id, ingredient_id: o.ingredientId, name: ingredient(o.ingredientId), price_cents: o.priceCents })),
+            })),
+        })),
+    })),
+  };
+}
+
 let cachedMenu: any;
 export async function realMenu(page: Page): Promise<any> {
   if (!cachedMenu) {
-    const res = await page.request.get(`${PHONE}/api/stores/${STORE}/menu`);
-    expect(res.status(), 'running API answers the menu').toBe(200);
-    cachedMenu = (await res.json()).menu;
+    if (await devServersUp(page)) {
+      const res = await page.request.get(`${PHONE}/api/stores/${STORE}/menu`);
+      expect(res.status(), 'running API answers the menu').toBe(200);
+      cachedMenu = (await res.json()).menu;
+    } else cachedMenu = await seedMenu();
   }
   return cachedMenu;
+}
+
+/** Answers page requests for both apps from their built files, as a static server would. */
+async function serveBuilt(target: Page | BrowserContext) {
+  test.info().annotations.push({ type: 'target', description: 'built app (apps/*/dist) loaded in the browser, API mocked' });
+  for (const [base, app] of [[PHONE, 'customer'], [TABLET, 'crew']] as const) {
+    const dist = join(repoRoot, 'apps', app, 'dist');
+    expect(existsSync(join(dist, 'index.html')), `${app} is built (pnpm build)`).toBe(true);
+    await target.route(`${base}/**`, (route) => {
+      const file = join(dist, decodeURIComponent(new URL(route.request().url()).pathname));
+      return route.fulfill({ path: existsSync(file) && statSync(file).isFile() ? file : join(dist, 'index.html') });
+    });
+  }
 }
 
 export const items = (menu: any): any[] => menu.categories.flatMap((c: any) => c.items);
@@ -103,6 +170,8 @@ export class Backend {
   }
 
   async attach(target: Page | BrowserContext) {
+    // Registered first, so the API route below takes precedence.
+    if (!(await devServersUp(target))) await serveBuilt(target);
     await target.route(/^http:\/\/localhost:517[34]\/api\//, async (route) => {
       const req = route.request();
       const path = new URL(req.url()).pathname;
@@ -198,21 +267,31 @@ export class Backend {
   }
 }
 
-/** Records everything written to the app's one live region. */
+/**
+ * Records everything written to a live region: the app's own, and the one an open dialog carries
+ * because the app's is inert then (components/dialog.md "Live region").
+ */
 export async function listen(page: Page) {
   await page.addInitScript(() => {
     const w = window as any;
     w.__said = [];
-    let last = '';
+    w.__saidIn = [];
+    const last = new WeakMap<Element, string>();
     new MutationObserver(() => {
-      const text = document.querySelector('body > .le-vh[role=status]')?.textContent ?? '';
-      if (text && text !== last) w.__said.push(text);
-      last = text;
+      for (const region of document.querySelectorAll('.le-vh[role=status]')) {
+        const text = region.textContent ?? '';
+        if (text && text !== last.get(region)) {
+          w.__said.push(text);
+          w.__saidIn.push([region.closest('dialog') ? 'dialog' : 'app', text]);
+        }
+        last.set(region, text);
+      }
     }).observe(document, { subtree: true, childList: true, characterData: true });
   });
 }
 export const said = (page: Page): Promise<string> => page.evaluate(() => (window as any).__said.join(' | '));
-export const hush = (page: Page) => page.evaluate(() => ((window as any).__said = []));
+export const saidIn = (page: Page): Promise<[string, string][]> => page.evaluate(() => (window as any).__saidIn);
+export const hush = (page: Page) => page.evaluate(() => ((window as any).__said = [], (window as any).__saidIn = []));
 export async function expectSaid(page: Page, text: string, what = text) {
   await expect.soft.poll(() => said(page), { message: `announced in the live region: ${what}`, timeout: 4000 }).toContain(text);
 }

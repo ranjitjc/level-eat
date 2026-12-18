@@ -28,11 +28,11 @@
 | P1-16 | Frontend Build: design system in code, both apps, PWA | frontend-build | Built (7bbefcd); review fixes in c2b8825; jsdom in 13145dc; review APPROVED (briefs 71, 75, 84); QA fixes: all 10 in cfd88c1 (brief 94) | P1-15 | docs/build/phase-1-ordering-frontend.md |
 | P1-17 | End-to-end acceptance tests, side by side with P1-16 | test-author | Test faults fixed; 34/34 passed twice (briefs 70, 78); flaky phone test fixed in de1bad9 | P1-14 (runs alongside P1-16) | e2e/; docs/reviews/develop/02-test-author.md; e2e/runs/2026-12-18_0835_6ee6cd0/ |
 | P1-18 | Code review of backend and frontend changes | code-reviewer | Done: backend APPROVED; frontend and test review CHANGES NEEDED (brief 71), fixed, re-check APPROVED (brief 84); QA-fix re-check APPROVED with 4 minors (brief 97) | P1-16, P1-17 | docs/reviews/develop/03, 06, 07-code-reviewer-b1.md; 09-code-reviewer-frontend.md; 10-code-reviewer-frontend-recheck.md; 11-code-reviewer-qa-fixes.md |
-| P1-19 | QA of the built product | qa | PASS WITH FIXES (5 major, 3 minor; brief 89; first run cut off by usage limit, brief 85); fixes in cfd88c1; re-check running (brief 102). UX and Design Systems answers done (briefs 91, 92, 99, 100) | P1-18 | docs/qa/phase-1-ordering/ |
-| P1-20 | Changelog, release notes and version bumps to v0.1.0 | release | Not started | P1-19 | docs/releases/ |
-| P1-21 | Release gate: GO or NO-GO | release-reviewer | Not started | P1-20 | docs/releases/ |
-| P1-22 | Approval gate 3: release go/no-go, then user tags and merges | user | Not started | P1-21 | none |
-| P1-23 | Open the phase PR from phase-1/kickoff to main | housekeeping | Done early, at the owner's request (PR #1 open; not to be merged until the phase is done) | P1-22 | https://github.com/ranjitjc/level-eat/pull/1 |
+| P1-19 | QA of the built product | qa | Final PASS (brief 102, after PASS WITH FIXES in brief 89; fixes in cfd88c1) | P1-18 | docs/qa/phase-1-ordering/ |
+| P1-20 | Changelog, release notes and version bumps to v0.1.0 | release | Prepared (brief 107); NO-GO fixed (brief 113) | P1-19 | docs/releases/ |
+| P1-21 | Release gate: GO or NO-GO | release-reviewer | GO (brief 114; NO-GO first in brief 112) | P1-20 | docs/reviews/release/03-release-reviewer-recheck-0.1.0.md |
+| P1-22 | Approval gate 3: release go/no-go, then user tags and merges | user | Go given by the Release Reviewer; the owner merges the release PR after green CI, then tags v0.1.0 on that merge commit (following docs/releases/0.1.0.md), then merges PR #2 | P1-21 | none |
+| P1-23 | Open the phase PR from phase-1/kickoff to main | housekeeping | PR #1 merged at 6ee6cd0 (2026-12-18T13:23:38Z); PR #2 (dashboard, commit dae6fd2) open | P1-22 | https://github.com/ranjitjc/level-eat/pull/1 |
 | P1-24 | Phase playbook, docs/architecture/playbook.md | architect | Not started | P1-22 | docs/architecture/playbook.md |
 | P1-25 | Demo for 23 Dec 2026 | user | Not started | none | none |
 | P1-26 | Decide how a lost place-order response is handled (request key, no duplicate order) | architect (UX wording, requirements) | Done | P1-05 | docs/adr/0005-place-order-attempts.md |
@@ -53,7 +53,7 @@
 - The two @fontsource-variable packages for self-hosted fonts: closed, approved.
 - Approve `@types/react`, `@types/react-dom` and jsdom: closed, approved by the owner on 18 Dec 2026 (owner-messages.md, message 24).
 - May backend Build start before gate 2: closed, gate 2 approved and backend Build started.
-- Agent-dashboard work (`scripts/agent-dashboard*`, `docs/guides/agent-dashboard.md`) is uncommitted: open for the owner, whether it is theirs and stays out of PR #1.
+- Agent-dashboard work (`scripts/agent-dashboard*`, `docs/guides/agent-dashboard.md`): closed, the owner says it is theirs and it goes in PR #2, not PR #1 (owner-messages.md, message 25).
 - Stray `.playwright-mcp/` folder breaks Prettier locally: open for the owner; removal needs their OK.
 
 ## Decisions log

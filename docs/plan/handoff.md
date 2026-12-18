@@ -3,8 +3,10 @@
 ## Where it stands
 
 - Gates 1 (requirements) and 2 (designs and architecture) are approved.
-- PR #1: https://github.com/ranjitjc/level-eat/pull/1. **Do not merge until the phase is done.**
-- Demo 23 Dec 2026. Release v0.1.0.
+- PR #1 is already merged at `6ee6cd0` (2026-12-18T13:23:38Z), so it is no longer open: https://github.com/ranjitjc/level-eat/pull/1.
+- PR #2 (dashboard work, base main, commit `dae6fd2`) is open; the owner asked for it as a separate PR.
+- Release v0.1.0: QA final PASS; release review NO-GO (5 text failures), fixed, then **GO** (`docs/reviews/release/03-release-reviewer-recheck-0.1.0.md`). The PIN test fix and design system 0.1.2 are approved (`docs/reviews/develop/13-code-reviewer-release-fixes.md`).
+- Demo 23 Dec 2026.
 - Branch `phase-1/kickoff`. Earlier commits, all pushed: `f666f00` (backend), `7bbefcd` (design system and apps), `f546d5a` (end-to-end tests), `7d041a3` (reviews, ADRs 0008 and 0009, handoff). Frontend review commits since: `07442e4` (pushed), `c2b8825`, `de1bad9`, `13145dc` (push state not recorded here).
 - `e2e/runs/` and one QA run summary (`docs/qa/phase-1-ordering/runs/2026-12-18_005507/summary.md`) are left uncommitted on purpose.
 - CI's end-to-end step is expected to fail until the two test faults are fixed.
@@ -14,7 +16,7 @@
 - **QA of the built product** (briefs 85 and 89): first run cut off by the usage limit; the restarted run gave **PASS WITH FIXES (5 major, 3 minor)**. Frontend fixed all 10 (`cfd88c1`). Code re-check of the fixes: **APPROVED with 4 minors** (`docs/reviews/develop/11-code-reviewer-qa-fixes.md`, brief 97). UX and Design Systems answers are done (briefs 91, 92, 99, 100).
 - **QA re-check is running** (brief 102).
 - Commits pushed since the last handoff: `698dd70`, `046de83`, `8e15980` (design system 0.1.2), `0a0e97e` (UX), `cfd88c1` (QA fixes 1 to 8, review minors N1, N2), `6e4672d` (dialog and PinPad docs), `ea348dd` (code review of the QA fixes). Some commit runs stopped to ask before committing; the log rows for them say so.
-- **Uncommitted, outside the plan records:** `scripts/agent-dashboard*` and `docs/guides/agent-dashboard.md` (modified), `docs/qa/phase-1-ordering/progress/02.md` and the QA run folders under `docs/qa/phase-1-ordering/runs/`, and `e2e/runs/`. **Open for the owner:** whether the agent-dashboard work is yours and stays out of PR #1.
+- **Uncommitted, outside the plan records:** `scripts/agent-dashboard*` and `docs/guides/agent-dashboard.md` (modified), `docs/qa/phase-1-ordering/progress/02.md` and the QA run folders under `docs/qa/phase-1-ordering/runs/`, and `e2e/runs/`. The owner says the agent-dashboard work is theirs and it stays out of PR #1 (message 25); it goes in PR #2.
 
 ## Owner's rules
 
@@ -25,11 +27,14 @@
 
 ## Next, in order
 
-Done: B1 closed (backend APPROVED); the frontend review's changes are made and re-checked (APPROVED); the QA fixes are made and re-checked (APPROVED with 4 minors); the owner's approvals are given. Open for the owner: the agent-dashboard question above.
+Done: QA final PASS; the release is GO. For the owner, in order:
 
-1. QA re-check of the fixes (brief 102, running). The 4 minors in `docs/reviews/develop/11-code-reviewer-qa-fixes.md` each name an owner; they are fixed or deferred on that review's terms.
-2. QA also checks the design minor fixes (`docs/reviews/design/23-ui-minor-fixes.md`, not yet verified).
-3. Release (changelog, v0.1.0), then release-reviewer, then the owner's go/no-go.
+1. Merge the v0.1.0 release PR after CI is green.
+2. Tag v0.1.0 on that merge commit, following `docs/releases/0.1.0.md`.
+3. Only then merge PR #2 (the dashboard).
+4. Run `pnpm dev` and place one order before 23 Dec.
+
+Open for the owner: `apps/api/test/zz-dump.test.ts.tmp` (empty) and the scratchpad dashboard worktree await their OK to delete. Nothing is deleted without it.
 
 ## Open small items
 

@@ -1,4 +1,4 @@
-/* Design system 0.1.1 in code. Values come from tokens.css itself, so they cannot drift. */
+/* Design system 0.1.2 in code. Values come from tokens.css itself, so they cannot drift. */
 @import '../../../docs/design-system/tokens.css';
 
 @font-face {

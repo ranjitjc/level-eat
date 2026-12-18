@@ -1,0 +1,5 @@
+# Brief 109: backend-build, Fix chance-failing PIN test
+
+The exact prompt sent to the agent (session log entry at 2026-12-18T18:03:16.001Z):
+
+In /Users/ranjit/dev/git/level-eat, branch phase-1/kickoff: before the v0.1.0 release, one unit test can fail by chance. `pnpm test` failed once, then passed unchanged, because the test PIN 8317 matched digits in a log timestamp (details in docs/reviews/release/01-release-0.1.0.md). Fix the test so it cannot collide, while still proving the PIN and other secrets never reach the logs: do not weaken what it checks (for example, don't just drop the log scan), and check the other secret-in-log assertions for the same fault. Node 22. Done means: the fix, a short report at docs/reviews/develop/12-backend-pin-test.md explaining why it is as strict, and `pnpm --filter @level-eat/api test` run several times with real results. Edit only your folders and that report. Frontend Build is working in packages/design-system at the same time. Uncommitted scripts/ and docs/guides/agent-dashboard.md changes are the owner's: don't touch. No git commands, delete nothing. If unsure, return the question. Reply in four lines.

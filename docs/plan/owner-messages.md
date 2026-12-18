@@ -172,3 +172,21 @@ Resume from docs/plan/handoff.md
 ~~~text
 Yes, keep @types/react and @types/react-dom, and add jsdom
 ~~~
+
+## 25. 2026-12-18
+
+~~~text
+yes, the dashboard work is mine, keep it out of PR #1
+~~~
+
+## 26. 2026-12-18
+
+~~~text
+Create a seperate PR #2 followed by PR#1
+~~~
+
+## 27. 2026-12-18
+
+~~~text
+yes, open the new PR after the release reviewer says GO
+~~~

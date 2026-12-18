@@ -208,7 +208,8 @@ describe('the order stream', () => {
     await s.next('head', 2);
     expect(s.of('event')).toHaveLength(1);
     expect(s.of('head').at(-1).streams.orders).toEqual({ [mine.order.order_id]: 2 });
-    const everything = JSON.stringify(s.messages);
+    // The holder's own order id is random hex, which can spell out the last four digits.
+    const everything = JSON.stringify(s.messages).replaceAll(mine.order.order_id, 'mine');
     for (const secret of ['2125550142', 'Testa', '0142', theirs.order.order_id]) {
       expect(everything).not.toContain(secret);
     }

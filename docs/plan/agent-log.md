@@ -107,6 +107,17 @@ The owner's messages are in [owner-messages.md](owner-messages.md).
 | 99 | 2026-12-18 | ux | Align flow with dialog rule | Done | docs/ux/ | [brief](agent-briefs/99-ux.md) |
 | 100 | 2026-12-18 | design-systems | Align PinPad focus rule | Done | docs/design-system/ | [brief](agent-briefs/100-design-systems.md) |
 | 101 | 2026-12-18 | housekeeping | Commit doc alignments | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/101-housekeeping.md) |
-| 102 | 2026-12-18 | qa | QA re-check of fixes | Running | docs/qa/phase-1-ordering/ | [brief](agent-briefs/102-qa.md) |
+| 102 | 2026-12-18 | qa | QA re-check of fixes | Final PASS | docs/qa/phase-1-ordering/ | [brief](agent-briefs/102-qa.md) |
 | 103 | 2026-12-18 | housekeeping | Commit code re-review | Not recorded in this run (see handoff.md) | - | [brief](agent-briefs/103-housekeeping.md) |
-| 104 | 2026-12-18 | general-purpose | Catch up plan records | Running, as this records run | docs/plan/ | [brief](agent-briefs/104-general-purpose.md) |
+| 104 | 2026-12-18 | general-purpose | Catch up plan records | Done | docs/plan/ | [brief](agent-briefs/104-general-purpose.md) |
+| 105 | 2026-12-18 | housekeeping | Commit plan records | Result not recorded in this run (see handoff.md) | - | [brief](agent-briefs/105-housekeeping.md) |
+| 106 | 2026-12-18 | housekeeping | Open dashboard pull request | Done: PR #2 opened, base main, commit dae6fd2 | - | [brief](agent-briefs/106-housekeeping.md) |
+| 107 | 2026-12-18 | release | Prepare v0.1.0 release | Done: v0.1.0 prepared | docs/releases/ | [brief](agent-briefs/107-release.md) |
+| 108 | 2026-12-18 | housekeeping | Check state of PR #1 | Done: PR #1 already merged at 6ee6cd0 (2026-12-18T13:23:38Z) | - | [brief](agent-briefs/108-housekeeping.md) |
+| 109 | 2026-12-18 | backend-build | Fix chance-failing PIN test | Done; approved in review 13 | apps/api/test/ | [brief](agent-briefs/109-backend-build.md) |
+| 110 | 2026-12-18 | frontend-build | Align design-system package version | Done: design system 0.1.2; approved in review 13 | packages/design-system/ | [brief](agent-briefs/110-frontend-build.md) |
+| 111 | 2026-12-18 | code-reviewer | Review last two release fixes | APPROVED | docs/reviews/develop/13-code-reviewer-release-fixes.md | [brief](agent-briefs/111-code-reviewer.md) |
+| 112 | 2026-12-18 | release-reviewer | Gate the v0.1.0 release | NO-GO: 5 text failures | docs/reviews/release/ | [brief](agent-briefs/112-release-reviewer.md) |
+| 113 | 2026-12-18 | release | Fix release NO-GO findings | Done: fixed | docs/releases/ | [brief](agent-briefs/113-release.md) |
+| 114 | 2026-12-18 | release-reviewer | Re-gate the v0.1.0 release | GO | docs/reviews/release/03-release-reviewer-recheck-0.1.0.md | [brief](agent-briefs/114-release-reviewer.md) |
+| 115 | 2026-12-18 | general-purpose | Final plan records before release | Done in this run (see report) | docs/plan/ | [brief](agent-briefs/115-general-purpose.md) |

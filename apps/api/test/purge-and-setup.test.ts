@@ -181,7 +181,39 @@ describe('STORE_ALWAYS_OPEN (ADR 0009)', () => {
   });
 });
 
+/**
+ * A log line without the numbers that differ on every run (time, process id, host name, duration,
+ * listening port), any of which can spell out a PIN by chance. Each pattern is tied to the place
+ * where the logger itself writes the value, so the same digits anywhere else are still scanned.
+ */
+const withoutRunNumbers = (line: string) =>
+  line
+    .replace(/^(\{"level":\d+),"time":\d+,"pid":\d+,"hostname":"[^"\\]*"/, '$1')
+    .replace(/,"responseTime":[\d.e+-]+(?=,"msg":"request completed"\}\n$)/, '')
+    .replace(/("msg":"Server listening at http:\/\/127\.0\.0\.1:)\d+(?="\}\n$)/, '$1');
+
 describe('logs (ADR 0001, "Log redaction")', () => {
+  it('are scanned without the numbers of one run, and with everything else', () => {
+    const head = '{"level":30,"time":1798317904600,"pid":8317,"hostname":"ci-8317"';
+    expect(
+      [
+        `${head},"res":{"statusCode":200},"responseTime":1.9046831700000001,"msg":"request completed"}\n`,
+        `${head},"msg":"Server listening at http://127.0.0.1:58317"}\n`,
+      ]
+        .map(withoutRunNumbers)
+        .join(''),
+    ).not.toMatch(/8317|9046/);
+    for (const field of [
+      '"pin":8317',
+      '"time":8317',
+      '"pid":8317',
+      '"responseTime":8317',
+      '"msg":"8317"',
+    ]) {
+      expect(withoutRunNumbers(`${head},${field}}\n`)).toContain('8317');
+    }
+  });
+
   it('hold no PIN, code, number, token, key or card, also when a write fails', async () => {
     const code = await createSetupCode(h.db, STORE, h.clock.now);
     const setup = await post(h, PATHS.staffSetup, {
@@ -202,13 +234,18 @@ describe('logs (ADR 0001, "Log redaction")', () => {
     expect(failed.body).toEqual({ error: { code: 'internal' } });
     await get(h, `/api/nope?token=${setup.body.staff_token}`);
 
-    const log = h.logs.join('');
+    const log = h.logs.map(withoutRunNumbers).join('');
+    // The logger's format still matches the patterns, so none of those numbers is left.
+    expect(log).not.toMatch(/^\{"level":\d+,"time":/m);
+    expect(log).not.toContain('"responseTime":');
+    expect(log).not.toMatch(/listening at http:\/\/127\.0\.0\.1:\d/);
     expect(log).toContain('test_fail');
     expect(log).toContain('sign-in or setup refused');
     for (const secret of [
       code,
       '8317',
-      '"9046"',
+      // The wrong PIN, as text or as a number.
+      '9046',
       '2125550173',
       '2125550199',
       SUCCESS_CARD_NUMBER,
