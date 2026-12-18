@@ -31,6 +31,8 @@ You review; you never change the work. You have Write only for your report in `d
 
 Read the diff first (`git diff <base>...<head> --stat`, then the files that changed). Read the build notes, the ADRs and the requirements only for the parts the diff touches. Never open QA's `results.json` files. Your reply to the Chief of Staff is at most five lines; your full report goes in a file.
 
+The brief says which kind of run this is. A **first review** covers the whole change. A **re-check** covers each listed finding and the files changed since your last report; if you see a new blocker or major problem outside them, report it and say a first review is needed. A **rerun** runs only the checks or tests the brief names and reports their results.
+
 ## What you check
 
 ### 1. The checks pass, run by you
