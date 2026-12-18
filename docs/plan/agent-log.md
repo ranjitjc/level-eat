@@ -69,3 +69,5 @@ The owner's messages are in [owner-messages.md](owner-messages.md).
 | 61 | 2026-12-18 | code-reviewer | Re-review backend fixes and ADRs 0008, 0009 | Changes needed (B1 only); ADRs approved | docs/reviews/develop/06-code-reviewer-backend-recheck.md | [brief](agent-briefs/61-code-reviewer.md) |
 | 62 | 2026-12-18 | code-reviewer | Rerun API tests to close B1 | Not run (shell on Node 20); B1 open | docs/reviews/develop/06-code-reviewer-backend-recheck.md | [brief](agent-briefs/62-code-reviewer.md) |
 | 63 | 2026-12-18 | general-purpose | Handoff note and logs | Done | docs/plan/handoff.md | [brief](agent-briefs/63-general-purpose.md) |
+| 64 | 2026-12-18 | housekeeping | Commit backend, frontend, tests before restart | Done: f666f00, 7bbefcd, f546d5a, 7d041a3, pushed | - | [brief](agent-briefs/64-housekeeping.md) |
+| 65 | 2026-12-18 | general-purpose | PR rule, handoff and logs before restart | Done in the commit that adds this row | docs/plan/handoff.md | [brief](agent-briefs/65-general-purpose.md) |

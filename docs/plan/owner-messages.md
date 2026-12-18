@@ -124,3 +124,9 @@ kill all the ports
 ~~~text
 done, node 22 is default and the database is running
 ~~~
+
+## 17. 2026-12-18 08:45
+
+~~~text
+Remember to create a PR for every SDLC cycle
+~~~

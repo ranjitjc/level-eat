@@ -5,7 +5,9 @@
 - Gates 1 (requirements) and 2 (designs and architecture) are approved.
 - PR #1: https://github.com/ranjitjc/level-eat/pull/1. **Do not merge until the phase is done.**
 - Demo 23 Dec 2026. Release v0.1.0.
-- Branch `phase-1/kickoff`, last commit `6ee6cd0`. **The backend, frontend, tests and these records are not committed.** Commit `pnpm-lock.yaml` together with the new `package.json` files. CI's end-to-end step will fail if pushed before the test faults are fixed.
+- Branch `phase-1/kickoff`. Latest work commits, all pushed: `f666f00` (backend), `7bbefcd` (design system and apps), `f546d5a` (end-to-end tests), `7d041a3` (reviews, ADRs 0008 and 0009, handoff).
+- `e2e/runs/` and one QA run summary (`docs/qa/phase-1-ordering/runs/2026-12-18_005507/summary.md`) are left uncommitted on purpose.
+- CI's end-to-end step is expected to fail until the two test faults are fixed.
 - Backend: built and fixed (93 API, 19 shared, 31 script tests, by Build's account). Review: CHANGES NEEDED on B1 only, because the reviewer's shell was Node 20 and the API tests did not run (`docs/reviews/develop/06-code-reviewer-backend-recheck.md`).
 - Frontend: built, **not yet reviewed**. Typecheck, lint, build and 38 unit tests pass. End to end: 6 passed, 28 failed because of two test faults; a scratch copy with them corrected passed 34 of 34 (`docs/build/phase-1-ordering-frontend.md`, `docs/reviews/develop/progress/03-frontend-build.md`).
 
@@ -14,6 +16,7 @@
 - At most two sub-agents at a time.
 - A commit per task.
 - Log every assignment with its brief (`agent-log.md`, `agent-briefs/`), and the owner's messages (`owner-messages.md`).
+- Create a PR for every SDLC cycle (owner, 18 Dec). Current reading: one PR per project phase, so Phase 1 is PR #1 and each later phase gets its own; the owner has been asked to confirm.
 
 ## Next, in order
 
