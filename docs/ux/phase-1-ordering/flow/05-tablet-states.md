@@ -115,7 +115,7 @@ Each order shows: number, time placed, status, first name, full mobile number, e
 | Failure or not confirmed | | stays open, reason kept | `t.action.error` / `t.action.unsure` | retry or keep |
 | Offline | R-CON | confirm off | `w.con.*` | keep order |
 
-**If the browser or device closes a confirm while it is saving anyway** (T-PICKUP or T-CANCEL), the app treats it as closed and the save carries on. A failure or no reply then shows on that order (`t.action.error` / `t.action.unsure`, announced), and its button opens the confirm again.
+**If the browser or device closes a confirm while it is saving anyway** (T-PICKUP or T-CANCEL), it reopens, with focus on the confirm button, and the save carries on. The result then shows as in that confirm's table above: on a failure or no reply it stays open (`t.action.error` / `t.action.unsure`), and Escape, Back and the dismiss button work as usual again.
 
 ## T-SOLDOUT
 
