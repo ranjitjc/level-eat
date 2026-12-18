@@ -1,0 +1,115 @@
+/* LEVEL eat design tokens, v0.1.0. Adopted from Roast (docs/briefs/brand/roast/tokens.css).
+   The only place raw design values live. Themes: Oat (light, default) and Espresso (dark),
+   selected with data-theme on <html>. Contrast ratios: foundations/color.md. */
+
+/* ---- Colour: Oat ---- */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --surface: #f6efe3;        /* Page ground */
+  --surface-raised: #fffaf2; /* Cards, lists, dialogs, inputs */
+  --surface-sunken: #ede2cf; /* Wells, hover fill, disabled fill */
+  --line: #dfd0b8;           /* Decorative hairline only, never a control's only edge */
+  --line-strong: #8c735c;    /* Control borders (3:1) */
+  --ink: #2a1c13;            /* Body text and headings */
+  --ink-muted: #6a5341;      /* Secondary text */
+  --roast: #6b3a1e;          /* Primary button fill */
+  --roast-hover: #552d16;    /* Primary hover and pressed */
+  --on-roast: #fffaf2;       /* Text and icons on roast */
+  --gold: #c99a2e;           /* Decorative keyline only, never text or a lone state mark */
+  --gold-ink: #7d5a0f;       /* Gold that must be read: links, check marks, active tab */
+  --gold-soft: #f3e3bd;      /* Highlight fill; quiet button hover */
+  --selected: #efdfc0;       /* Fill of a selected option */
+  --focus: #8a5a0b;          /* Keyboard focus ring */
+  --success: #4f6b2c;  --success-soft: #e6ead3;
+  --warning: #8a4f0e;  --warning-soft: #f6e2c6;
+  --danger: #b3261e;   --danger-soft: #f8dcd6;
+  --info: #2f5d8a;     --info-soft: #dce7f1;
+  --scrim: rgba(42, 28, 19, 0.55); /* Behind dialogs */
+  --shadow-sm: 0 1px 2px rgba(42, 28, 19, 0.08), 0 2px 6px rgba(42, 28, 19, 0.06);   /* Cards, primary button */
+  --shadow-md: 0 4px 12px rgba(42, 28, 19, 0.10), 0 12px 32px rgba(42, 28, 19, 0.08); /* Dialogs */
+}
+
+/* ---- Colour: Espresso ---- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1b130f;
+  --surface-raised: #261b15;
+  --surface-sunken: #130d0a;
+  --line: #3b2c22;
+  --line-strong: #8a7260;
+  --ink: #f3e8d8;
+  --ink-muted: #bca58f;
+  --roast: #94502c;
+  --roast-hover: #7d4223;
+  --on-roast: #fff6ea;
+  --gold: #e2b552;
+  --gold-ink: #e2b552;
+  --gold-soft: #3a2b14;
+  --selected: #3a2a1d;
+  --focus: #e2b552;
+  --success: #a9c27a;  --success-soft: #26301a;
+  --warning: #e9a95a;  --warning-soft: #3b2814;
+  --danger: #f2938a;   --danger-soft: #3d1a17;
+  --info: #8fb8e3;     --info-soft: #1a2633;
+  --scrim: rgba(0, 0, 0, 0.65);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.55);
+}
+
+:root {
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px; /* Phone page margin; control side padding */
+  --space-5: 24px; /* Card padding; gap between cards; tablet page margin */
+  --space-6: 32px; /* Between sections */
+  --space-7: 48px;
+  --space-8: 64px; /* Empty and loading states */
+
+  /* ---- Sizes (minimum heights: let text grow) ---- */
+  --control-height: 44px;    /* Smallest target allowed */
+  --control-height-lg: 56px; /* Tablet order actions; phone bottom action */
+  --control-height-xl: 64px; /* PIN keys */
+  --badge-height: 24px;
+  --badge-height-lg: 32px;
+  --icon-size-sm: 16px;
+  --icon-size: 20px;
+  --logo-height: 32px;       /* Wordmark */
+  --content-max: 560px;      /* Phone column, also on wider screens */
+  --field-max: 360px;
+  --dialog-max: 480px;
+  --order-card-min: 320px;   /* Narrowest card in the tablet grid */
+  --bp-tablet: 900px;        /* Reference only: var() does not work in media queries */
+
+  /* ---- Shape ---- */
+  --radius-sm: 6px;    /* Checkboxes */
+  --radius-md: 10px;   /* Buttons, inputs, rows */
+  --radius-lg: 16px;   /* Cards, alerts, lists */
+  --radius-xl: 24px;   /* Dialogs */
+  --radius-pill: 999px; /* Badges only */
+  --border-width: 1px;
+  --border-width-strong: 2px; /* Errors, active tab, progress marks */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* ---- Type (rem, so the user's text size applies) ---- */
+  --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-serif-settings: "SOFT" 60, "opsz" 36;
+  --text-display: 600 3rem/3.25rem var(--font-serif);      /* Order number on phone; once per screen */
+  --text-h1: 600 2.25rem/2.625rem var(--font-serif);       /* Screen titles */
+  --text-h2: 600 1.75rem/2.125rem var(--font-serif);       /* Sections; order number on tablet */
+  --text-h3: 600 1.375rem/1.75rem var(--font-serif);       /* Card and dialog titles */
+  --text-body-lg: 400 1.125rem/1.75rem var(--font-sans);   /* Tablet order lines */
+  --text-body: 400 1rem/1.5rem var(--font-sans);           /* Default; input text */
+  --text-body-sm: 400 0.875rem/1.25rem var(--font-sans);   /* Hints, meta */
+  --text-label: 600 0.875rem/1.25rem var(--font-sans);     /* Field labels, large badges */
+  --text-button: 600 1rem/1.5rem var(--font-sans);         /* Buttons, tabs */
+  --text-button-lg: 600 1.125rem/1.75rem var(--font-sans); /* Large buttons */
+  --text-caption: 600 0.75rem/1rem var(--font-sans);       /* Phone badges only */
+
+  /* ---- Motion ---- */
+  --motion-fast: 150ms;
+  --ease-standard: ease;
+}
