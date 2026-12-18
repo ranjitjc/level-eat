@@ -17,4 +17,6 @@ pnpm test:e2e -g "US-03" # only tests whose name matches
 pnpm test:e2e:latest    # the newest run's summary
 ```
 
-There are no tests yet: the first feature's Develop phase adds them. CI runs the suite once `e2e/tests/` has a spec file.
+CI runs the suite once `e2e/tests/` has a spec file.
+
+The suite starts the app with `pnpm e2e:serve` (a fresh test database, then the API and both apps) once that script and both apps exist; it also calls `pnpm e2e:setup-code` and `pnpm e2e:reset-manager`. To use apps that are already running, set `E2E_EXTERNAL_APP=1` (addresses: `E2E_CUSTOMER_URL`, `E2E_CREW_URL`). It runs one test at a time, because all tests share one store.

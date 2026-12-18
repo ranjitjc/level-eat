@@ -1,5 +1,6 @@
 import { defineConfig, type ReporterDescription } from '@playwright/test';
 import { join } from 'node:path';
+import { appsExist, CREW_URL, hasScript, root, SCRIPTS } from './support/env.ts';
 
 /**
  * `pnpm test:e2e` (e2e/run.ts) sets E2E_RUN_DIR to a new folder under e2e/runs/: the HTML report,
@@ -18,21 +19,36 @@ const reporter: ReporterDescription[] = runDir
 
 /**
  * End-to-end acceptance tests, written by the Test Author agent from the requirements (e2e/README.md).
- * Once the stack exists, start the real app for the tests here: either a `webServer` entry (one
- * command that serves the app) or a `globalSetup` file that builds and starts it, and point
- * `baseURL` at it. E2E_BASE_URL runs the suite against an app that is already running.
+ * `pnpm e2e:serve` (Backend Build) gives a fresh test database and starts the API and both apps.
+ * Set E2E_EXTERNAL_APP=1 to use apps that are already running (E2E_CUSTOMER_URL, E2E_CREW_URL).
+ *
+ * One worker: every test shares one store, and tests change what is sold out and who is signed in.
  */
+const startApp = !process.env['E2E_EXTERNAL_APP'] && hasScript(SCRIPTS.serve) && appsExist();
+
 export default defineConfig({
   testDir: './tests',
   outputDir: runDir ? join(runDir, 'artifacts') : './test-results',
-  fullyParallel: true,
+  globalSetup: './support/global-setup.ts',
+  ...(startApp
+    ? {
+        webServer: {
+          command: `pnpm run ${SCRIPTS.serve}`,
+          cwd: root,
+          url: CREW_URL,
+          reuseExistingServer: false,
+          timeout: 120_000,
+        },
+      }
+    : {}),
+  fullyParallel: false,
+  workers: 1,
   retries: 0,
   timeout: 60_000,
   expect: { timeout: 10_000 },
   reporter,
   use: {
     browserName: 'chromium',
-    baseURL: process.env['E2E_BASE_URL'],
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     locale: 'en-US',
