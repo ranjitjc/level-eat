@@ -14,12 +14,12 @@
 | P1-02 | Review ADRs 0001 to 0003 and the architecture overview | code-reviewer | Done | P1-01 | docs/reviews/design/02-code-reviewer-adrs.md, docs/reviews/design/07-code-reviewer-recheck.md, docs/reviews/design/09-code-reviewer-third-check.md, docs/reviews/design/11-code-reviewer-final.md |
 | P1-03 | Owner decisions: host (Render recommended, or Fly.io), confirm apps/api folder, approve libraries (Vitest, PWA plugin, zod, scrypt for PIN hashing), PostgreSQL 17 vs 18 | user | Done (Render; apps/api; vite-plugin-pwa, zod, Vitest, scrypt, pg, @fastify/websocket; PostgreSQL 17; 90-day event log; Cloudflare Tunnel with Access, 2-hour limit) | P1-01 | none |
 | P1-04 | Save .claude/hooks/layout.json with the frontend and backend folders | user (saved by an agent on the user's instruction) | Done | P1-03 | none |
-| P1-05 | Write FRs, NFRs and user stories, with the sync targets (2 s, 5 s), 90-day retention, phone masking, and the backup-retention question | requirements | In progress (QA: pass with fixes) | P1-02, P1-03 | docs/requirements/ |
+| P1-05 | Write FRs, NFRs and user stories, with the sync targets (2 s, 5 s), 90-day retention, phone masking, and the backup-retention question | requirements | Done | P1-02, P1-03 | docs/requirements/ |
 | P1-06 | Check requirements | qa | Done | P1-05 | docs/qa/phase-1-ordering/reviews/2026-12-17-requirements.md |
-| P1-07 | Approval gate 1: requirements | user | Not started | P1-06 | none |
+| P1-07 | Approval gate 1: requirements | user | Done | P1-06 | none |
 | P1-08 | UX flows, state inventories and copy decks | ux | Not started | P1-07 | docs/ux/ |
 | P1-09 | Design system foundations and components for the Roast tokens | design-systems | Not started | P1-07 | docs/design-system/ |
-| P1-10 | Feature ADRs for requirements not covered by ADR 0001 to 0003, including the staff-auth ADR | architect | Not started | P1-07 | docs/adr/ |
+| P1-10 | Feature ADRs for requirements not covered by ADR 0001 to 0003, including the staff-auth ADR | architect | In progress | P1-07 | docs/adr/ |
 | P1-11 | Review feature ADRs | code-reviewer | Not started | P1-10 | docs/reviews/design/ |
 | P1-12 | HTML screen designs for both apps | ui | Not started | P1-08, P1-09 | docs/ui/ |
 | P1-13 | Check UX, design system and UI | qa | Not started | P1-08, P1-09, P1-12 | docs/qa/ |
@@ -46,7 +46,7 @@
 ## Open questions
 
 - Release go/no-go date for v0.1.0: user to confirm.
-- Backup retention: requirements agent needs an answer (see P1-05).
+- Backup retention: closed, 7-day backups (see the decisions log).
 - Cloudflare account and domain needed before the first real-phone test.
 
 ## Decisions log
@@ -62,7 +62,7 @@
 | 17 Dec 2026 | The API lives in apps/api | User |
 | 17 Dec 2026 | Libraries approved: vite-plugin-pwa, zod, Vitest, scrypt, pg, @fastify/websocket | User |
 | 17 Dec 2026 | PostgreSQL 17 | User |
-| 17 Dec 2026 | The event log is kept for 90 days | User |
+| 17 Dec 2026 | The event log is kept for 90 days (superseded: live data is purged at 83 days with 7-day backups, see below) | User |
 | 17 Dec 2026 | Cloudflare Tunnel with Access, with a 2-hour limit | User |
 | 17 Dec 2026 | Root config files in .claude/hooks/layout.json are given to backend | User |
 | 17 Dec 2026 | Two web apps: phone PWA (iOS Safari, Android Chrome) and landscape tablet (iPad or Android); Oat and Espresso themes; PNG wordmark for now | User |
@@ -77,3 +77,8 @@
 | 17 Dec 2026 | Targets: seen on the other app within 2 s; resync within 5 s; WCAG 2.2 AA; English and USD; orders kept 90 days; phone masked on tablet after pickup | User |
 | 17 Dec 2026 | Phase 1 runs locally and in CI; user deploys | User |
 | 17 Dec 2026 | Approvals at requirements, designs/architecture, release; a commit per task; one PR per phase; at most two agents at once; release v0.1.0; Architect keeps playbook.md; root package renamed level-eat | User |
+| 17 Dec 2026 | 90 days is the absolute limit for any copy of order data, backups included; live data purged at 83 days with 7-day backups | User |
+| 17 Dec 2026 | Store hours and holidays changed by documented command; no screen in Phase 1 | User |
+| 17 Dec 2026 | Order statuses forward only, no undo; confirm step before Picked up and Cancel | User |
+| 17 Dec 2026 | Demo priority: place order, crew queue, status tracking, mark item unavailable, built first | User |
+| 17 Dec 2026 | Gate 1: Phase 1 requirements approved, including the 18 proposed choices in docs/reviews/define/03-requirements-fixes.md. Corrections: only developer machines and CI are exempt from the 90-day limit; there is also a decline test card and past-expiry cards are refused; sample data includes crew accounts. | User |
