@@ -1,0 +1,44 @@
+# Handoff: Phase 1, 18 Dec 2026
+
+## Where it stands
+
+- Gates 1 (requirements) and 2 (designs and architecture) are approved.
+- PR #1: https://github.com/ranjitjc/level-eat/pull/1. **Do not merge until the phase is done.**
+- Demo 23 Dec 2026. Release v0.1.0.
+- Branch `phase-1/kickoff`, last commit `6ee6cd0`. **The backend, frontend, tests and these records are not committed.** Commit `pnpm-lock.yaml` together with the new `package.json` files. CI's end-to-end step will fail if pushed before the test faults are fixed.
+- Backend: built and fixed (93 API, 19 shared, 31 script tests, by Build's account). Review: CHANGES NEEDED on B1 only, because the reviewer's shell was Node 20 and the API tests did not run (`docs/reviews/develop/06-code-reviewer-backend-recheck.md`).
+- Frontend: built, **not yet reviewed**. Typecheck, lint, build and 38 unit tests pass. End to end: 6 passed, 28 failed because of two test faults; a scratch copy with them corrected passed 34 of 34 (`docs/build/phase-1-ordering-frontend.md`, `docs/reviews/develop/progress/03-frontend-build.md`).
+
+## Owner's rules
+
+- At most two sub-agents at a time.
+- A commit per task.
+- Log every assignment with its brief (`agent-log.md`, `agent-briefs/`), and the owner's messages (`owner-messages.md`).
+
+## Next, in order
+
+1. code-reviewer reruns `pnpm --filter @level-eat/api test` to close B1.
+2. test-author fixes the two faults without weakening tests, then reruns:
+   - `chooseRequired` waits for a checkbox in the Bread radio group.
+   - Page-wide `getByText` also matches the design system's hidden live region.
+3. code-reviewer reviews the frontend and test changes.
+4. qa checks the built product, including the design minor fixes (`docs/reviews/design/23-ui-minor-fixes.md`, not yet verified).
+5. release, then release-reviewer, then the owner's go/no-go.
+
+## Open for the owner
+
+- Approve `@types/react` and `@types/react-dom` (already added by Frontend Build), and jsdom as a DOM test library (recommended).
+
+## Open small items
+
+- `SocketLike` in `packages/shared` rejects the browser `WebSocket` type (backend-build).
+- Add the `pnpm dev` row to `CLAUDE.md`. Other open points are in the frontend notes.
+- ADRs 0008 and 0009 are approved by the reviewer; status still to be set to Accepted (architect).
+- Not checked: real devices, PWA install, sound, screen readers.
+
+## Running it
+
+- Node 22 is now the owner's default. Start Claude Code from a new terminal where `node -v` shows 22, or B1 cannot close.
+- Database: `pnpm db:up`, on 127.0.0.1:5433.
+- Sample store hours are 10:00 to 22:00 New York; orders are refused outside them.
+- At the owner's request, the local `postgresql@18` service and dev servers from other projects were stopped. `brew services start postgresql@18` restarts the service.

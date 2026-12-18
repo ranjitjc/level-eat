@@ -54,5 +54,18 @@ The owner's messages are in [owner-messages.md](owner-messages.md).
 | 46 | 2026-12-18 | housekeeping | Finish interrupted commit of reviewed work | Done: 3b8efa8, b74a79a, 36b66e9, ae1056e, pushed | - | [brief](agent-briefs/46-housekeeping.md) |
 | 47 | 2026-12-18 | qa | QA re-check of fixed designs | Pass with fixes (4 minor) | docs/qa/phase-1-ordering/reviews/2026-12-18-demo-path-designs-recheck.md | [brief](agent-briefs/47-qa.md) |
 | 48 | 2026-12-18 | housekeeping | Commit screen designs and QA re-check | Done: 1653c1d, pushed; no separate QA commit (nothing to commit) | - | [brief](agent-briefs/48-housekeeping.md) |
-| 49 | 2026-12-18 | backend-build | Build Phase 1 backend, demo path | Running | docs/build/ | [brief](agent-briefs/49-backend-build.md) |
+| 49 | 2026-12-18 | backend-build | Build Phase 1 backend, demo path | Paused at the owner's request for a PR, no repo files written; restarted as row 56 | - | [brief](agent-briefs/49-backend-build.md) |
 | 50 | 2026-12-18 | general-purpose | Record gate 2 approval in logs | Done | docs/plan/ | [brief](agent-briefs/50-general-purpose.md) |
+| 51 | 2026-12-18 | architect | Mark ADRs 0004, 0005, 0007 Accepted | Done | docs/adr/README.md | [brief](agent-briefs/51-architect.md) |
+| 52 | 2026-12-18 | ui | Three minor UI fixes before Frontend Build | Done, not yet verified by QA | docs/reviews/design/23-ui-minor-fixes.md | [brief](agent-briefs/52-ui.md) |
+| 53 | 2026-12-18 | test-author | Demo-path end-to-end tests | 34 written; 0 passed, 34 failed (no app yet) | docs/reviews/develop/02-test-author.md | [brief](agent-briefs/53-test-author.md) |
+| 54 | 2026-12-18 | housekeeping | Commit pending work and open phase PR | Done: 6ee6cd0, pushed; PR #1 | https://github.com/ranjitjc/level-eat/pull/1 | [brief](agent-briefs/54-housekeeping.md) |
+| 55 | 2026-12-18 | general-purpose | Stop processes on ports 5432, 3000, 5173, 5174 | Done: all four freed | - | [brief](agent-briefs/55-general-purpose.md) |
+| 56 | 2026-12-18 | backend-build | Build Phase 1 backend (restart) | Done, uncommitted (19 shared, 80 API, 30 script tests) | docs/build/phase-1-ordering.md | [brief](agent-briefs/56-backend-build.md) |
+| 57 | 2026-12-18 | frontend-build | Design system and both apps | Done, not yet reviewed: 38 unit tests pass; e2e 6 passed, 28 failed (test faults) | docs/build/phase-1-ordering-frontend.md | [brief](agent-briefs/57-frontend-build.md) |
+| 58 | 2026-12-18 | code-reviewer | Review backend | Changes needed (1 blocker, 2 major, 7 minor) | docs/reviews/develop/03-code-reviewer-backend.md | [brief](agent-briefs/58-code-reviewer.md) |
+| 59 | 2026-12-18 | architect | Record backend deviations in ADRs | Done: ADRs 0008, 0009 (Proposed) | docs/reviews/develop/04-architect-deviations.md | [brief](agent-briefs/59-architect.md) |
+| 60 | 2026-12-18 | backend-build | Fix backend review findings | Done: 93 API, 19 shared, 31 script tests | docs/reviews/develop/05-backend-fixes.md | [brief](agent-briefs/60-backend-build.md) |
+| 61 | 2026-12-18 | code-reviewer | Re-review backend fixes and ADRs 0008, 0009 | Changes needed (B1 only); ADRs approved | docs/reviews/develop/06-code-reviewer-backend-recheck.md | [brief](agent-briefs/61-code-reviewer.md) |
+| 62 | 2026-12-18 | code-reviewer | Rerun API tests to close B1 | Not run (shell on Node 20); B1 open | docs/reviews/develop/06-code-reviewer-backend-recheck.md | [brief](agent-briefs/62-code-reviewer.md) |
+| 63 | 2026-12-18 | general-purpose | Handoff note and logs | Done | docs/plan/handoff.md | [brief](agent-briefs/63-general-purpose.md) |

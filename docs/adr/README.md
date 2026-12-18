@@ -17,6 +17,8 @@ On a new project, ADR 0001 records the stack the Chief of Staff agreed with you 
 | [0005](0005-place-order-attempts.md) | A lost place-order reply (attempt key, safe retry, extra order tokens) | Accepted, 2026-12-18 |
 | [0006](0006-order-creation-money-and-catalog.md) | One order-creation operation, integer cents and tax, stable catalog IDs | Accepted, 2026-12-17 |
 | [0007](0007-commands-and-app-api-wiring.md) | Crew commands (conditional status change) and how the apps reach the API | Accepted, 2026-12-18 |
+| [0008](0008-sync-baseline-under-store-lock.md) | Sync baseline under the store lock; `unavailable` names its hello (amends 0003) | Proposed, 2026-12-18 |
+| [0009](0009-api-runtime-and-settings.md) | API runs TypeScript on Node 22.18+, `STORE_ALWAYS_OPEN`, purge job settings (amends 0002) | Proposed, 2026-12-18 |
 
 ## Template
 

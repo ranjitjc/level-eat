@@ -30,6 +30,8 @@ For the owner's go-live, and for **any hosted server, test ones included**: the 
 - [ ] Set `DATABASE_URL` (host's private connection string) in the host's secret settings.
 - [ ] Set `PIN_PEPPER` (generated, at least 32 random bytes) in the secret settings (ADR 0004). No token signing key is needed.
 - [ ] Set `PURGE_AGE_DAYS` (default 83, at least 2) and `APP_ENV=hosted`, on the API and the purge job. Never `development` or `test` on a hosted server (ADR 0005).
+- [ ] Run the API and the purge job on Node 22.18 or later (ADR 0009).
+- [ ] Do not give the purge job `PIN_PEPPER`. First confirm `purge` runs without it (Backend Build change, ADR 0009).
 - [ ] Set the apps' API base URL and confirm CORS allows only the two app domains (ADR 0007).
 - [ ] Set the API to trust only the host proxy's forwarded client address (ADR 0004 rate limits).
 - [ ] Set the allowed origins to the two app domains only (CORS and WebSocket origin check).

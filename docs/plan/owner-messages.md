@@ -100,3 +100,27 @@ approve
 ~~~text
 approve the designs and architecture, start the backend
 ~~~
+
+## 13. 2026-12-18 08:01
+
+~~~text
+can you create a PR before staring the backend build
+~~~
+
+## 14. 2026-12-18 08:04
+
+~~~text
+kill all the ports
+~~~
+
+## 15. 2026-12-18 08:40
+
+~~~text
+2
+~~~
+
+## 16. 2026-12-18 08:42
+
+~~~text
+done, node 22 is default and the database is running
+~~~

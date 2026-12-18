@@ -1,0 +1,11 @@
+# Brief 57: frontend-build, Design system and both apps
+
+Goal: build the Phase 1 demo-path frontend: the design system in code and both apps. Designs and architecture are approved. Demo 23 Dec 2026; today is 18 Dec. The backend is built (uncommitted on branch phase-1/kickoff).
+
+Read: CLAUDE.md; docs/build/phase-1-ordering.md (how to run, API contract as built; section 2); packages/shared/ (use it, never a local copy); docs/design-system/ (README, features/phase-1-ordering.md, then what you need); docs/ui/phase-1-ordering/ (the approved screens); docs/ux/phase-1-ordering/ (contract, flows, copy: word for word); docs/adr/0001, 0003 to 0007 as needed; docs/reviews/develop/02-test-author.md (the accessible structure the end-to-end tests need) and e2e/ to see how they select.
+
+Build, in this order: packages/design-system (tokens and components); apps/customer (PWA with vite-plugin-pwa, port 5173): menu, item, cart, checkout with decline and lost-reply states, order status, offline/reconnecting; apps/crew (port 5174): setup, typed-name sign-in, queue, status changes with confirms, cancel with reason, sold-out. Both use the Vite proxy (ADR 0007) and resync (ADR 0003). Light/dark follows the device. Fonts self-hosted with the two approved @fontsource-variable packages; no third-party requests. WCAG 2.2 AA.
+
+Only approved libraries (React 18, Vite, vite-plugin-pwa, Vitest, those fonts, packages/shared's dependencies); anything else, such as a UI testing library, is a question. Write unit tests. When the apps run, run pnpm test:e2e and report real results; never edit e2e/ or weaken a test (report suspected test faults for the Test Author). Edit only your folders in .claude/hooks/layout.json, your notes docs/build/phase-1-ordering-frontend.md and your progress file docs/reviews/develop/progress/03-frontend-build.md (update after each step, so a cut-off run can resume). If a root file needs a change, list it for Backend Build. A Code Reviewer is reading the backend now: don't touch apps/api or packages/shared. Don't commit or push; delete nothing; don't stop other processes on this machine.
+
+If blocked, return the question and finish what doesn't depend on it. Reply in five lines or fewer with real results.
