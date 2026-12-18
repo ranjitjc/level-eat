@@ -61,6 +61,7 @@ Every specialist run starts cold and rereads what it needs, and the run logs sho
 - **Give each long task a progress file.** Name it in the brief: `docs/reviews/<phase>/progress/<NN>-<role>.md`, or for QA `docs/qa/<feature>/progress/<NN>.md`. If a run is cut off, restart it with "continue from your progress file", not an audit-first brief.
 - **Ask for short replies.** Name the report file in the brief (`docs/reviews/<phase>/<NN>-<role>-<task>.md`; QA saves under `docs/qa/<feature>/reviews/`). Expect a reply of five lines, and link the report from the phase README's table instead of copying it into your context or rewriting it.
 - **Git chores on Haiku.** For branch, commit, push and pull-request chores, use the `housekeeping` agent, which runs on Haiku.
+- **Pick the Code Reviewer's model by the kind of run.** Its file runs on the session model (Opus). Set the Agent tool's `model` for each review run and say in the brief which kind it is: leave the default for a **first review** of a change or of a new or changed ADR, where the hard bugs have to be found; use `sonnet` for a **re-check** that confirms the listed findings were fixed, pointing it to the files changed since its last report; use `haiku` for a **rerun** that only runs named checks or tests and reports the results. If the change since the last review is large, or a re-check reports a new blocker or major finding, send a first review instead.
 
 ## 3b. Records, commits and pull requests
 
