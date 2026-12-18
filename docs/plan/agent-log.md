@@ -73,3 +73,4 @@ The owner's messages are in [owner-messages.md](owner-messages.md).
 | 65 | 2026-12-18 | general-purpose | PR rule, handoff and logs before restart | Done in the commit that adds this row | docs/plan/handoff.md | [brief](agent-briefs/65-general-purpose.md) |
 | 66 | 2026-12-18 | general-purpose | Record PR pattern from Phase 2 | Done in the commit that adds this row | docs/plan/handoff.md | [brief](agent-briefs/66-general-purpose.md) |
 | 67 | 2026-12-18 | general-purpose | Add PR rule to Chief of Staff agent | Done in the commit that adds this row; `pnpm test` passed | .claude/agents/chief-of-staff.md | [brief](agent-briefs/67-general-purpose.md) |
+| 68 | 2026-12-18 | general-purpose | Add record, commit and PR rules to Chief of Staff agent | Done in the commit that adds this row; `pnpm test` passed (181 tests, Node 22) | .claude/agents/chief-of-staff.md | [brief](agent-briefs/68-general-purpose.md) |

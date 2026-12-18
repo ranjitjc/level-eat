@@ -148,3 +148,15 @@ yes, three PRs from Phase 2, keep PR #1
 ~~~text
 Could you update the PR Rule in the agent or hooks
 ~~~
+
+## 21. 2026-12-18 08:59
+
+~~~text
+Could you also update the Chief of Staff agent with my all previous requests, list all and confirm before you add them
+~~~
+
+## 22. 2026-12-18 09:02
+
+~~~text
+yes, add all six rules to the Chief of Staff agent
+~~~
