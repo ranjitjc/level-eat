@@ -1,0 +1,144 @@
+/* Roast — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #f6efe3; /* Page background (oat / espresso ground). */
+  --surface-raised: #fffaf2; /* Cards, menus, table body, inputs. */
+  --surface-sunken: #ede2cf; /* Wells, table headers, code, track behind progress. */
+  --line: #dfd0b8; /* Hairline dividers between rows and cards. Decorative only, never the only edge of a control. */
+  --line-strong: #8c735c; /* Control borders (inputs, quiet buttons, checkboxes). At least 3:1 on surface and surface-raised in both themes. */
+  --ink: #2a1c13; /* Body text and headings on surface, surface-raised, surface-sunken and selected. */
+  --ink-muted: #6a5341; /* Secondary text, captions, placeholder-free hints on surface, surface-raised and selected. */
+  --roast: #6b3a1e; /* Primary button fill and primary emphasis. One primary action per view. */
+  --roast-hover: #552d16; /* Primary button hover and pressed fill. */
+  --on-roast: #fffaf2; /* Text and icons on roast and roast-hover. Never plain white. */
+  --gold: #c99a2e; /* The gold accent: the inner keyline on the primary button, active tab underline, selected-row marker. Decorative mark, not text. */
+  --gold-ink: #7d5a0f; /* Gold when it must be read as text or a meaningful mark (links, active nav label) on surface and surface-raised. */
+  --gold-soft: #f3e3bd; /* Soft gold fill behind highlights and the selected row's marker area. */
+  --selected: #efdfc0; /* Background of a selected row in lists and tables. Selected rows hold no links. */
+  --focus: #8a5a0b; /* Keyboard focus ring: 2px gap in the ground, then a solid 2px ring. At least 3:1 on every surface. */
+  --success: #4f6b2c; /* CHANGED: olive-sage success text and icons on surface, surface-raised and success-soft. */
+  --success-soft: #e6ead3; /* Success banner and badge fill. */
+  --warning: #8a4f0e; /* CHANGED: caramel warning text and icons on surface, surface-raised and warning-soft. */
+  --warning-soft: #f6e2c6; /* Warning banner and badge fill. */
+  --danger: #b3261e; /* Error text and icons on surface, surface-raised and danger-soft. Kept close to the usual red so it reads as an error at a glance. */
+  --danger-soft: #f8dcd6; /* Error banner and badge fill. */
+  --info: #2f5d8a; /* Neutral information text and icons on surface, surface-raised and info-soft. Kept as the usual blue. */
+  --info-soft: #dce7f1; /* Info banner and badge fill. */
+  --shadow-sm: 0 1px 2px rgba(42, 28, 19, 0.08), 0 2px 6px rgba(42, 28, 19, 0.06); /* Resting cards and the primary button. */
+  --shadow-md: 0 4px 12px rgba(42, 28, 19, 0.10), 0 12px 32px rgba(42, 28, 19, 0.08); /* Menus, popovers and dialogs. */
+}
+[data-theme="dark"] {
+  --surface: #1b130f;
+  --surface-raised: #261b15;
+  --surface-sunken: #130d0a;
+  --line: #3b2c22;
+  --line-strong: #8a7260;
+  --ink: #f3e8d8;
+  --ink-muted: #bca58f;
+  --roast: #94502c;
+  --roast-hover: #7d4223;
+  --on-roast: #fff6ea;
+  --gold: #e2b552;
+  --gold-ink: #e2b552;
+  --gold-soft: #3a2b14;
+  --selected: #3a2a1d;
+  --focus: #e2b552;
+  --success: #a9c27a;
+  --success-soft: #26301a;
+  --warning: #e9a95a;
+  --warning-soft: #3b2814;
+  --danger: #f2938a;
+  --danger-soft: #3d1a17;
+  --info: #8fb8e3;
+  --info-soft: #1a2633;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.55);
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gap inside badges. */
+  --space-2: 8px; /* Icon-to-label gap in buttons; gap between badges. */
+  --space-3: 12px; /* Vertical padding of rows and inputs. */
+  --space-4: 16px; /* Horizontal padding of buttons, inputs and rows; card gutter on phones. */
+  --space-5: 24px; /* Card padding; gap between cards. */
+  --space-6: 32px; /* Gap between sections. */
+  --space-7: 48px; /* Top of a screen to its title on large layouts. */
+  --space-8: 64px; /* Hero and empty-state breathing room. */
+  --radius-sm: 6px; /* Checkboxes, small tags, focus ring on small controls. */
+  --radius-md: 10px; /* Buttons, inputs, list rows, table frame. */
+  --radius-lg: 16px; /* Cards, alerts, menus. */
+  --radius-xl: 24px; /* Sheets, dialogs, large hero cards. */
+  --radius-pill: 999px; /* Badges and status pills only. */
+  --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --text-display: 600 48px/52px var(--font-serif); /* Hero lines and empty-state headlines. Once per screen. */
+  --text-h1: 600 36px/42px var(--font-serif); /* Screen titles. */
+  --text-h2: 600 28px/34px var(--font-serif); /* Section titles. */
+  --text-h3: 600 22px/28px var(--font-serif); /* Card and dialog titles. */
+  --text-body-lg: 400 18px/28px var(--font-sans); /* Intro paragraphs and short descriptions. */
+  --text-body: 400 16px/24px var(--font-sans); /* Default body copy, table cells, form values. */
+  --text-body-sm: 400 14px/20px var(--font-sans); /* Secondary text, hints, list meta lines. */
+  --text-label: 600 14px/20px var(--font-sans); /* Buttons, form labels, table headers. */
+  --text-caption: 600 12px/16px var(--font-sans); /* Badges and tiny meta. Never body text. */
+}
+.display {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.h1 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 42px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}

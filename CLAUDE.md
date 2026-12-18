@@ -4,7 +4,7 @@ This project is built by a team of Claude Code agents in `.claude/agents/`. `REA
 
 > **New project from this template?** Fill in the two placeholders below (what the product is, and the app commands), set the Build agents' folders in `.claude/hooks/layout.json`, and record the stack as ADR 0001. The Chief of Staff asks about the stack first if you haven't.
 
-**What this is:** _one or two sentences on the product and who uses it._
+**What this is:** LEVEL eat is a build-your-own fast food restaurant in New York. Customers order for pickup on their phone and the crew runs orders from a counter tablet; the two stay in sync in real time. Phase 1 is a one-store pilot with payment mocked (brief: `docs/briefs/phase-1-pilot.md`, brand: `docs/briefs/brand/roast/`).
 
 ## Commands (repo root, Node 22 from `.nvmrc`, pnpm from `packageManager`)
 
