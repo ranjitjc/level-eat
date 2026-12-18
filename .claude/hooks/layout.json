@@ -1,5 +1,5 @@
 {
   "_about": "Which folders each Build agent owns. role-guard.mjs reads this file. Change it once the Chief of Staff has agreed the stack with you, before the first build. Each entry is a folder (ending in /) or a single file, relative to the repo root. The Build agents can't edit this file; you do.",
-  "frontend": ["packages/design-system/", "apps/web/"],
-  "backend": ["apps/api/", "packages/shared/", "scripts/", ".github/workflows/"]
+  "frontend": ["packages/design-system/", "apps/customer/", "apps/crew/"],
+  "backend": ["apps/api/", "packages/shared/", "scripts/", ".github/workflows/", "package.json", "pnpm-workspace.yaml", "tsconfig.json", "docker-compose.yml", "tsconfig.base.json", "eslint.config.js", ".prettierrc.json", ".prettierignore", ".nvmrc", ".gitignore", ".env.example", "vitest.config.ts"]
 }

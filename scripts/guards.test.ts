@@ -51,7 +51,7 @@ describe('qa-guard', () => {
     }
   });
   it('still blocks writes to the work and other commands', () => {
-    assert.equal(qa(write('apps/web/src/main.tsx')), 2);
+    assert.equal(qa(write('apps/customer/src/main.tsx')), 2);
     assert.equal(qa(bash('pnpm test && git push')), 2);
     assert.equal(qa(bash('pnpm add left-pad')), 2);
     assert.equal(qa(bash('pnpm --filter web exec rm -rf .')), 2);
@@ -108,7 +108,7 @@ describe('role-guard', () => {
     assert.equal(as('test-author', write('e2e/tests/cancel.spec.ts')), 0);
     assert.equal(as('test-author', write('e2e/support/fixtures.ts')), 0);
     assert.equal(as('test-author', write('e2e/runs/README.md')), 2);
-    assert.equal(as('test-author', write('apps/web/src/main.tsx')), 2);
+    assert.equal(as('test-author', write('apps/customer/src/main.tsx')), 2);
     assert.equal(as('test-author', write('tests/qa/sign-up/x.spec.ts')), 2);
     assert.equal(as('test-author', bash('pnpm test:e2e')), 0);
   });
@@ -116,11 +116,11 @@ describe('role-guard', () => {
   it('lets the release agent change only release files, and never tag or push', () => {
     assert.equal(as('release', write('CHANGELOG.md')), 0);
     assert.equal(as('release', write('docs/releases/0.2.0.md')), 0);
-    assert.equal(as('release', write('apps/web/package.json')), 0);
+    assert.equal(as('release', write('apps/customer/package.json')), 0);
     assert.equal(as('release', write('packages/shared/package.json')), 0);
     assert.equal(as('release', write('package.json')), 2);
-    assert.equal(as('release', write('apps/web/src/package.json')), 2);
-    assert.equal(as('release', write('apps/web/src/main.tsx')), 2);
+    assert.equal(as('release', write('apps/customer/src/package.json')), 2);
+    assert.equal(as('release', write('apps/customer/src/main.tsx')), 2);
     assert.equal(as('release', bash('git tag --list v*')), 0);
     assert.equal(as('release', bash('git tag -a v0.2.0 -m x')), 2);
     assert.equal(as('release', bash('git push --tags')), 2);
@@ -139,8 +139,11 @@ describe('role-guard', () => {
     assert.equal(as('operations', bash('gh api repos/x/y/issues')), 2);
   });
 
+  // Phase 1 has two frontend apps, apps/customer/ and apps/crew/, in place of apps/web/
+  // (.claude/hooks/layout.json), so the paths in these tests name them.
   it('keeps each Build agent in its own code', () => {
-    assert.equal(as('frontend-build', write('apps/web/src/main.tsx')), 0);
+    assert.equal(as('frontend-build', write('apps/customer/src/main.tsx')), 0);
+    assert.equal(as('frontend-build', write('apps/crew/src/main.tsx')), 0);
     assert.equal(as('frontend-build', write('packages/design-system/src/button.tsx')), 0);
     assert.equal(as('frontend-build', write('docs/build/sign-up/01-new.md')), 0);
     assert.equal(as('frontend-build', write('apps/api/src/server.ts')), 2);
@@ -154,7 +157,7 @@ describe('role-guard', () => {
     assert.equal(as('backend-build', write('package.json')), 0);
     assert.equal(as('backend-build', write('.env.example')), 0);
     assert.equal(as('backend-build', write('.env')), 2);
-    assert.equal(as('backend-build', write('apps/web/src/main.tsx')), 2);
+    assert.equal(as('backend-build', write('apps/crew/src/main.tsx')), 2);
     assert.equal(as('backend-build', write('docs/adr/0006-x.md')), 2);
     assert.equal(as('backend-build', write('.claude/hooks/role-guard.mjs')), 2);
   });
@@ -163,7 +166,7 @@ describe('role-guard', () => {
     for (const command of [
       'pnpm test',
       'pnpm --filter api add ws',
-      'git add apps/web && git status',
+      'git add apps/customer && git status',
       'git switch -c claude/new-feature',
       'pnpm build 2>&1 | tail -20',
       'pnpm test > /dev/null',
@@ -172,13 +175,13 @@ describe('role-guard', () => {
       assert.equal(as('frontend-build', bash(command)), 0, command);
     }
     for (const command of [
-      'rm -rf apps/web/dist',
-      'git rm apps/web/src/old.tsx',
+      'rm -rf apps/customer/dist',
+      'git rm apps/customer/src/old.tsx',
       'find apps -name "*.tmp" -delete',
       'git push origin HEAD',
       'git reset --hard HEAD~1',
       'git commit --amend -m x',
-      'git checkout -- apps/web',
+      'git checkout -- apps/customer',
       'gh pr create --fill',
       'pnpm publish',
       'echo x > docs/design-system/tokens.css',
@@ -189,7 +192,7 @@ describe('role-guard', () => {
       assert.equal(as('frontend-build', bash(command)), 2, command);
     }
     assert.equal(as('backend-build', bash('cp x.ts apps/api/src/x.ts')), 0);
-    assert.equal(as('backend-build', bash('cp x.tsx apps/web/src/x.tsx')), 2);
+    assert.equal(as('backend-build', bash('cp x.tsx apps/crew/src/x.tsx')), 2);
   });
 
   it('reads which code each Build agent owns from layout.json', () => {
@@ -231,7 +234,7 @@ describe('role-guard', () => {
     assert.equal(as('requirements', write('docs/requirements/sign-up/functional.md')), 0);
     assert.equal(as('requirements', write('docs/reviews/define/01-requirements-x.md')), 0);
     assert.equal(as('requirements', write('docs/ux/sign-up/flow.md')), 2);
-    assert.equal(as('requirements', write('apps/web/src/main.tsx')), 2);
+    assert.equal(as('requirements', write('apps/customer/src/main.tsx')), 2);
     assert.equal(as('requirements', bash('git log --oneline -5')), 0);
     assert.equal(as('requirements', bash('pnpm test')), 2);
   });
