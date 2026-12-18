@@ -2,6 +2,8 @@
 
 Text is in [6](06-phone-copy.md) (`p.`) and the contract (`w.`). Every phone screen also has **reconnecting** (`w.con.reconnecting`) and **offline** (`w.con.offline`) banners (R-CON): last data stays on screen; browsing and cart edits still work; Pay and Try again are off. Status changes, sold-out flags and errors are announced without moving focus, except where "focus moves" is said.
 
+**Busy states are announced** once, when they start, with the copy already on screen: `p.pay.placing` ("Placing your order") when Pay is sent, and `p.unsure.checking` ("Checking your order") when "Try again" is sent. A button label changing is not enough: write the string to the live region.
+
 Back control label: P-ITEM and P-CART use `p.act.backToMenu`; P-PAY uses `p.act.backToOrder`. P-ITEM in edit mode returns to the cart, so it uses `p.act.backToOrder`. P-UNSURE uses `p.act.backToMenu` (see P-UNSURE).
 
 Group names placed inside a sentence (`{group}`) are written in lower case ("no bread left", "from toppings").
@@ -60,6 +62,16 @@ Group names placed inside a sentence (`{group}`) are written in lower case ("no 
 | Rejected at payment | `sold_out` reply | flags plus notice, focus moves to it | `p.cart.rejected` | fix lines |
 | Order doesn't match the menu | `invalid_field` reply with `field: "cart"` | menu reloads; cart kept, with a notice, focus moves to it. The notice stays until a line is removed or the cart is left | `p.cart.invalid` | Remove, then add again from the menu |
 | Line no longer on the menu | after that reload, a line's item or option is not in the menu | that line reads as gone, with no price and left out of totals; "Go to payment" off while it is there; the notice stays | `p.item.gone`, `p.cart.invalid` | Remove |
+
+**Focus after "Remove".** Focus never drops to the page. No new copy: what receives focus is read out.
+
+| Removed line | Focus goes to |
+| --- | --- |
+| Has a line after it | the name of the next line (now in its place) |
+| Was at the bottom, others remain | the name of the line above |
+| Was the only line | "Browse the menu" (`p.act.browse`) in the empty state |
+
+The line name takes focus by script only (not an extra Tab stop); Tab then reaches that line's controls. Focus does not go to the next "Remove", so a second press cannot remove another item. This applies to every line, including flagged and gone lines.
 
 ## P-PAY (payment)
 

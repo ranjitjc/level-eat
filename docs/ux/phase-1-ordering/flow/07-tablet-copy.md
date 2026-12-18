@@ -86,6 +86,21 @@ Status, reason, sold-out and connection wording is shared (`../contract/`).
 
 An item that shows as sold out on phones only because a required choice has run out also reads, on its row: `t.sold.implied` = "Phones show this as sold out: no {group} left." `{group}` is the group name in lower case: "no bread left".
 
+## Page titles (`document.title`)
+
+**NEW string (format only):** `t.doc.title` = "{screen} · LEVEL eat". `{screen}` is the text below; no new screen names. Set it on every screen change and when its values change. A live change to a title is not announced.
+
+| Screen | `{screen}` | Full title, example |
+| --- | --- | --- |
+| T-SETUP, every state | `t.setup.title` | Set up this store · LEVEL eat |
+| T-SIGNIN, first step | `t.signin.title` | Who's signing in? · LEVEL eat |
+| T-SIGNIN, PIN step | `t.signin.pin` (same as its heading) | Enter your PIN, {name} · LEVEL eat |
+| T-QUEUE, every state | `t.queue.title`; while there is no count (first load, load error), `t.nav.orders` without " ({count})", that is "Orders" | Orders (3) · LEVEL eat |
+| T-SOLDOUT, every state | `t.sold.title` | Sold out · LEVEL eat |
+| Store check, loading or load error (no screen yet) | none: the title is "LEVEL eat" alone | LEVEL eat |
+
+T-PICKUP, T-CANCEL and the `t.rotate` cover are not screens: the title stays as it was.
+
 ## Sign-in strings: PENDING the owner's tap-or-type choice
 
 Both sets are final wording; only the choice is open. Build one set, never both. **A** = crew tap their name. **B** = crew type a sign-in name. `{signInName}` is `sign_in_name` from the sign-in or setup reply (ADR 0004).
