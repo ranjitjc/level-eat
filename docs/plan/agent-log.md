@@ -34,5 +34,14 @@ The owner's messages are in [owner-messages.md](owner-messages.md).
 | 26 | 2026-12-17 | requirements | Fix re-check findings | Done | docs/reviews/define/03-requirements-fixes.md | [brief](agent-briefs/26-requirements.md) |
 | 27 | 2026-12-17 | general-purpose | Update decisions and agent logs | Done | - | [brief](agent-briefs/27-general-purpose.md) |
 | 28 | 2026-12-17 | qa | QA gate 1 check | Pass with fixes (3 minor) | docs/qa/phase-1-ordering/reviews/2026-12-17-requirements-gate1-check.md | [brief](agent-briefs/28-qa.md) |
-| 29 | 2026-12-17 | architect | Architect gate 1 updates | Running | - | [brief](agent-briefs/29-architect.md) |
+| 29 | 2026-12-17 | architect | Architect gate 1 updates | Done (ADRs 0001-0003 updated, 0004-0007 written) | docs/reviews/design/12-architect-gate1-updates.md | [brief](agent-briefs/29-architect.md) |
 | 30 | 2026-12-17 | general-purpose | Record gate 1 approval in logs | Done | - | [brief](agent-briefs/30-general-purpose.md) |
+| 31 | 2026-12-17 | housekeeping | Commit approved requirements and logs | Done: 9a226b3, 72561a8, pushed | - | [brief](agent-briefs/31-housekeeping.md) |
+| 32 | 2026-12-17 | ux | UX flows and copy for demo path | Done, not yet QA-checked | docs/reviews/design/13-ux-demo-path.md | [brief](agent-briefs/32-ux.md) |
+| 33 | 2026-12-17 | design-systems | Design system for demo-path screens | Done (0.1.0), not yet QA-checked | docs/reviews/design/14-design-systems.md | [brief](agent-briefs/33-design-systems.md) |
+| 34 | 2026-12-17 | code-reviewer | Review ADRs 0001-0007 after gate 1 | Changes needed (4 major, 7 minor); 0001-0003 and 0006 approved | docs/reviews/design/15-code-reviewer-adrs-gate1.md | [brief](agent-briefs/34-code-reviewer.md) |
+| 35 | 2026-12-17 | architect | Fix ADR 0004, 0005, 0007 findings | Done | docs/reviews/design/16-architect-review-fixes.md | [brief](agent-briefs/35-architect.md) |
+| 36 | 2026-12-17 | ui | UI designs for demo-path screens | Running | docs/ui/ | [brief](agent-briefs/36-ui.md) |
+| 37 | 2026-12-17 | code-reviewer | Re-check ADRs 0005, 0004, 0007 | ADRs approved; open: 2 major (UX), 3 minor | docs/reviews/design/18-code-reviewer-recheck.md | [brief](agent-briefs/37-code-reviewer.md) |
+| 38 | 2026-12-17 | ux | UX fixes from review reports | Done | docs/reviews/design/19-ux-fixes.md | [brief](agent-briefs/38-ux.md) |
+| 39 | 2026-12-17 | general-purpose | Bring logs and tracker up to date | Running | docs/plan/ | [brief](agent-briefs/39-general-purpose.md) |

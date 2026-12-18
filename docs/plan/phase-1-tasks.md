@@ -17,11 +17,11 @@
 | P1-05 | Write FRs, NFRs and user stories, with the sync targets (2 s, 5 s), 90-day retention, phone masking, and the backup-retention question | requirements | Done | P1-02, P1-03 | docs/requirements/ |
 | P1-06 | Check requirements | qa | Done | P1-05 | docs/qa/phase-1-ordering/reviews/2026-12-17-requirements.md |
 | P1-07 | Approval gate 1: requirements | user | Done | P1-06 | none |
-| P1-08 | UX flows, state inventories and copy decks | ux | Not started | P1-07 | docs/ux/ |
-| P1-09 | Design system foundations and components for the Roast tokens | design-systems | Not started | P1-07 | docs/design-system/ |
-| P1-10 | Feature ADRs for requirements not covered by ADR 0001 to 0003, including the staff-auth ADR | architect | In progress | P1-07 | docs/adr/ |
-| P1-11 | Review feature ADRs | code-reviewer | Not started | P1-10 | docs/reviews/design/ |
-| P1-12 | HTML screen designs for both apps | ui | Not started | P1-08, P1-09 | docs/ui/ |
+| P1-08 | UX flows, state inventories and copy decks | ux | In progress | P1-07 | docs/ux/; demo path done, not yet QA-checked (docs/reviews/design/13-ux-demo-path.md, docs/reviews/design/19-ux-fixes.md) |
+| P1-09 | Design system foundations and components for the Roast tokens | design-systems | In progress | P1-07 | docs/design-system/; 0.1.0 done, not yet QA-checked (docs/reviews/design/14-design-systems.md) |
+| P1-10 | Feature ADRs for requirements not covered by ADR 0001 to 0003, including the staff-auth ADR | architect | Done | P1-07 | docs/adr/ (0001 to 0007; docs/reviews/design/12-architect-gate1-updates.md, docs/reviews/design/16-architect-review-fixes.md). Architect still to mark 0004, 0005 and 0007 Accepted |
+| P1-11 | Review feature ADRs | code-reviewer | Done | P1-10 | ADRs 0001 to 0007 approved: docs/reviews/design/15-code-reviewer-adrs-gate1.md, docs/reviews/design/18-code-reviewer-recheck.md |
+| P1-12 | HTML screen designs for both apps | ui | In progress | P1-08, P1-09 | docs/ui/ |
 | P1-13 | Check UX, design system and UI | qa | Not started | P1-08, P1-09, P1-12 | docs/qa/ |
 | P1-14 | Approval gate 2: designs and architecture | user | Not started | P1-11, P1-13 | none |
 | P1-15 | Backend Build: API, shared package, database and Docker, workspace rename to level-eat, CI | backend-build | Not started | P1-04, P1-14, staff-auth ADR Accepted before any staff sign-in or store subscription code, P1-26 done before checkout is built | docs/build/ |
@@ -35,7 +35,7 @@
 | P1-23 | Open the phase PR from phase-1/kickoff to main | housekeeping | Not started | P1-22 | none |
 | P1-24 | Phase playbook, docs/architecture/playbook.md | architect | Not started | P1-22 | docs/architecture/playbook.md |
 | P1-25 | Demo for 23 Dec 2026 | user | Not started | none | none |
-| P1-26 | Decide how a lost place-order response is handled (request key, no duplicate order) | architect (UX wording, requirements) | Not started | P1-05 | docs/adr/ |
+| P1-26 | Decide how a lost place-order response is handled (request key, no duplicate order) | architect (UX wording, requirements) | Done | P1-05 | docs/adr/0005-place-order-attempts.md |
 
 ## Approval gates
 
@@ -48,6 +48,10 @@
 - Release go/no-go date for v0.1.0: user to confirm.
 - Backup retention: closed, 7-day backups (see the decisions log).
 - Cloudflare account and domain needed before the first real-phone test.
+- Crew sign-in: does crew tap their name or type it? Blocks the sign-in screen.
+- Render Cron Job for the purge (paid, from $1/month): user to approve. Blocks hosting only.
+- The two @fontsource-variable packages for self-hosted fonts: user to approve.
+- May backend Build start before gate 2 (P1-15 depends on P1-14)?
 
 ## Decisions log
 
