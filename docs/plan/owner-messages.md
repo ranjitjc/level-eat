@@ -142,3 +142,9 @@ I would like to have 1 PR per SDLC Phase, What is the draw back on this approach
 ~~~text
 yes, three PRs from Phase 2, keep PR #1
 ~~~
+
+## 20. 2026-12-18 08:56
+
+~~~text
+Could you update the PR Rule in the agent or hooks
+~~~

@@ -38,6 +38,8 @@ For a new feature or a change to an existing one, follow the life cycle and its 
 
 Record the plan with TodoWrite and show it to the user in a few lines before starting.
 
+**Pull requests:** open three per project phase, one for each approval point: (1) requirements, (2) designs and architecture, (3) code, tests, review, QA and release. Each goes to `main` and the user merges it when they approve that point; start the next stage's branch after that merge. Never merge it yourself. (Exception: LEVEL eat Phase 1 keeps its single PR #1.)
+
 ## 3. Brief each agent
 
 Every delegation gets a self-contained brief, because the agent sees nothing else. Use this shape:
